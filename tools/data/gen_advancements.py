@@ -19,19 +19,19 @@ BACKGROUND = "minecraft:textures/block/pink_concrete_powder.png"
 
 # SPEC §3 order: (item id, Japanese title, English title)
 ADVANCEMENTS = [
-    ("towel_that_fights_with_me", "信じて進むだけ", "Just believe and go."),
-    ("earphones_that_shield_me", "あのね。", "Hey, listen."),
-    ("earrings_of_inner_light", "自分らしいニュアンスで", "In my own nuance."),
-    ("arcade_prize", "これからの私もよろしくね", "Future me, please too."),
-    ("true_to_self_lady_lipstick", "自由型のいい子は好き放題", "A free good kid runs wild."),
-    ("pig_dream_piggy_bank", "ご褒美は…目を閉じて？", "Reward? Close your eyes."),
-    ("detour_research_notebook", "くずれて　ふれて　ふるえて", "Crumble, touch, tremble."),
-    ("life_log_to_the_dream", "澄み渡った空に", "Into the clear sky."),
-    ("secret_training_cardigan", "世界で一つ響かせたい", "One sound for the world."),
-    ("ever_rolling_source_of_energy", "無邪気に駆け抜ければ", "Run on innocently."),
-    ("a_new_me", "ひとりきりの部屋で", "Alone in my room."),
-    ("everyday_belongings", "ミチハツヅキ　アスヲシルノ", "The path goes on—I know tomorrow."),
-    ("the_me_who_deserves_it", "ずっと先もこの声が届くまで", "Until this voice reaches far ahead."),
+    ("towel_that_fights_with_me", "信じて進むだけ", "Just believe and go"),
+    ("earphones_that_shield_me", "あのね。", "Hey, listen"),
+    ("earrings_of_inner_light", "自分らしいニュアンスで", "In my own nuance"),
+    ("arcade_prize", "これからの私もよろしくね", "Future me, please too"),
+    ("true_to_self_lady_lipstick", "自由型のいい子は好き放題", "A free good kid runs wild"),
+    ("pig_dream_piggy_bank", "ご褒美は…目を閉じて？", "Reward? Close your eyes"),
+    ("detour_research_notebook", "くずれて　ふれて　ふるえて", "Crumble, touch, tremble"),
+    ("life_log_to_the_dream", "澄み渡った空に", "Into the clear sky"),
+    ("secret_training_cardigan", "世界で一つ響かせたい", "One sound for the world"),
+    ("ever_rolling_source_of_energy", "無邪気に駆け抜ければ", "Run on innocently"),
+    ("a_new_me", "ひとりきりの部屋で", "Alone in my room"),
+    ("everyday_belongings", "ミチハツヅキ　アスヲシルノ", "The path goes on—I know tomorrow"),
+    ("the_me_who_deserves_it", "ずっと先もこの声が届くまで", "Until this voice reaches far ahead"),
 ]
 
 ROOT_TEXT = {

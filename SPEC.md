@@ -331,19 +331,19 @@ art/models/  art/previews/       # Blockbench ファイルとプレビュー画�
 
 | # | タイトル | 英語 | アイテム |
 |---|---|---|---|
-| 1 | 信じて進むだけ | Just believe and go. | `towel_that_fights_with_me`(共に戦うタオル) |
-| 2 | あのね。 | Hey, listen. | `earphones_that_shield_me`(自分を守るイヤホン) |
-| 3 | 自分らしいニュアンスで | In my own nuance. | `earrings_of_inner_light`(内なる光の耳飾り) |
-| 4 | これからの私もよろしくね | Future me, please too. | `arcade_prize`(ゲーセンの戦利品) |
-| 5 | 自由型のいい子は好き放題 | A free good kid runs wild. | `true_to_self_lady_lipstick`(等身大のレディリップ) |
-| 6 | ご褒美は…目を閉じて？ | Reward? Close your eyes. | `pig_dream_piggy_bank`(ピッグドリーム貯金箱) |
-| 7 | くずれて　ふれて　ふるえて | Crumble, touch, tremble. | `detour_research_notebook`(みちくさ研究ノート) |
-| 8 | 澄み渡った空に | Into the clear sky. | `life_log_to_the_dream`(夢へのライフログ) |
-| 9 | 世界で一つ響かせたい | One sound for the world. | `secret_training_cardigan`(ひみつ特訓カーデ) |
-| 10 | 無邪気に駆け抜ければ | Run on innocently. | `ever_rolling_source_of_energy`(転がり続ける元気の源) |
-| 11 | ひとりきりの部屋で | Alone in my room. | `a_new_me`(新しい、私) |
-| 12 | ミチハツヅキ　アスヲシルノ | The path goes on—I know tomorrow. | `everyday_belongings`(いつもの持ち物) |
-| 13 | ずっと先もこの声が届くまで | Until this voice reaches far ahead. | `the_me_who_deserves_it`(ふさわしい、私) |
+| 1 | 信じて進むだけ | Just believe and go | `towel_that_fights_with_me`(共に戦うタオル) |
+| 2 | あのね。 | Hey, listen | `earphones_that_shield_me`(自分を守るイヤホン) |
+| 3 | 自分らしいニュアンスで | In my own nuance | `earrings_of_inner_light`(内なる光の耳飾り) |
+| 4 | これからの私もよろしくね | Future me, please too | `arcade_prize`(ゲーセンの戦利品) |
+| 5 | 自由型のいい子は好き放題 | A free good kid runs wild | `true_to_self_lady_lipstick`(等身大のレディリップ) |
+| 6 | ご褒美は…目を閉じて？ | Reward? Close your eyes | `pig_dream_piggy_bank`(ピッグドリーム貯金箱) |
+| 7 | くずれて　ふれて　ふるえて | Crumble, touch, tremble | `detour_research_notebook`(みちくさ研究ノート) |
+| 8 | 澄み渡った空に | Into the clear sky | `life_log_to_the_dream`(夢へのライフログ) |
+| 9 | 世界で一つ響かせたい | One sound for the world | `secret_training_cardigan`(ひみつ特訓カーデ) |
+| 10 | 無邪気に駆け抜ければ | Run on innocently | `ever_rolling_source_of_energy`(転がり続ける元気の源) |
+| 11 | ひとりきりの部屋で | Alone in my room | `a_new_me`(新しい、私) |
+| 12 | ミチハツヅキ　アスヲシルノ | The path goes on—I know tomorrow | `everyday_belongings`(いつもの持ち物) |
+| 13 | ずっと先もこの声が届くまで | Until this voice reaches far ahead | `the_me_who_deserves_it`(ふさわしい、私) |
 
 - 注意: `inventory_changed` はプレイヤーの持ち物が変わったときに判定する。ふつうの遊び方(チェスト・考古学で拾う)では必ず持ち物を通るので達成される。`/curios replace` などで持ち物を通さずに直接 Curios の枠に入れた場合は達成されない。
 - 確認(専用サーバー + クライアント、2026-11-30): `advancement revoke` のあと13種を `give` → 13個とも達成(サーバーのログの「has made the advancement」、トースト)、ルートも達成、進捗画面のタブにタイトル・説明・背景が出る(自動スクリーンショット)。
