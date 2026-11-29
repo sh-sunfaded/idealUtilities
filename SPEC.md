@@ -1,0 +1,215 @@
+# Ideal Utilities — SPEC(プロトタイプ版)
+
+学マス 1stシングル曲カードの固有Pアイテム13種をモチーフにした Minecraft mod。
+この文書はプロトタイプの実装範囲と仕様を定める。数値の正本は `ideal_utilities_spec_v1.toml`(以下 spec_v1)とし、本書と食い違う場合は本書を優先して spec_v1 を更新する。
+
+- 「(仮)」は未確認の初期値。
+- 時間は tick(20 tick = 1秒)。
+
+---
+
+## 1. 基本情報
+
+| 項目 | 値 |
+|---|---|
+| mod_id | `idealutilities` |
+| 表示名 | Ideal Utilities |
+| パッケージ | `org.sunfaded.idealutilities` |
+| 作者 | sh_sunfaded |
+| Minecraft | 1.21.1 |
+| ローダー | NeoForge 21.1.x(ModDevGradle) |
+| Java | 21 |
+
+### 依存mod
+
+| mod | 区分 | バージョン | 用途 |
+|---|---|---|---|
+| NeoForge | 必須 | 21.1.x 以上 | ローダー(Mixin 同梱) |
+| Curios API | 必須 | 9.4.0+1.21.1 以上 | 装備スロット・装備時の描画 |
+| AppleSkin | 任意 | — | 満腹度上限変更時の表示連携(要検討) |
+
+Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `https://maven.theillusivec4.top/`)。
+コンパイル時は `:api` 分類子を `compileOnly`、実行時は本体を `runtimeOnly`。
+
+---
+
+## 2. プロトタイプの目的と範囲
+
+**目的**: 13アイテムが登録され、Curios 装備品が身体に表示され、各効果が最低限動くことを確認する。
+
+| 区分 | 範囲 |
+|---|---|
+| 含める | アイテム・ブロック登録、テクスチャ、lang(ja/en)、Curios スロット設定、**装備品の身体表示**、全13アイテムの効果 |
+| 含めない | 入手方法(レシピ・ルート)、ツールチップ文章の作り込み、効果のバランス調整、他mod連携 |
+
+入手はクリエイティブタブのみ。
+
+---
+
+## 3. アイテム一覧
+
+| # | ID | 日本語名 | 種別 | スロット | 身体表示 |
+|---|---|---|---|---|---|
+| 1 | `towel_that_fights_with_me` | 共に戦うタオル | Curios | necklace | 首(胸の前に垂らす) |
+| 2 | `earphones_that_shield_me` | 自分を守るイヤホン | Curios | head | 両耳 |
+| 3 | `earrings_of_inner_light` | 内なる光の耳飾り | Curios | head | 両耳の下 |
+| 4 | `arcade_prize` | ゲーセンの戦利品 | Curios | charm | 腰のチャーム位置 |
+| 5 | `true_to_self_lady_lipstick` | 等身大のレディリップ | Curios | charm | 腰のチャーム位置 |
+| 6 | `pig_dream_piggy_bank` | ピッグドリーム貯金箱 | ブロック | — | — |
+| 7 | `detour_research_notebook` | みちくさ研究ノート | アイテム | — | — |
+| 8 | `life_log_to_the_dream` | 夢へのライフログ | アイテム | — | — |
+| 9 | `secret_training_cardigan` | ひみつ特訓カーデ | Curios | body | 胴・両腕(服として重ねる) |
+| 10 | `ever_rolling_source_of_energy` | 転がり続ける元気の源 | Curios | charm | 腰のチャーム位置 |
+| 11 | `a_new_me` | 新しい、私 | 剣 | — | (手持ちはバニラ通り) |
+| 12 | `everyday_belongings` | いつもの持ち物 | Curios | belt | 腰の後ろ |
+| 13 | `the_me_who_deserves_it` | ふさわしい、私 | アイテム | — | — |
+
+### Curios スロット
+
+標準スロットのみ使用(新しいスロットは作らない)。
+
+| スロット | 枠数 | 入るアイテム |
+|---|---|---|
+| head | 2 | 2, 3 |
+| charm | 3 | 4, 5, 10 |
+| necklace | 1 | 1 |
+| body | 1 | 9 |
+| belt | 1 | 12 |
+
+- 枠数は `data/idealutilities/curios/slots/*.json`、プレイヤーへの付与は `data/idealutilities/curios/entities/players.json`。
+- スロット割り当ては `data/curios/tags/item/<slot>.json`。
+- 同じアイテムの重複装備は不可(`ICurioItem#canEquip` で判定)。
+
+---
+
+## 4. 装備品の身体表示
+
+### 4.1 方式
+
+- Curios の `ICurioRenderer` を装備品ごとに実装し、クライアント起動時(`FMLClientSetupEvent`)に `CuriosRendererRegistry.register(item, supplier)` で登録する。
+- 描画は `HumanoidModel` の部位(`head` / `body` / `rightArm` / `leftArm`)の変換に追従させる。
+  - `ICurioRenderer.followBodyRotations(entity, model)` で姿勢を合わせる。
+  - しゃがみ時は `ICurioRenderer.translateIfSneaking` / `rotateIfSneaking` を使う。
+- 見た目の表現は2段階で進める。
+
+| 段階 | 表現 | 対象 |
+|---|---|---|
+| プロトタイプ(本書) | **アイテムのテクスチャを厚み付きの板として描画**(`ItemRenderer` + `ItemDisplayContext.FIXED`)。カーディガンのみ服レイヤー | 1, 2, 3, 4, 5, 10, 12 / 9 |
+| 本実装(後日) | Blockbench で作った専用3Dモデルに置き換え | 全装備品 |
+
+### 4.2 部位ごとの配置(プロトタイプ)
+
+座標はモデルの部位原点からのオフセット(単位: 1/16 ブロック = 1px)、スケールはアイテム描画に対する倍率。数値はすべて(仮)で、実機で調整する。
+
+| # | アイテム | 追従部位 | 位置 | 回転 | スケール | 備考 |
+|---|---|---|---|---|---|---|
+| 1 | タオル | body | 首元の前面(y=+1, z=-2.2) | 前に垂れるよう X 軸 0° | 0.55 | 胸当て装備時は z を外側へ 1px |
+| 2 | イヤホン | head | 左右の耳(x=±4.2, y=-3.5) | 外向き Y 軸 ±90° | 0.20 | 左右2つ描画 |
+| 3 | イヤリング | head | 左右の耳の下(x=±4.2, y=-1.5) | 外向き Y 軸 ±90° | 0.18 | 左右2つ描画。ヘルメット着用時も表示 |
+| 4・5・10 | チャーム | body | 腰の右側(x=+3.5, y=+11, z=-2.2) から前→左へ並べる | Z 軸 10° | 0.30 | 装備している charm の枠順に配置位置を割り当て(最大3) |
+| 9 | カーディガン | body / rightArm / leftArm | 服レイヤー | — | 1.0 | 4.3 参照 |
+| 12 | ポーチ | body | 腰の後ろ(y=+10.5, z=+2.3) | Y 軸 180° | 0.45 | |
+
+### 4.3 カーディガン(服レイヤー)
+
+- バニラ防具と同じ仕組みで、`HumanoidModel`(膨らみ 0.25)にテクスチャ `textures/models/curios/secret_training_cardigan.png`(64×32、防具レイヤーと同じ配置)を貼って描画する。
+- 胴体と両腕を覆い、胸当て(チェストプレート)を着ていてもその下に見える厚み(仮)とする。
+- テクスチャは要作成(プロトタイプはミントグリーン単色+白い前立て・ボタンの簡易版で可)。
+
+### 4.4 表示のルール
+
+| 条件 | 挙動 |
+|---|---|
+| Curios の表示切り替え(スロットの目のボタン)がオフ | 描画しない(Curios 標準機能) |
+| 透明化の効果中 | 描画しない |
+| 一人称視点 | 描画しない(三人称・他プレイヤーからのみ見える) |
+| 防具立て | 対象外(プレイヤーのみ) |
+| マルチプレイ | 他プレイヤーにも見える(Curios の同期を利用) |
+
+---
+
+## 5. 効果仕様
+
+詳細な数値は spec_v1 を参照。ここでは実装の要点のみ記す。
+
+| # | 効果 | 実装 |
+|---|---|---|
+| 1 | 移動速度 +10%(仮)、ジャンプ力 +0.05(高さ 約1.54ブロック) | `ICurioItem#getAttributeModifiers`(`generic.movement_speed` / `generic.jump_strength`) |
+| 2 | 飛び道具のダメージを1回無効化。以後 600 tick(30秒)は無効化しない | `LivingIncomingDamageEvent` で `DamageTypeTags.IS_PROJECTILE` をキャンセル、`ItemCooldowns` |
+| 3 | 暗視(常時) | `curioTick` で 100 tick ごとに 400 tick の暗視を付与、外したら解除 |
+| 4 | ドロップ増加 +1、幸運 +1 | `ICurioItem#getLootingLevel` / `getFortuneLevel` |
+| 5 | 村人・行商人の取引で村の英雄 I 相当の値引き(仮) | `PlayerInteractEvent.EntityInteract` で `MerchantOffer#specialPriceDiff` を調整 |
+| 6 | 経験値を貯めるブロック。右クリックで1レベル預け、しゃがみ右クリックで引き出す(仮)。上限 1395 ポイント(仮) | `Block` + `BlockEntity` + `BlockItem`、データコンポーネント `idealutilities:stored_xp` |
+| 7 | 右クリックで 16×16・16色(仮)のお絵かき画面。絵をアイテムに保存 | 独自 `Screen`、データコンポーネント `idealutilities:pixel_art`、C→S パケット |
+| 8 | 初回スポーン・死亡・就寝の地点を時系列で記録し、右クリックで一覧表示 | データアタッチメント `idealutilities:life_log`(`copyOnDeath`)、S→C パケット |
+| 9 | 拾う経験値 ×1.5(仮)、端数は確率で切り上げ | `PlayerXpEvent.PickupXp` |
+| 10 | 満腹度・隠し満腹度の上限 24。20〜24 はバニラの満腹と同じ扱い | Mixin(`FoodData`)、HUD に2アイコン追加 |
+| 11 | 攻撃力 7.5 / 攻撃速度 1.6 / 耐久 1800 / エンチャント力 22(すべて仮)。エンチャントの数・組み合わせ制限なし | 独自 `Tier` + `SwordItem`、`AnvilUpdateEvent` |
+| 12 | Bキーで5マスの持ち物画面(手持ち右クリックでも可(仮)) | `KeyMapping` → C→S パケット → メニュー、`minecraft:container` コンポーネント |
+| 13 | 右クリックで音の弾(射程 32、クールタイム 100 tick(仮))。命中したモブを「殴られた状態」にする(ダメージなし)。ボスにも有効 | 独自発射体エンティティ、`setLastHurtByMob` / `setTarget`、ボスは個別処理 |
+
+### 5.1 補足
+
+- **8 ライフログ**: 記録はプレイヤー側に保存し、アイテムを持っていなくても記録する。件数上限なし(仮)。他人の記録は見られない。
+- **10 おにぎり**: 外したら上限を 20 に戻し、超過分は切り捨てる。
+- **11 剣**: 金床で合成しても修理コストが増えず、費用は最大 39 レベル。剣用でないエンチャントは対象外(仮)、各エンチャントの最大レベルはバニラのまま(仮)。
+- **12 ポーチ**: ポーチ自身とシュルカーボックスは入れられない。外しても中身はアイテムに残る。
+- **13 拡声器**: 動物はパニック、敵対モブは使用者をターゲット(追跡中の相手から切り替え)、中立モブは怒る。村人・プレイヤーは対象外(仮)。ボスはウィザー=攻撃対象、エンダードラゴン=突進フェーズ、ウォーデン=怒り最大、エルダーガーディアン=攻撃対象。
+
+---
+
+## 6. ディレクトリ構成(予定)
+
+```
+src/main/java/org/sunfaded/idealutilities/
+  Idealutilities.java            # @Mod エントリポイント
+  registry/                      # ModItems, ModBlocks, ModBlockEntities, ModEntities,
+                                 # ModDataComponents, ModAttachments, ModMenus, ModTabs
+  item/                          # CurioPItem と各アイテムクラス
+  block/                         # PiggyBankBlock, PiggyBankBlockEntity
+  entity/                        # SoundWaveProjectile
+  event/                         # 効果のイベントハンドラ
+  network/                       # パケット
+  mixin/                         # FoodData の上限変更
+  client/
+    renderer/curio/              # ICurioRenderer 実装(装備品ごと)
+    screen/                      # お絵かき画面、ライフログ画面、ポーチ画面
+    KeyBindings.java
+src/main/resources/
+  assets/idealutilities/
+    textures/item/               # 16×16 アイテムテクスチャ(作成済み)
+    textures/models/curios/      # 身体表示用テクスチャ(カーディガンなど)
+    models/item/  models/block/  blockstates/  lang/
+  data/curios/tags/item/         # スロット割り当て
+  data/idealutilities/curios/    # slots/, entities/
+  idealutilities.mixins.json
+src/main/templates/META-INF/neoforge.mods.toml
+```
+
+---
+
+## 7. 実装の順序
+
+1. **土台**: MDK からプロジェクト作成、mod_id・パッケージ変更、Curios 依存、13アイテムの登録・テクスチャ・lang・スロット設定(既存の gakumasitems プロジェクトを移植)
+2. **身体表示**: `ICurioRenderer` 共通基底クラス(アイテムを部位に貼る処理)→ 2・3(頭)→ 1・12(胴)→ 4・5・10(チャーム)→ 9(服レイヤー)
+3. **単純な効果**: 1, 3, 4, 9, 11
+4. **イベント系**: 2, 5, 13
+5. **データ保存系**: 8, 12, 6
+6. **作り込み系**: 7, 10
+
+## 8. 完了条件(プロトタイプ)
+
+- [ ] `./gradlew runClient` で起動し、クリエイティブタブに13アイテムが並ぶ
+- [ ] Curios 装備品8種がそれぞれのスロットに装備でき、三人称で身体に表示される
+- [ ] 表示切り替えボタン・透明化・しゃがみで表示が正しく変わる
+- [ ] 13アイテムすべての効果が §5 の通りに動く
+- [ ] 装備を外すと効果と表示が消える
+- [ ] サーバー(`runServer`)にクライアント2台で接続し、相手の装備が見え、8・12 のデータが再ログイン後も残る
+
+## 9. 未決定事項
+
+- 入手方法(レシピ・ルート・取引)
+- ツールチップの文章
+- 本実装用の3Dモデル(Blockbench)と身体表示用テクスチャ
+- mod の説明文・ライセンス
+- 「(仮)」の数値の最終確認
