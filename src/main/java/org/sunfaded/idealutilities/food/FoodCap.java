@@ -9,6 +9,9 @@ public interface FoodCap {
 
     int idealutilities$getMaxFood();
 
-    /** Sets the cap; lowering it trims the food level (and saturation, which never exceeds food). */
-    void idealutilities$setMaxFood(int max);
+    /**
+     * Sets the cap. With {@code trimExcess}, lowering it also trims the food level (and saturation, which
+     * never exceeds food). Only the server trims: the server is authoritative for food and syncs it.
+     */
+    void idealutilities$setMaxFood(int max, boolean trimExcess);
 }
