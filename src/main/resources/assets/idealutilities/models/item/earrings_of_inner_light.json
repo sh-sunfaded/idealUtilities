@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "idealutilities:item/earrings_of_inner_light"
+  }
+}

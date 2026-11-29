@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "idealutilities:block/pig_dream_piggy_bank"
+    },
+    "facing=east": {
+      "model": "idealutilities:block/pig_dream_piggy_bank",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "idealutilities:block/pig_dream_piggy_bank",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "idealutilities:block/pig_dream_piggy_bank",
+      "y": 270
+    }
+  }
+}
