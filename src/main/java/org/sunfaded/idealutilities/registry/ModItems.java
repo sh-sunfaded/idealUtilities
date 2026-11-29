@@ -4,7 +4,12 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.SimpleTier;
+import org.sunfaded.idealutilities.item.ItemValues;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.sunfaded.idealutilities.Idealutilities;
@@ -45,10 +50,13 @@ public final class ModItems {
     public static final DeferredItem<Item> LIFE_LOG_TO_THE_DREAM = plain("life_log_to_the_dream");
     public static final DeferredItem<CurioPItem> SECRET_TRAINING_CARDIGAN = curio("secret_training_cardigan");
     public static final DeferredItem<CurioPItem> EVER_ROLLING_SOURCE_OF_ENERGY = curio("ever_rolling_source_of_energy");
-    /** Diamond-sword stats for now; the own Tier (7.5 / 1800 / 22) comes with the effects (SPEC §5 #11). */
+    /** #11 A New Me: own tier (SPEC §5). Anvil rules are in event/ANewMeHandler. */
+    public static final Tier A_NEW_ME_TIER = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
+            ItemValues.A_NEW_ME_DURABILITY, 8.0f, ItemValues.A_NEW_ME_ATTACK_DAMAGE_BONUS,
+            ItemValues.A_NEW_ME_ENCHANTABILITY, () -> Ingredient.of(Items.DIAMOND));
     public static final DeferredItem<SwordItem> A_NEW_ME = ITEMS.register("a_new_me",
-            () -> new SwordItem(Tiers.DIAMOND, new Item.Properties().rarity(Rarity.EPIC)
-                    .attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3, -2.4f))));
+            () -> new SwordItem(A_NEW_ME_TIER, new Item.Properties().rarity(Rarity.EPIC)
+                    .attributes(SwordItem.createAttributes(A_NEW_ME_TIER, 3, ItemValues.A_NEW_ME_ATTACK_SPEED))));
     public static final DeferredItem<CurioPItem> EVERYDAY_BELONGINGS = curio("everyday_belongings");
     public static final DeferredItem<Item> THE_ME_WHO_DESERVES_IT = plain("the_me_who_deserves_it");
 
