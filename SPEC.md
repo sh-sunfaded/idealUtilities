@@ -260,6 +260,62 @@ Artifacts mod と同じ方針で、**レシピは作らない**。13種すべて
 - **考古学**: 怪しい砂・砂利はルートテーブルの結果の**最初の1個しか使わない**ので、足しても出てこない。独自のモディファイア `idealutilities:replace_with_chance`(`loot/ReplaceWithChanceModifier`、`registry/ModLootModifiers`)で、確率で生成結果を**このアイテム1個に置き換える**(元の宝は出ない)。`data/idealutilities/loot_modifiers/archaeology/<id>.json` に `item` と `chance`。
 - モディファイアが効く経路: チェスト(`LootTable#fill`)・怪しい砂利(`BrushableBlockEntity`)・試練の間の宝物庫(`VaultBlockEntity`)・`/loot` コマンドは、どれも同じ `LootTable#getRandomItems(LootContext)` を通り、そこで NeoForge がモディファイアを適用する(ソースで確認)。対象のテーブルは一番外側のテーブルの ID で判定されるので、`chests/trial_chambers/reward` の中で呼ばれる `reward_common` などには二重にはかからない。
 
+#### 5.2.1 出現率の測定(2026-11-30)
+
+`tools/test/loot_stats.py`: 専用サーバーに RCON でつなぎ、各テーブルを `/loot give Dev loot minecraft:<テーブル>` で N 回回し、`/clear Dev <アイテム> 0` でこの mod のアイテムが入った回数を数える(`/loot` は実際のチェスト・怪しい砂利・宝物庫と同じ経路でモディファイアが効く)。考古学のテーブルでは、この mod のアイテムが出た回に全体が1個だけかも数える。使い方はスクリプトの先頭に書いた。
+
+1000回では 2.5σ ほどずれたもの(廃坑のポーチ 3.3%、試練の宝物庫(不吉)の戦利品 2.4% など)があったので 10000回でも測った。10000回では全項目が仕様の確率から ±2.2σ 以内(48項目)で、1000回のずれは偶然のばらつきだった。
+
+| テーブル | アイテム | 仕様 | 1000回 | 10000回 |
+|---|---|---|---|---|
+| `chests/village/village_plains_house` | `towel_that_fights_with_me` | 5% | 5.3% | 5.26% |
+| `chests/village/village_plains_house` | `true_to_self_lady_lipstick` | 5% | 4.6% | 5.07% |
+| `chests/village/village_plains_house` | `pig_dream_piggy_bank` | 6% | 6.6% | 6.24% |
+| `chests/village/village_plains_house` | `ever_rolling_source_of_energy` | 6% | 5.1% | 6.23% |
+| `chests/village/village_desert_house` | `towel_that_fights_with_me` | 5% | 4.8% | 5.06% |
+| `chests/village/village_desert_house` | `true_to_self_lady_lipstick` | 5% | 4.5% | 5.00% |
+| `chests/village/village_desert_house` | `pig_dream_piggy_bank` | 6% | 5.7% | 6.11% |
+| `chests/village/village_desert_house` | `ever_rolling_source_of_energy` | 6% | 7.0% | 6.01% |
+| `chests/village/village_savanna_house` | `towel_that_fights_with_me` | 5% | 4.2% | 5.15% |
+| `chests/village/village_savanna_house` | `pig_dream_piggy_bank` | 6% | 7.8% | 6.00% |
+| `chests/village/village_savanna_house` | `ever_rolling_source_of_energy` | 6% | 6.0% | 6.06% |
+| `chests/village/village_snowy_house` | `towel_that_fights_with_me` | 5% | 5.6% | 4.52% |
+| `chests/village/village_snowy_house` | `pig_dream_piggy_bank` | 6% | 5.6% | 6.31% |
+| `chests/village/village_snowy_house` | `secret_training_cardigan` | 6% | 6.5% | 6.41% |
+| `chests/village/village_snowy_house` | `ever_rolling_source_of_energy` | 6% | 6.6% | 6.05% |
+| `chests/village/village_taiga_house` | `towel_that_fights_with_me` | 5% | 5.6% | 5.05% |
+| `chests/village/village_taiga_house` | `pig_dream_piggy_bank` | 6% | 5.4% | 6.06% |
+| `chests/village/village_taiga_house` | `ever_rolling_source_of_energy` | 6% | 6.6% | 6.11% |
+| `chests/abandoned_mineshaft` | `towel_that_fights_with_me` | 5% | 5.4% | 5.00% |
+| `chests/abandoned_mineshaft` | `everyday_belongings` | 5% | 3.3% | 5.32% |
+| `chests/ancient_city` | `earphones_that_shield_me` | 3% | 3.1% | 2.89% |
+| `chests/ancient_city` | `a_new_me` | 2% | 2.0% | 2.05% |
+| `chests/ancient_city` | `the_me_who_deserves_it` | 3% | 3.5% | 2.66% |
+| `chests/buried_treasure` | `earrings_of_inner_light` | 5% | 5.4% | 4.70% |
+| `chests/buried_treasure` | `pig_dream_piggy_bank` | 6% | 7.3% | 5.61% |
+| `chests/underwater_ruin_big` | `earrings_of_inner_light` | 5% | 4.7% | 5.03% |
+| `archaeology/ocean_ruin_warm` | `earrings_of_inner_light` | 5% | 4.3% | 4.96% |
+| `archaeology/ocean_ruin_cold` | `earrings_of_inner_light` | 5% | 4.6% | 4.75% |
+| `chests/trial_chambers/reward` | `arcade_prize` | 4% | 3.6% | 3.88% |
+| `chests/trial_chambers/reward_ominous` | `arcade_prize` | 4% | 2.4% | 4.03% |
+| `chests/woodland_mansion` | `arcade_prize` | 4% | 3.9% | 4.20% |
+| `chests/woodland_mansion` | `true_to_self_lady_lipstick` | 5% | 5.8% | 5.04% |
+| `chests/woodland_mansion` | `the_me_who_deserves_it` | 3% | 3.4% | 3.17% |
+| `chests/village/village_cartographer` | `detour_research_notebook` | 5% | 4.7% | 5.17% |
+| `chests/stronghold_library` | `detour_research_notebook` | 5% | 4.8% | 5.15% |
+| `chests/stronghold_library` | `life_log_to_the_dream` | 5% | 4.9% | 4.89% |
+| `archaeology/trail_ruins_rare` | `detour_research_notebook` | 5% | 5.0% | 4.74% |
+| `chests/shipwreck_map` | `life_log_to_the_dream` | 5% | 5.0% | 4.93% |
+| `chests/village/village_shepherd` | `secret_training_cardigan` | 6% | 5.3% | 6.14% |
+| `chests/shipwreck_supply` | `ever_rolling_source_of_energy` | 6% | 5.4% | 6.04% |
+| `chests/shipwreck_supply` | `everyday_belongings` | 5% | 4.9% | 5.29% |
+| `chests/end_city_treasure` | `a_new_me` | 2% | 2.1% | 2.03% |
+| `chests/bastion_treasure` | `a_new_me` | 2% | 1.7% | 2.28% |
+| `chests/desert_pyramid` | `everyday_belongings` | 5% | 5.0% | 5.19% |
+| `chests/pillager_outpost` | `the_me_who_deserves_it` | 3% | 2.4% | 3.34% |
+
+考古学で置き換えが起きた回(10000回×3テーブルのうち 1445 回)は、すべて結果がそのアイテム1個だけ(NG 0 回)。
+
 ## 6. ディレクトリ構成(予定)
 
 ```
