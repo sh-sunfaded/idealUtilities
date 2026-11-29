@@ -17,6 +17,7 @@ import org.sunfaded.idealutilities.item.ArcadePrizeItem;
 import org.sunfaded.idealutilities.item.BelongingsItem;
 import org.sunfaded.idealutilities.item.CurioPItem;
 import org.sunfaded.idealutilities.item.EarringsItem;
+import org.sunfaded.idealutilities.item.LifeLogItem;
 import org.sunfaded.idealutilities.item.TowelItem;
 
 import java.util.List;
@@ -48,7 +49,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> PIG_DREAM_PIGGY_BANK = ITEMS.register("pig_dream_piggy_bank",
             () -> new BlockItem(ModBlocks.PIG_DREAM_PIGGY_BANK.get(), props()));
     public static final DeferredItem<Item> DETOUR_RESEARCH_NOTEBOOK = plain("detour_research_notebook");
-    public static final DeferredItem<Item> LIFE_LOG_TO_THE_DREAM = plain("life_log_to_the_dream");
+    public static final DeferredItem<LifeLogItem> LIFE_LOG_TO_THE_DREAM = ITEMS.register("life_log_to_the_dream",
+            () -> new LifeLogItem(props()));
     public static final DeferredItem<CurioPItem> SECRET_TRAINING_CARDIGAN = curio("secret_training_cardigan");
     public static final DeferredItem<CurioPItem> EVER_ROLLING_SOURCE_OF_ENERGY = curio("ever_rolling_source_of_energy");
     /** #11 A New Me: own tier (SPEC §5). Anvil rules are in event/ANewMeHandler. */

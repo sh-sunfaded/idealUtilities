@@ -159,8 +159,11 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | ペイロード C→S | `idealutilities:open_belongings`(`network/OpenBelongingsPayload`) | 中身なし。B キーで送り、サーバーが belt のポーチを開く |
 | キー | `key.idealutilities.open_belongings`(カテゴリ `key.categories.idealutilities`、初期 B) | `client/KeyBindings` |
 | コンポーネント | `minecraft:container`(バニラ) | ポーチの中身(5枠) |
+| アタッチメント | `idealutilities:life_log`(`registry/ModAttachments`) | プレイヤーのライフログ(`lifelog/LifeLog` = `LifeLogEntry` のリスト)。Codec で保存、`copyOnDeath` |
+| ペイロード S→C | `idealutilities:life_log`(`network/LifeLogPayload`) | 本人の全記録。受け取ったクライアントが一覧画面を開く |
+| 翻訳 | `screen.idealutilities.life_log.all` / `.count` / `.dimension.<名前空間>.<パス>` | タブ「すべて」、件数、ディメンション名(無いディメンションは ID をそのまま表示) |
 
-ペイロードは `network/ModPayloads` でまとめて登録(バージョン文字列 `ModPayloads.VERSION`、形式を変えたら上げる)。
+ペイロードは `network/ModPayloads` でまとめて登録(バージョン文字列 `ModPayloads.VERSION`、形式を変えたら上げる)。S→C の処理は `client/ClientAccess` をラムダの中から呼ぶ(専用サーバーでクライアント用クラスを読み込まないため)。
 
 ## まだ無いもの
 

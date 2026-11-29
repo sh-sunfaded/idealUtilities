@@ -54,5 +54,10 @@
   "tooltip.idealutilities.the_me_who_deserves_it.2": "当たったモブがこちらを狙う(ダメージなし)",
   "message.idealutilities.piggy_bank.full": "貯金箱がいっぱいです",
   "message.idealutilities.piggy_bank.empty": "貯金箱は空っぽです",
-  "message.idealutilities.piggy_bank.no_xp": "預ける経験値がありません"
+  "message.idealutilities.piggy_bank.no_xp": "預ける経験値がありません",
+  "screen.idealutilities.life_log.all": "すべて",
+  "screen.idealutilities.life_log.count": "%s 件",
+  "screen.idealutilities.life_log.dimension.minecraft.overworld": "オーバーワールド",
+  "screen.idealutilities.life_log.dimension.minecraft.the_nether": "ネザー",
+  "screen.idealutilities.life_log.dimension.minecraft.the_end": "ジ・エンド"
 }

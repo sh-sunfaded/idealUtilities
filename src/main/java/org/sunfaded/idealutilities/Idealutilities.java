@@ -4,6 +4,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import org.sunfaded.idealutilities.registry.ModAttachments;
 import org.sunfaded.idealutilities.registry.ModBlockEntities;
 import org.sunfaded.idealutilities.registry.ModBlocks;
 import org.sunfaded.idealutilities.registry.ModDataComponents;
@@ -23,6 +24,7 @@ public class Idealutilities {
         ModDataComponents.COMPONENTS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
+        ModAttachments.ATTACHMENTS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);

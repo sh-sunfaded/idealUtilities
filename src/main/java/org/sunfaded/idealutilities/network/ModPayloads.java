@@ -18,5 +18,6 @@ public final class ModPayloads {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToServer(OpenBelongingsPayload.TYPE, OpenBelongingsPayload.STREAM_CODEC, OpenBelongingsPayload::handle);
+        registrar.playToClient(LifeLogPayload.TYPE, LifeLogPayload.STREAM_CODEC, LifeLogPayload::handle);
     }
 }
