@@ -30,6 +30,9 @@ public final class ItemValues {
     /** #3 Earrings of Inner Light: how often the effect is re-applied. */
     public static final int EARRINGS_REFRESH_TICKS = 100;
 
+    /** #10 Ever-Rolling Source of Energy: food / saturation cap while worn (12 icons). */
+    public static final int ONIGIRI_MAX_FOOD = 24;
+
     /** #9 Secret Training Cardigan: picked-up XP multiplier (仮: 1.5). */
     public static final double CARDIGAN_XP_MULTIPLIER = 1.5;
 
