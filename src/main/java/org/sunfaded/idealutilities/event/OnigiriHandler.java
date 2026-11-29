@@ -13,7 +13,8 @@ import top.theillusivec4.curios.api.CuriosApi;
 /**
  * #10 Ever-Rolling Source of Energy (SPEC §5): food cap 24 while worn, back to 20 (excess trimmed)
  * when removed. Runs every player tick on both sides: the client needs the cap too, otherwise it
- * refuses to start eating above 20. Also covers login and respawn without extra hooks.
+ * refuses to start eating above 20. Also covers login, respawn and dimension changes (new FoodData /
+ * new client player) without extra hooks.
  */
 @EventBusSubscriber(modid = Idealutilities.MODID)
 public final class OnigiriHandler {
@@ -26,7 +27,9 @@ public final class OnigiriHandler {
         FoodCap cap = (FoodCap) player.getFoodData();
         int wanted = isWearing(player) ? ItemValues.ONIGIRI_MAX_FOOD : FoodCap.VANILLA_MAX;
         if (cap.idealutilities$getMaxFood() != wanted) {
-            cap.idealutilities$setMaxFood(wanted);
+            // Trim only on the server. Right after login / respawn / dimension change the client has not
+            // received the Curios contents yet; trimming there would show 20 until the food changes.
+            cap.idealutilities$setMaxFood(wanted, !player.level().isClientSide());
         }
     }
 

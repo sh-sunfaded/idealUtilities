@@ -30,8 +30,11 @@ public abstract class FoodDataMixin implements FoodCap {
     }
 
     @Override
-    public void idealutilities$setMaxFood(int max) {
+    public void idealutilities$setMaxFood(int max, boolean trimExcess) {
         idealutilities$maxFood = max;
+        if (!trimExcess) {
+            return;
+        }
         if (foodLevel > max) {
             foodLevel = max;
         }
