@@ -95,7 +95,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 | 段階 | 表現 | 対象 |
 |---|---|---|
 | プロトタイプ(本書) | **アイテムのテクスチャを厚み付きの板として描画**(`ItemRenderer` + `ItemDisplayContext.FIXED`)。カーディガンのみ服レイヤー | 1, 2, 3, 4, 5, 10, 12 / 9 |
-| 本実装(後日) | Blockbench で作った専用3Dモデルに置き換え | 全装備品 |
+| 本実装 | Blockbench で作った専用3Dモデルに置き換え(**モデル・テクスチャ作成済み**、描画コードは未実装)。4.5 参照 | 1, 2, 3, 4, 5, 10, 12 |
 
 ### 4.2 部位ごとの配置(プロトタイプ)
 
@@ -114,7 +114,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 - バニラ防具と同じ仕組みで、`HumanoidModel`(膨らみ 0.25)にテクスチャ `textures/models/curios/secret_training_cardigan.png`(64×32、防具レイヤーと同じ配置)を貼って描画する。
 - 胴体と両腕を覆い、胸当て(チェストプレート)を着ていてもその下に見える厚み(仮)とする。
-- テクスチャは要作成(プロトタイプはミントグリーン単色+白い前立て・ボタンの簡易版で可)。
+- テクスチャは作成済み(ミントの陰影、Vネック、白い前立てとボタン、ポケット、リブ編みの裾・袖口)。外側レイヤーは作らない(膨らみ 0.25 の1枚)。
 
 ### 4.4 表示のルール
 
@@ -125,6 +125,28 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 | 一人称視点 | 描画しない(三人称・他プレイヤーからのみ見える) |
 | 防具立て | 対象外(プレイヤーのみ) |
 | マルチプレイ | 他プレイヤーにも見える(Curios の同期を利用) |
+
+### 4.5 3Dモデル(本実装)
+
+プロトタイプの板表示を置き換える専用モデル。座標の決まり・描画側の変換コード・charm の枠ごとのずらしは `PARTS.md`「身体表示モデルの座標」を正とする。
+
+- 形式: Java Block/Item モデル `assets/idealutilities/models/curio/<id>.json`(テクスチャ `textures/curio/<id>.png`、16×16)。`ModelEvent.RegisterAdditional` で `ModelResourceLocation.standalone` として登録し、`ModelBlockRenderer#renderModel`(cutout)で描く。
+- `textures/curio/` は `assets/minecraft/atlases/blocks.json` でブロックアトラスに追加済み。
+- 座標: Blockbench 上の立ったプレイヤー基準(足元 y=0、中心 x=z=8、北向き、+X = 右手側)。**首の点 (8,24,8) を head / body 部位の原点**に合わせる。1px = 1単位なのでスケールは 1.0(4.2 のスケールは板表示用)。
+- 編集用: `art/models/<id>.bbmodel`。生成スクリプト: `tools/art/gen_curio_models.py`。
+
+| # | アイテム | 部位 | 形 | 位置(Blockbench 座標の範囲) |
+|---|---|---|---|---|
+| 1 | タオル | body | 首から胸の前に垂れる水色の両端(先に赤白紺の縦ライン)+首の後ろ | (4,15,5)–(12,24,11) |
+| 2 | イヤホン | head | 白い完全ワイヤレス、左右対称の2パーツ(本体2×2×2+軸) | (2,26,7)–(14,30,9) |
+| 3 | イヤリング | head | 銀の金具+紫のしずく型の宝石、左右対称 | (2.5,24,7.5)–(13.5,27,9.5) |
+| 4 | ゲーセンの戦利品 | body(charm) | ピンクのネイル瓶+青い輪のストラップ | (9,8,3.5)–(12,15,5.5) |
+| 5 | リップ | body(charm) | 金のリップ+キャップ+金の鎖 | (9,8,3.5)–(13,15,5.5) |
+| 10 | おにぎり | body(charm) | 海苔付きおにぎり+赤い紐 | (8,8,3.5)–(12,15,5.5) |
+| 12 | ポーチ | body | 透明ポーチ(薄い水色の不透明で表現)+黄色いタオルロール+胴を一周する青いベルト | (3.5,11,5.5)–(12.5,17,12.5) |
+
+- charm 3種は枠0(右前の腰)の位置で作成。枠1・2 は描画側でずらす(仮: 枠1 = x −5、枠2 = (−2.5, −1, −1))。
+- 9 カーディガンは 4.3 の服レイヤーのまま(3Dモデルなし)。
 
 ---
 
@@ -178,12 +200,17 @@ src/main/java/org/sunfaded/idealutilities/
 src/main/resources/
   assets/idealutilities/
     textures/item/               # 16×16 アイテムテクスチャ(作成済み)
-    textures/models/curios/      # 身体表示用テクスチャ(カーディガンなど)
+    textures/models/curios/      # 服レイヤー用テクスチャ(カーディガン)
+    textures/curio/  models/curio/  # 装備品の3Dモデルとテクスチャ
+    textures/gui/                # 研究ノート・ライフログの画面アトラス
     models/item/  models/block/  blockstates/  lang/
   data/curios/tags/item/         # スロット割り当て
   data/idealutilities/curios/    # slots/, entities/
+  assets/minecraft/atlases/blocks.json  # textures/curio/ をブロックアトラスへ
   idealutilities.mixins.json
 src/main/templates/META-INF/neoforge.mods.toml
+tools/art/                       # テクスチャ・モデルの生成スクリプト(Python)
+art/models/  art/previews/       # Blockbench ファイルとプレビュー画像
 ```
 
 ---
@@ -209,7 +236,5 @@ src/main/templates/META-INF/neoforge.mods.toml
 ## 9. 未決定事項
 
 - 入手方法(レシピ・ルート・取引)
-- ツールチップの文章
-- 本実装用の3Dモデル(Blockbench)と身体表示用テクスチャ
 - mod の説明文・ライセンス
 - 「(仮)」の数値の最終確認
