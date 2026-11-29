@@ -1,0 +1,367 @@
+# =====================================================================
+# Ideal Utilities 仕様書 v1
+#   学マス 1stシングル曲カードの固有Pアイテム13種をモチーフにした Minecraft mod
+#
+#   - 「# 仮」は Claude が決めた初期値(未確認)。それ以外は確定。
+#   - 時間は tick(20 tick = 1秒)で表し、秒を併記。
+#   - impl は実装方針(NeoForge のイベント名・Curios のフックなど)。
+# =====================================================================
+
+[meta]
+spec_version = "1.0"
+updated = "2026-11-29"
+
+[mod]
+mod_id = "idealutilities"
+display_name = "Ideal Utilities"
+package = "org.sunfaded.idealutilities"
+author = "sh_sunfaded"
+description = ""                              # 未定
+creative_tab_icon = "towel_that_fights_with_me"
+license = ""                                  # 未定
+
+[environment]
+minecraft = "1.21.1"
+loader = "neoforge"
+java = "21"
+build = "ModDevGradle(公式MDK MDK-1.21.1-ModDevGradle を土台にする)"
+
+[[dependencies.required]]
+mod_id = "minecraft"
+version = "1.21.1"
+
+[[dependencies.required]]
+mod_id = "neoforge"
+version = "21.1.268 以上"
+note = "Mixin は NeoForge に同梱(別途導入不要)"
+
+[[dependencies.required]]
+mod_id = "curios"
+version = "9.4.0+1.21.1 以上"
+maven = "top.theillusivec4.curios:curios-neoforge"
+maven_repository = "https://maven.theillusivec4.top/"
+
+[[dependencies.optional]]
+mod_id = "appleskin"
+reason = "10の満腹度上限変更と表示を合わせる連携(要検討)"
+
+[curios]
+# Curios 標準スロットのみ使用(新しいスロットは作らない)。値は枠数。
+head = 2        # 2 イヤホン、3 イヤリング
+charm = 3       # 4 ゲーセンの戦利品、5 リップ、10 おにぎり
+necklace = 1    # 1 タオル
+body = 1        # 9 カーディガン
+belt = 1        # 12 ポーチ
+allow_duplicate_equip = false   # 同じアイテムを複数装備できない
+
+[common]
+rarity = "epic"
+curio_stack = 1
+textures = "16x16 手描き(gakumas_item16_v3)。ファイル名 = id"
+
+# ---------------------------------------------------------------------
+# 一覧
+#  #  id                              種別    スロット  モチーフ(アイドル / 曲)
+#  1  towel_that_fights_with_me       curio   necklace  花海咲季 / Fighting My Way
+#  2  earphones_that_shield_me        curio   head      月村手毬 / Luna say maybe
+#  3  earrings_of_inner_light         curio   head      有村麻央 / Fluorite
+#  4  arcade_prize                    curio   charm     紫雲清夏 / Tame-Lie-One-Step
+#  5  true_to_self_lady_lipstick      curio   charm     姫崎莉波 / clumsy trick
+#  6  pig_dream_piggy_bank            block   -         藤田ことね / 世界一可愛い私
+#  7  detour_research_notebook        item    -         篠澤広 / 光景
+#  8  life_log_to_the_dream           item    -         葛城リーリヤ / 白線
+#  9  secret_training_cardigan        curio   body      倉本千奈 / Wonder Scale
+# 10  ever_rolling_source_of_energy   curio   charm     花海佑芽 / The Rolling Riceball
+# 11  a_new_me                        sword   -         十王星南 / 小さな野望
+# 12  everyday_belongings             curio   belt      秦谷美鈴 / ツキノカメ
+# 13  the_me_who_deserves_it          item    -         雨夜燕 / 理論武装して
+# ---------------------------------------------------------------------
+
+
+# 1 ---------------------------------------------------------------------
+[[items]]
+no = 1
+id = "towel_that_fights_with_me"
+name_ja = "共に戦うタオル"
+name_en = "Towel That Fights with Me"
+kind = "curio"
+slot = "necklace"
+summary = "移動速度 +10%、ジャンプの高さ 約1.25 → 約1.54ブロック"
+impl = "ICurioItem#getAttributeModifiers(外すと自動で解除)"
+
+[[items.attributes]]
+attribute = "minecraft:generic.movement_speed"
+operation = "add_multiplied_base"
+amount = 0.10                   # 仮
+
+[[items.attributes]]
+attribute = "minecraft:generic.jump_strength"
+operation = "add_value"
+amount = 0.05                   # 0.42 → 0.47(最高到達点 約1.54ブロック)
+
+
+# 2 ---------------------------------------------------------------------
+[[items]]
+no = 2
+id = "earphones_that_shield_me"
+name_ja = "自分を守るイヤホン"
+name_en = "Earphones That Shield Me"
+kind = "curio"
+slot = "head"
+summary = "飛び道具のダメージを1回無効化し、その後30秒は無効化しない"
+impl = "LivingIncomingDamageEvent で DamageTypeTags.IS_PROJECTILE をキャンセル。クールタイムは ItemCooldowns"
+damage_tag = "minecraft:is_projectile"
+cooldown_ticks = 600            # 30秒
+cancel_knockback = true         # 仮
+block_sound = "minecraft:item.shield.block"   # 仮
+
+
+# 3 ---------------------------------------------------------------------
+[[items]]
+no = 3
+id = "earrings_of_inner_light"
+name_ja = "内なる光の耳飾り"
+name_en = "Earrings of Inner Light"
+kind = "curio"
+slot = "head"
+summary = "装備中ずっと暗視"
+impl = "ICurioItem#curioTick で付け直し、外したら解除"
+effect = "minecraft:night_vision"
+amplifier = 0
+duration_ticks = 400            # 20秒(点滅防止のため10秒より長く保つ)
+refresh_interval_ticks = 100    # 5秒ごと
+show_particles = false
+remove_on_unequip = true
+
+
+# 4 ---------------------------------------------------------------------
+[[items]]
+no = 4
+id = "arcade_prize"
+name_ja = "ゲーセンの戦利品"
+name_en = "Arcade Prize"
+kind = "curio"
+slot = "charm"
+summary = "ドロップ増加 +1、幸運 +1"
+impl = "ICurioItem#getLootingLevel / getFortuneLevel で 1 を返す(道具のエンチャントと加算)"
+looting_bonus = 1
+fortune_bonus = 1               # シルクタッチ使用時は無効
+
+
+# 5 ---------------------------------------------------------------------
+[[items]]
+no = 5
+id = "true_to_self_lady_lipstick"
+name_ja = "等身大のレディリップ"
+name_en = "True-to-Self Lady Lipstick"
+kind = "curio"
+slot = "charm"
+summary = "村人・行商人との取引で、村の英雄 I 相当の値引き(効果アイコン・贈り物なし)"
+impl = "PlayerInteractEvent.EntityInteract で AbstractVillager の MerchantOffer の specialPriceDiff を下げる"
+discount_equivalent = "hero_of_the_village_1"   # 仮
+applies_to = ["minecraft:villager", "minecraft:wandering_trader"]
+stacks_with_hero_effect = true
+
+
+# 6 ---------------------------------------------------------------------
+[[items]]
+no = 6
+id = "pig_dream_piggy_bank"
+name_ja = "ピッグドリーム貯金箱"
+name_en = "Pig Dream Piggy Bank"
+kind = "block"
+summary = "経験値を貯められるブロック。壊しても中身入りのアイテムとして残る"
+impl = "Block + BlockEntity + BlockItem。中身はデータコンポーネント idealutilities:stored_xp で引き継ぐ"
+stack = 1
+storage_unit = "points"
+capacity_points = 1395          # 仮: レベル30相当(0 = 上限なし)
+right_click = "1レベル分を預ける"            # 仮
+sneak_right_click = "1レベル分を引き出す"    # 仮
+hardness = 1.0
+blast_resistance = 6.0
+tool = "pickaxe"
+comparator_output = true        # 仮
+deposit_sound = "minecraft:entity.pig.ambient"   # 仮
+model = "豚の貯金箱のブロックモデル(要作成)"
+
+
+# 7 ---------------------------------------------------------------------
+[[items]]
+no = 7
+id = "detour_research_notebook"
+name_ja = "みちくさ研究ノート"
+name_en = "Detour Research Notebook"
+kind = "item"
+summary = "右クリックで16×16のお絵かき画面を開き、絵をアイテムに保存する"
+impl = "クライアント側の独自 Screen。絵はデータコンポーネント idealutilities:pixel_art に保存し、パケットでサーバーへ送る"
+stack = 1
+canvas_size = [16, 16]          # 仮
+palette = "minecraft_dye_16"    # 仮: 染料16色+透明
+pages = 1                       # 仮
+tooltip_preview = true
+copy_recipe = true              # 仮
+
+
+# 8 ---------------------------------------------------------------------
+[[items]]
+no = 8
+id = "life_log_to_the_dream"
+name_ja = "夢へのライフログ"
+name_en = "Life Log to the Dream"
+kind = "item"
+summary = "初めてワールドに出た地点から、死亡・就寝の地点をすべて記録し、右クリックで一覧表示"
+impl = "記録はプレイヤーに保存(NeoForge データアタッチメント、copyOnDeath)。アイテムは閲覧用の窓口"
+stack = 1
+
+[items.storage]
+attachment_id = "idealutilities:life_log"
+persist_on_death = true
+max_entries = 0                 # 仮: 上限なし
+recording_requires_item = false # 仮: 持っていなくても常に記録
+
+[[items.storage.events]]
+type = "first_spawn"
+neoforge_event = "PlayerEvent.PlayerLoggedInEvent"   # 記録が空のときに1件目
+
+[[items.storage.events]]
+type = "death"
+neoforge_event = "LivingDeathEvent"                  # 死因も記録
+
+[[items.storage.events]]
+type = "sleep"
+neoforge_event = "PlayerWakeUpEvent / PlayerSetSpawnEvent"
+
+[items.storage.entry_fields]
+type = "first_spawn / death / sleep"
+dimension = "例 minecraft:overworld"
+position = "x, y, z"
+game_day = "ワールドの経過日数"
+death_cause = "type = death のときのみ"
+
+[items.display]
+gui = "新しい順のリスト。種類で絞り込み"
+show_distance = true
+sync = "画面を開いたときにサーバーから送信"
+others_records = false          # 他人の記録は見られない
+delete_entries = false          # 仮
+
+
+# 9 ---------------------------------------------------------------------
+[[items]]
+no = 9
+id = "secret_training_cardigan"
+name_ja = "ひみつ特訓カーデ"
+name_en = "Secret Training Cardigan"
+kind = "curio"
+slot = "body"
+summary = "拾った経験値オーブの量が1.5倍"
+impl = "PlayerXpEvent.PickupXp"
+xp_multiplier = 1.5             # 仮
+rounding = "random"             # 端数は確率で切り上げ
+
+
+# 10 --------------------------------------------------------------------
+[[items]]
+no = 10
+id = "ever_rolling_source_of_energy"
+name_ja = "転がり続ける元気の源"
+name_en = "Ever-Rolling Source of Energy"
+kind = "curio"
+slot = "charm"
+summary = "満腹度・隠し満腹度の上限が 20 → 24(アイコン12個)。20〜24はバニラの満腹(20)と同じ扱い"
+impl = "Mixin で FoodData の上限を差し替え、HUD に2アイコン追加"
+max_food = 24
+max_saturation = 24
+full_threshold = 20
+can_eat_above_20 = true         # 仮
+on_unequip = "上限を20に戻し、超えた分は切り捨て"
+
+
+# 11 --------------------------------------------------------------------
+[[items]]
+no = 11
+id = "a_new_me"
+name_ja = "新しい、私"
+name_en = "A New Me"
+kind = "sword"
+summary = "ダイヤの剣の上位互換。エンチャントの数・組み合わせの制限なし"
+impl = "独自 Tier + SwordItem。金床の合成は AnvilUpdateEvent で制御"
+
+[items.sword]
+attack_damage = 7.5             # 仮: ダイヤ 7 / ネザライト 8
+attack_speed = 1.6
+durability = 1800               # 仮: ダイヤ 1561
+enchantability = 22             # 仮: ダイヤ 10
+repair_item = "minecraft:diamond"
+fire_resistant = false
+
+[items.enchanting]
+max_enchantments = 0            # 上限なし
+allow_exclusive = true          # 同時に付かない組み合わせも可
+no_prior_work_penalty = true    # 合成しても次回の費用が上がらない
+anvil_cost_cap = 39             # 「高すぎる!」にならない
+allow_non_sword_enchantments = false   # 仮
+keep_vanilla_max_level = true          # 仮
+
+
+# 12 --------------------------------------------------------------------
+[[items]]
+no = 12
+id = "everyday_belongings"
+name_ja = "いつもの持ち物"
+name_en = "Everyday Belongings"
+kind = "curio"
+slot = "belt"
+summary = "ベルトに装備中、Bキーで5マスの持ち物画面を開く"
+impl = "キー割り当て → パケット → サーバーでメニューを開く。中身は minecraft:container コンポーネント"
+slots = 5
+keybind = "key.keyboard.b"
+gui = "ホッパーと同じ1列5マス"
+open_by_right_click = true      # 仮
+forbidden_contents = ["idealutilities:everyday_belongings", "#minecraft:shulker_boxes"]
+keep_contents_on_unequip = true
+
+
+# 13 --------------------------------------------------------------------
+[[items]]
+no = 13
+id = "the_me_who_deserves_it"
+name_ja = "ふさわしい、私"
+name_en = "The Me Who Deserves It"
+kind = "item"
+summary = "右クリックで音の弾を撃ち、当たったモブを「プレイヤーに殴られたとき」と同じ状態にする(ダメージなし)"
+impl = "独自の発射体エンティティ(音符パーティクル)。命中時に setLastHurtByMob(player)、敵対モブは setTarget(player)。ボスは個別処理"
+stack = 1
+range_blocks = 32               # 仮
+projectile_speed = 2.0          # 仮
+pierce = false                  # 仮
+cooldown_ticks = 100            # 仮: 5秒
+fire_sound = "minecraft:block.note_block.bell"   # 仮
+damage = 0
+
+[items.reactions]
+animals = "パニックになって逃げる"
+hostile = "使ったプレイヤーをターゲットにする(追跡中の相手がいても切り替える)"
+neutral = "殴られたときと同じく怒る(ゾンビピグリン・オオカミ・アイアンゴーレムなど)"
+villagers = "対象外"            # 仮
+players = "対象外"
+bosses = true
+
+[items.reactions.boss]
+wither = "使ったプレイヤーを攻撃対象にする"
+ender_dragon = "使ったプレイヤーへの突進フェーズに切り替える"
+warden = "使ったプレイヤーへの怒りを最大にする"
+elder_guardian = "使ったプレイヤーを攻撃対象にする"
+
+
+# =====================================================================
+# 未決定
+# =====================================================================
+[undecided]
+items = [
+  "全アイテムの入手方法(クラフト / 宝箱 / 取引 など)",
+  "ツールチップの文章",
+  "装備時に体へ表示するか(render_on_body)",
+  "mod の説明文・ライセンス",
+  "「# 仮」の数値の最終確認",
+]
