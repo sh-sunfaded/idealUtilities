@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "idealutilities:item/towel_that_fights_with_me"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "idealutilities:item/ever_rolling_source_of_energy"
+  }
+}

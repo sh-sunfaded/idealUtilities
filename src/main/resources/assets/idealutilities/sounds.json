@@ -1,0 +1,24 @@
+{
+  "item.megaphone.shout": {
+    "subtitle": "subtitles.idealutilities.megaphone.shout",
+    "sounds": [
+      {
+        "name": "minecraft:block/note_block/bell",
+        "type": "file"
+      }
+    ]
+  },
+  "block.piggy_bank.deposit": {
+    "subtitle": "subtitles.idealutilities.piggy_bank.deposit",
+    "sounds": [
+      {
+        "name": "minecraft:mob/pig/say1",
+        "type": "file"
+      },
+      {
+        "name": "minecraft:mob/pig/say2",
+        "type": "file"
+      }
+    ]
+  }
+}

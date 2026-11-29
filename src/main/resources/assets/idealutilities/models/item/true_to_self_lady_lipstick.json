@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "idealutilities:item/true_to_self_lady_lipstick"
+  }
+}
