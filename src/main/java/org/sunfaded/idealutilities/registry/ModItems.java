@@ -11,6 +11,7 @@ import org.sunfaded.idealutilities.Idealutilities;
 import org.sunfaded.idealutilities.item.ArcadePrizeItem;
 import org.sunfaded.idealutilities.item.CurioPItem;
 import org.sunfaded.idealutilities.item.EarringsItem;
+import org.sunfaded.idealutilities.item.TowelItem;
 
 import java.util.List;
 
@@ -30,7 +31,8 @@ public final class ModItems {
         return ITEMS.register(id, () -> new Item(props()));
     }
 
-    public static final DeferredItem<CurioPItem> TOWEL_THAT_FIGHTS_WITH_ME = curio("towel_that_fights_with_me");
+    public static final DeferredItem<TowelItem> TOWEL_THAT_FIGHTS_WITH_ME = ITEMS.register("towel_that_fights_with_me",
+            () -> new TowelItem(props()));
     public static final DeferredItem<CurioPItem> EARPHONES_THAT_SHIELD_ME = curio("earphones_that_shield_me");
     public static final DeferredItem<EarringsItem> EARRINGS_OF_INNER_LIGHT = ITEMS.register("earrings_of_inner_light",
             () -> new EarringsItem(props()));

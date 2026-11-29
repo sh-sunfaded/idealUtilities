@@ -171,6 +171,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ### 5.1 補足
 
+- **1 タオル**(実装済み、`item/TowelItem`): `ICurioItem#getAttributeModifiers` で移動速度 +10%(add_multiplied_base)・ジャンプ力 +0.05(add_value)。付け外しは Curios が自動で行い、ツールチップにも「首に装備時:」として表示される。
 - **2 イヤホン**(実装済み、`event/EarphonesHandler`): Curios に装備中、`minecraft:is_projectile` のダメージ(0 より大きいもの。雪玉などは対象外)を1回キャンセルし、イヤホンに 600 tick の `ItemCooldowns` を付ける(Curios 欄のアイコンも暗くなる)。盾で防いだ音+アクションバーに「イヤホンが守ってくれた!」。ダメージ自体を無効にするのでノックバックも起きず、矢は跳ね返る。クールタイムは再ログイン・死亡でリセットされる(バニラの ItemCooldowns の仕様)。
 - **3 イヤリング**(実装済み、`item/EarringsItem`): `curioTick` で 100 tick ごと(と効果が無いとき)に暗視 400 tick(粒子なし・アイコンあり・ambient)を付け直す。外したときは、イヤリングが付けた暗視(ambient かつ残り 400 tick 以下)だけを消し、暗視のポーションは残す。
 - **4 ゲーセンの戦利品**(実装済み、`item/ArcadePrizeItem`): `ICurioItem#getLootingLevel` / `getFortuneLevel` で 1 を返す。Curios が NeoForge の `EnchantedEntityLootEvent` / `EnchantedBlockLootEvent` でルートテーブルのエンチャントレベルに加算するので、道具のドロップ増加・幸運と足し算になる(素手で掘ったときに効くかは実機で要確認)。シルクタッチ時はルートテーブルが幸運を読まない分岐に入るため効果なし。

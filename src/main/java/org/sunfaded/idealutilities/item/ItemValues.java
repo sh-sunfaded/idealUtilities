@@ -5,6 +5,12 @@ package org.sunfaded.idealutilities.item;
  * Values marked 仮 there are provisional.
  */
 public final class ItemValues {
+    /** #1 Towel That Fights with Me: movement speed, add_multiplied_base (仮: +10%). */
+    public static final double TOWEL_MOVEMENT_SPEED_BONUS = 0.10;
+
+    /** #1 Towel That Fights with Me: jump strength, add_value (0.42 -> 0.47, peak about 1.54 blocks). */
+    public static final double TOWEL_JUMP_STRENGTH_BONUS = 0.05;
+
     /** #4 Arcade Prize: added to Looting / Fortune while worn. */
     public static final int ARCADE_PRIZE_LOOTING_BONUS = 1;
     public static final int ARCADE_PRIZE_FORTUNE_BONUS = 1;
