@@ -3,7 +3,7 @@
     "subtitle": "subtitles.idealutilities.megaphone.shout",
     "sounds": [
       {
-        "name": "minecraft:block/note_block/bell",
+        "name": "minecraft:note/bell",
         "type": "file"
       }
     ]

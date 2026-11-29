@@ -86,16 +86,15 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ### 4.1 方式
 
-- Curios の `ICurioRenderer` を装備品ごとに実装し、クライアント起動時(`FMLClientSetupEvent`)に `CuriosRendererRegistry.register(item, supplier)` で登録する。
-- 描画は `HumanoidModel` の部位(`head` / `body` / `rightArm` / `leftArm`)の変換に追従させる。
-  - `ICurioRenderer.followBodyRotations(entity, model)` で姿勢を合わせる。
-  - しゃがみ時は `ICurioRenderer.translateIfSneaking` / `rotateIfSneaking` を使う。
+- Curios の `ICurioRenderer` を実装し、クライアント起動時(`FMLClientSetupEvent`)に `CuriosRendererRegistry.register(item, supplier)` で登録する(`client/ClientSetup.java`)。
+  - 3Dモデルの7種は共通の `CurioModelRenderer`(部位・charm かどうか・胸当て時のずらしを引数で指定)、カーディガンは `CardiganRenderer`。
+- 描画は親モデル(`HumanoidModel`)の部位(`head` / `body`、カーディガンは `body` / `rightArm` / `leftArm`)の変換をそのまま使う。しゃがみ・頭の向きは部位の姿勢に含まれるため、`followBodyRotations` / `translateIfSneaking` は使わない。
 - 見た目の表現は2段階で進める。
 
 | 段階 | 表現 | 対象 |
 |---|---|---|
 | プロトタイプ(本書) | **アイテムのテクスチャを厚み付きの板として描画**(`ItemRenderer` + `ItemDisplayContext.FIXED`)。カーディガンのみ服レイヤー | 1, 2, 3, 4, 5, 10, 12 / 9 |
-| 本実装(後日) | Blockbench で作った専用3Dモデルに置き換え | 全装備品 |
+| 本実装 | Blockbench で作った専用3Dモデルに置き換え(**モデル・テクスチャ・描画コード実装済み**)。4.5 参照 | 1, 2, 3, 4, 5, 10, 12 |
 
 ### 4.2 部位ごとの配置(プロトタイプ)
 
@@ -114,7 +113,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 - バニラ防具と同じ仕組みで、`HumanoidModel`(膨らみ 0.25)にテクスチャ `textures/models/curios/secret_training_cardigan.png`(64×32、防具レイヤーと同じ配置)を貼って描画する。
 - 胴体と両腕を覆い、胸当て(チェストプレート)を着ていてもその下に見える厚み(仮)とする。
-- テクスチャは要作成(プロトタイプはミントグリーン単色+白い前立て・ボタンの簡易版で可)。
+- テクスチャは作成済み(ミントの陰影、Vネック、白い前立てとボタン、ポケット、リブ編みの裾・袖口)。外側レイヤーは作らない(膨らみ 0.25 の1枚)。
 
 ### 4.4 表示のルール
 
@@ -125,6 +124,28 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 | 一人称視点 | 描画しない(三人称・他プレイヤーからのみ見える) |
 | 防具立て | 対象外(プレイヤーのみ) |
 | マルチプレイ | 他プレイヤーにも見える(Curios の同期を利用) |
+
+### 4.5 3Dモデル(本実装)
+
+プロトタイプの板表示を置き換える専用モデル。座標の決まり・描画側の変換コード・charm の枠ごとのずらしは `PARTS.md`「身体表示モデルの座標」を正とする。
+
+- 形式: Java Block/Item モデル `assets/idealutilities/models/curio/<id>.json`(テクスチャ `textures/curio/<id>.png`、16×16)。`ModelEvent.RegisterAdditional` で `ModelResourceLocation.standalone` として登録し、`ModelBlockRenderer#renderModel`(cutout)で描く。
+- `textures/curio/` は `assets/minecraft/atlases/blocks.json` でブロックアトラスに追加済み。
+- 座標: Blockbench 上の立ったプレイヤー基準(足元 y=0、中心 x=z=8、北向き、+X = 右手側)。**首の点 (8,24,8) を head / body 部位の原点**に合わせる。1px = 1単位なのでスケールは 1.0(4.2 のスケールは板表示用)。
+- 編集用: `art/models/<id>.bbmodel`。生成スクリプト: `tools/art/gen_curio_models.py`。
+
+| # | アイテム | 部位 | 形 | 位置(Blockbench 座標の範囲) |
+|---|---|---|---|---|
+| 1 | タオル | body | 首から胸の前に垂れる水色の両端(先に赤白紺の縦ライン)+首の後ろ | (4,15,5)–(12,24,11) |
+| 2 | イヤホン | head | 白い完全ワイヤレス、左右対称の2パーツ(本体2×2×2+軸) | (2,26,7)–(14,30,9) |
+| 3 | イヤリング | head | 銀の金具+紫のしずく型の宝石、左右対称 | (2.5,24,7.5)–(13.5,27,9.5) |
+| 4 | ゲーセンの戦利品 | body(charm) | ピンクのネイル瓶+青い輪のストラップ | (9,8,3.5)–(12,15,5.5) |
+| 5 | リップ | body(charm) | 金のリップ+キャップ+金の鎖 | (9,8,3.5)–(13,15,5.5) |
+| 10 | おにぎり | body(charm) | 海苔付きおにぎり+赤い紐 | (8,8,3.5)–(12,15,5.5) |
+| 12 | ポーチ | body | 透明ポーチ(薄い水色の不透明で表現)+黄色いタオルロール+胴を一周する青いベルト | (3.5,11,5.5)–(12.5,17,12.5) |
+
+- charm 3種は枠0(右前の腰)の位置で作成。枠1・2 は描画側でずらす(仮: 枠1 = x −5、枠2 = (−2.5, −1, −1))。
+- 9 カーディガンは 4.3 の服レイヤーのまま(3Dモデルなし)。
 
 ---
 
@@ -150,9 +171,16 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ### 5.1 補足
 
+- **1 タオル**(実装済み、`item/TowelItem`): `ICurioItem#getAttributeModifiers` で移動速度 +10%(add_multiplied_base)・ジャンプ力 +0.05(add_value)。付け外しは Curios が自動で行い、ツールチップにも「首に装備時:」として表示される。
+- **2 イヤホン**(実装済み、`event/EarphonesHandler`): Curios に装備中、`minecraft:is_projectile` のダメージ(0 より大きいもの。雪玉などは対象外)を1回キャンセルし、イヤホンに 600 tick の `ItemCooldowns` を付ける(Curios 欄のアイコンも暗くなる)。盾で防いだ音+アクションバーに「イヤホンが守ってくれた!」。ダメージ自体を無効にするのでノックバックも起きず、矢は跳ね返る。クールタイムは再ログイン・死亡でリセットされる(バニラの ItemCooldowns の仕様)。
+- **3 イヤリング**(実装済み、`item/EarringsItem`): `curioTick` で 100 tick ごと(と効果が無いとき)に暗視 400 tick(粒子なし・アイコンあり・ambient)を付け直す。外したときは、イヤリングが付けた暗視(ambient かつ残り 400 tick 以下)だけを消し、暗視のポーションは残す。
+- **4 ゲーセンの戦利品**(実装済み、`item/ArcadePrizeItem`): `ICurioItem#getLootingLevel` / `getFortuneLevel` で 1 を返す。Curios が NeoForge の `EnchantedEntityLootEvent` / `EnchantedBlockLootEvent` でルートテーブルのエンチャントレベルに加算するので、道具のドロップ増加・幸運と足し算になる(素手で掘ったときに効くかは実機で要確認)。シルクタッチ時はルートテーブルが幸運を読まない分岐に入るため効果なし。
+- **5 リップ**(実装済み、`event/LipstickHandler`): 取引画面が開いたとき(`PlayerContainerEvent.Open`。オファーの送信より前に発火する)に、各オファーへ村の英雄 I と同じ式 `max(1, floor(0.3 × 元の値段))` の値引きを加える。村人は閉じるとバニラが値引きを全部リセットするので**加算だけ**(評判・村の英雄の効果と重なる)。行商人はバニラがリセットしないので、開くたびに 0 に戻してから付け直す(重ならない・途中切断でも残らない)。効果アイコン・贈り物はなし。spec_v1 の `EntityInteract` は画面が開かない場合にも発火して値引きが積み重なるため使わない。
+- **6 貯金箱**(実装済み): 右クリックで1レベル分を預ける(Lv.N → Lv.N−1、経験値バーの割合はそのまま。Lv.0 ならバーの分だけ)。しゃがみ右クリックで次のレベルに上がる分だけ引き出す。どちらも上限・残量の範囲まで。しゃがみ時に手に物を持っているとバニラの仕様でブロック操作が飛ばされるため、引き出しは**素手**で行う。結果はアクションバーに表示(貯めた量 / いっぱい / 空 / 預ける経験値なし)。音は預ける=`idealutilities:block.piggy_bank.deposit`、引き出す=経験値オーブ。コンパレーター出力は貯めた量の割合(0〜15、1ポイントでも入っていれば1以上)。壊すと中身は `idealutilities:stored_xp` としてアイテムに移り、置くとブロックに戻る。
 - **8 ライフログ**: 記録はプレイヤー側に保存し、アイテムを持っていなくても記録する。件数上限なし(仮)。他人の記録は見られない。
-- **10 おにぎり**: 外したら上限を 20 に戻し、超過分は切り捨てる。
-- **11 剣**: 金床で合成しても修理コストが増えず、費用は最大 39 レベル。剣用でないエンチャントは対象外(仮)、各エンチャントの最大レベルはバニラのまま(仮)。
+- **9 カーディガン**(実装済み、`event/CardiganHandler`): `PlayerXpEvent.PickupXp`(優先度 LOWEST、他でキャンセルされていなければ)で、オーブの値 × 0.5 をボーナスとして別に与える(端数はその確率で切り上げ。値1のオーブなら50%で+1)。オーブの値そのものは変えない(まとまったオーブは同じ値を回数分渡すため、変えると拾うたびに掛け算が重なる)。そのため修繕に使われるのは元の値だけで、ボーナスは常に経験値バーへ入る。オーブを拾ったときだけが対象で、/xp や貯金箱の引き出しには掛からない。
+- **10 おにぎり**(実装済み): `mixin/FoodDataMixin` で FoodData ごとに上限を持たせ、食べたときの上限(`add`)と「食べられるか」(`needsFood`)の 20 を差し替える。回復の判定(`>= 20` / `>= 18`)はバニラのままなので 20〜24 は満腹と同じ扱い。隠し満腹度はバニラが満腹度以下に抑えるので最大 24。上限は `event/OnigiriHandler` が毎 tick(サーバー・クライアント両方。クライアントも上限を知らないと 20 以上で食べ始められない)装備を見て 24 / 20 に設定し、20 に戻すときは超過分を切り捨てる。HUD は `client/FoodHudOverlay` がバニラの満腹度の列の左に2アイコン(21〜24)を足す(空腹の効果・隠し満腹度0の揺れもバニラと同じ。上限24のときだけ表示)。
+- **11 剣**(実装済み): 独自 Tier(NeoForge の `SimpleTier`。攻撃力表示 7.5 = 1 + 剣の 3 + Tier 3.5、攻撃速度 1.6、耐久 1800、エンチャント力 22、修理はダイヤ。すべて仮)。金床(`event/ANewMeHandler`): 左にこの剣、右にエンチャントの本か同じ剣のとき、結果を自前で計算する。バニラとの違いは**同時に付かないエンチャントも全部付く**ことだけで、剣に付かないエンチャントは飛ばす・最大レベルはバニラのまま・費用はバニラの式(本は半額、耐久の合成 +2、名前変更 +1、右側の累積費用)で、上限 39(「高すぎる!」にならない)。この剣の金床の結果は、ダイヤでの修理・名前変更(これらはバニラが計算)も含めて、取り出すときに累積費用(`minecraft:repair_cost`)を 0 に戻すので、何度合成しても費用が上がらない。
 - **12 ポーチ**: ポーチ自身とシュルカーボックスは入れられない。外しても中身はアイテムに残る。
 - **13 拡声器**: 動物はパニック、敵対モブは使用者をターゲット(追跡中の相手から切り替え)、中立モブは怒る。村人・プレイヤーは対象外(仮)。ボスはウィザー=攻撃対象、エンダードラゴン=突進フェーズ、ウォーデン=怒り最大、エルダーガーディアン=攻撃対象。
 
@@ -167,23 +195,32 @@ src/main/java/org/sunfaded/idealutilities/
                                  # ModDataComponents, ModAttachments, ModMenus, ModTabs
   item/                          # CurioPItem と各アイテムクラス
   block/                         # PiggyBankBlock, PiggyBankBlockEntity
+  util/                          # XpMath(経験値ポイントの計算)
   entity/                        # SoundWaveProjectile
-  event/                         # 効果のイベントハンドラ
+  event/                         # 効果のイベントハンドラ(EarphonesHandler など)
   network/                       # パケット
-  mixin/                         # FoodData の上限変更
+  mixin/                         # FoodData の上限変更(FoodDataMixin)
+  food/                          # FoodCap(Mixin で FoodData に足す上限の口)
   client/
-    renderer/curio/              # ICurioRenderer 実装(装備品ごと)
+    ClientSetup.java             # 描画の登録(Curios レンダラー・追加モデル・カーディガンのレイヤー)
+    TooltipHandler.java          # 効果説明のツールチップ(lang の tooltip.idealutilities.<id>.<n> を表示)
+    renderer/curio/              # CurioModelRenderer(3Dモデル7種共通)、CardiganRenderer
     screen/                      # お絵かき画面、ライフログ画面、ポーチ画面
     KeyBindings.java
 src/main/resources/
   assets/idealutilities/
     textures/item/               # 16×16 アイテムテクスチャ(作成済み)
-    textures/models/curios/      # 身体表示用テクスチャ(カーディガンなど)
+    textures/models/curios/      # 服レイヤー用テクスチャ(カーディガン)
+    textures/curio/  models/curio/  # 装備品の3Dモデルとテクスチャ
+    textures/gui/                # 研究ノート・ライフログの画面アトラス
     models/item/  models/block/  blockstates/  lang/
   data/curios/tags/item/         # スロット割り当て
   data/idealutilities/curios/    # slots/, entities/
+  assets/minecraft/atlases/blocks.json  # textures/curio/ をブロックアトラスへ
   idealutilities.mixins.json
 src/main/templates/META-INF/neoforge.mods.toml
+tools/art/                       # テクスチャ・モデルの生成スクリプト(Python)
+art/models/  art/previews/       # Blockbench ファイルとプレビュー画像
 ```
 
 ---
@@ -209,7 +246,5 @@ src/main/templates/META-INF/neoforge.mods.toml
 ## 9. 未決定事項
 
 - 入手方法(レシピ・ルート・取引)
-- ツールチップの文章
-- 本実装用の3Dモデル(Blockbench)と身体表示用テクスチャ
 - mod の説明文・ライセンス
 - 「(仮)」の数値の最終確認

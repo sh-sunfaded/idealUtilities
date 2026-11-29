@@ -4,6 +4,7 @@
   "package": "org.sunfaded.idealutilities.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "FoodDataMixin"
   ],
   "client": [
   ],

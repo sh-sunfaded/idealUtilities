@@ -157,7 +157,7 @@ name_en = "True-to-Self Lady Lipstick"
 kind = "curio"
 slot = "charm"
 summary = "村人・行商人との取引で、村の英雄 I 相当の値引き(効果アイコン・贈り物なし)"
-impl = "PlayerInteractEvent.EntityInteract で AbstractVillager の MerchantOffer の specialPriceDiff を下げる"
+impl = "PlayerContainerEvent.Open(MerchantMenu)で取引相手の MerchantOffer の specialPriceDiff を下げる。村人は加算、行商人は毎回リセットしてから設定"
 discount_equivalent = "hero_of_the_village_1"   # 仮
 applies_to = ["minecraft:villager", "minecraft:wandering_trader"]
 stacks_with_hero_effect = true
@@ -360,7 +360,6 @@ elder_guardian = "使ったプレイヤーを攻撃対象にする"
 [undecided]
 items = [
   "全アイテムの入手方法(クラフト / 宝箱 / 取引 など)",
-  "ツールチップの文章",
   "装備時に体へ表示するか(render_on_body)",
   "mod の説明文・ライセンス",
   "「# 仮」の数値の最終確認",
