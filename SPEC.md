@@ -193,9 +193,11 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ### 5.1 補足
 
-- **7 研究ノート**(実装済み): 右クリックでクライアントがお絵かき画面(`client/screen/NotebookScreen`)を開く。16×16・染料16色+透明(仮)。道具はペン・消しゴム・塗りつぶし(4方向)・スポイト・**元に戻す**(Ctrl+Z も可、最大64手。アトラスにアイコンがあったので追加)・全部消す。「完了」で C→S `SavePixelArtPayload`(手 + 絵)を送り、サーバーがその手にノートがあることを確かめて `idealutilities:pixel_art` に書き込む。Esc は保存せずに閉じる。
+- **7 研究ノート**(実装済み): 右クリックでクライアントがお絵かき画面(`client/screen/NotebookScreen`)を開く。16×16・染料16色+透明(仮)、**16ページ**(仮、`ItemValues.NOTEBOOK_PAGES`)。道具はペン・消しゴム・塗りつぶし(4方向)・スポイト・**元に戻す**(Ctrl+Z も可、最大64手。ページをめくると履歴は消える。アトラスにアイコンがあったので追加)・全部消す。ページはタイトル行のバニラの本と同じページ送りボタンでめくる。
+  - 保存: **ページをめくったとき**と「完了」で、そのページに変更があれば C→S `SavePixelArtPayload`(手 + ページ番号 + 絵)を送り、サーバーがその手にノートがあること・ページ番号が範囲内であることを確かめて書き込む。Esc は今のページの未保存の変更だけを捨てて閉じる(めくって保存済みのページは残る)。
+  - ページは `idealutilities:notebook_pages`(`notebook/NotebookPages`: ページ番号 → 絵。白紙のページは持たない。Codec / StreamCodec でページ番号の範囲と重複を検証)。ページ機能より前に保存したノート(`idealutilities:pixel_art` が1つ)は1ページ目として読み、次に保存したときに `notebook_pages` へ移す。
   - `notebook/PixelArt`: 256 個の色番号(0 = 透明、1〜16 = 染料の id + 1)。保存用 Codec・通信用 StreamCodec のどちらも「256 個・0〜16」以外を拒否する(サーバー側でもう一度確認)。全部透明の絵を保存するとコンポーネントを外す(白紙に戻る)。
-  - ツールチップに縮小プレビュー(1マス 2px、`client/ClientPixelArtTooltip`)。
+  - ツールチップに、絵のある最初のページの縮小プレビュー(1マス 2px、`client/ClientPixelArtTooltip`)と「絵のあるページ: N / 16」。
   - **仕様にない判断**: 道具ボタンはアトラスのボタン置き場(50×18)に収まらないので、パレットの右に縦1列(x=186)に並べ、「完了」の文字ボタンを (151,143) に置いた(PARTS.md の座標表に反映)。複製レシピ(`copy_recipe`)は今回は作らない(未実装)。
 - **1 タオル**(実装済み、`item/TowelItem`): `ICurioItem#getAttributeModifiers` で移動速度 +10%(add_multiplied_base)・ジャンプ力 +0.05(add_value)。付け外しは Curios が自動で行い、ツールチップにも「首に装備時:」として表示される。
 - **2 イヤホン**(実装済み、`event/EarphonesHandler`): Curios に装備中、`minecraft:is_projectile` のダメージ(0 より大きいもの。雪玉などは対象外)を1回キャンセルし、イヤホンに 600 tick の `ItemCooldowns` を付ける(Curios 欄のアイコンも暗くなる)。盾で防いだ音+アクションバーに「イヤホンが守ってくれた!」。ダメージ自体を無効にするのでノックバックも起きず、矢は跳ね返る。クールタイムは再ログイン・死亡でリセットされる(バニラの ItemCooldowns の仕様)。

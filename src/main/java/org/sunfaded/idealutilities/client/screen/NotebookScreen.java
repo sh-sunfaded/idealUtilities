@@ -3,6 +3,7 @@ package org.sunfaded.idealutilities.client.screen;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -10,6 +11,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.sunfaded.idealutilities.Idealutilities;
 import org.sunfaded.idealutilities.network.SavePixelArtPayload;
+import org.sunfaded.idealutilities.notebook.NotebookPages;
 import org.sunfaded.idealutilities.notebook.PixelArt;
 
 import java.util.ArrayDeque;
@@ -17,7 +19,8 @@ import java.util.Deque;
 
 /**
  * #7 drawing screen: 16x16 canvas, 16 dye colours + transparent, tools pen / eraser / fill / picker /
- * undo / clear, and "Done" (sends {@link SavePixelArtPayload}). Esc closes without saving.
+ * undo / clear, {@link NotebookPages#PAGES} pages. Each page is saved ({@link SavePixelArtPayload}) when
+ * the page is turned and on "Done"; Esc closes without saving the current page's unsaved edits.
  * Sprites from textures/gui/detour_research_notebook.png (coordinates: PARTS.md).
  */
 public class NotebookScreen extends Screen {
@@ -37,6 +40,7 @@ public class NotebookScreen extends Screen {
     private static final int SELECTED_U = 0, HOVER_SWATCH_U = 14, FRAME_V = 188, FRAME = 14;
     private static final int CURSOR_U = 28, CURSOR_V = 188, CURSOR = 10;
     private static final int ICON_V = 188, ICON = 12;
+    private static final int PAGE_BACK_X = 102, PAGE_FORWARD_X = 158, PAGE_BUTTON_Y = 5, TITLE_MAX_W = 78;
     private static final int TEXT = 0x3A2410;
     private static final int HIGHLIGHT = 0xFFE8C040;
     private static final int UNDO_LIMIT = 64;
@@ -58,32 +62,74 @@ public class NotebookScreen extends Screen {
     }
 
     private final InteractionHand hand;
-    private final byte[] pixels;
+    private final byte[][] pages = new byte[NotebookPages.PAGES][];
+    private int page;
+    private byte[] pixels;     // the current page
+    private boolean dirty;     // current page changed since it was loaded / saved
     private final Deque<byte[]> undo = new ArrayDeque<>();
     private Tool tool = Tool.PEN;
     private int color = 16; // black
     private boolean drawing;
     private int left, top;
 
-    public NotebookScreen(InteractionHand hand, @Nullable PixelArt art) {
+    public NotebookScreen(InteractionHand hand, NotebookPages saved) {
         super(Component.translatable(KEY + "title"));
         this.hand = hand;
-        this.pixels = art != null ? art.toArray() : new byte[PixelArt.CELLS];
+        for (int i = 0; i < NotebookPages.PAGES; i++) {
+            PixelArt art = saved.get(i);
+            pages[i] = art != null ? art.toArray() : new byte[PixelArt.CELLS];
+        }
+        this.pixels = pages[0];
     }
 
     @Override
     protected void init() {
         left = (width - W) / 2;
         top = (height - H) / 2;
+        addRenderableWidget(new PageButton(left + PAGE_BACK_X, top + PAGE_BUTTON_Y, false, b -> turnPage(-1), true));
+        addRenderableWidget(new PageButton(left + PAGE_FORWARD_X, top + PAGE_BUTTON_Y, true, b -> turnPage(1), true));
+    }
+
+    // ------------------------------------------------------------------ pages
+
+    private void turnPage(int delta) {
+        int next = page + delta;
+        if (!NotebookPages.isValidPage(next)) {
+            return;
+        }
+        saveCurrentPage();
+        page = next;
+        pixels = pages[page];
+        undo.clear();
+        drawing = false;
+    }
+
+    /** Sends the current page to the server if it changed. */
+    private void saveCurrentPage() {
+        if (dirty) {
+            PacketDistributor.sendToServer(new SavePixelArtPayload(hand, page, PixelArt.of(pixels)));
+            dirty = false;
+        }
     }
 
     // ------------------------------------------------------------------ drawing
 
+    /** Panel under the widgets (page buttons), which Screen#render draws after the background. */
+    @Override
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(g, mouseX, mouseY, partialTick);
+        g.blit(TEX, left, top, 0, 0, W, H);
+    }
+
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        g.blit(TEX, left, top, 0, 0, W, H);
-        g.drawString(font, title, left + 20, top + 8, TEXT, false);
+        String shownTitle = font.width(title) <= TITLE_MAX_W ? title.getString()
+                : font.plainSubstrByWidth(title.getString(), TITLE_MAX_W - font.width("…")) + "…";
+        g.drawString(font, shownTitle, left + 20, top + 8, TEXT, false);
+        Component pageLabel = Component.translatable(KEY + "page", page + 1, NotebookPages.PAGES);
+        int labelCenter = left + (PAGE_BACK_X + 23 + PAGE_FORWARD_X) / 2;
+        g.drawString(font, pageLabel, labelCenter - font.width(pageLabel) / 2, top + 8, TEXT, false);
 
         // canvas
         for (int y = 0; y < PixelArt.SIZE; y++) {
@@ -179,9 +225,11 @@ public class NotebookScreen extends Screen {
             } else if (tool == Tool.FILL) {
                 pushUndo();
                 fill(cell[0], cell[1], (byte) color);
+                dirty = true;
             } else {
                 pushUndo();
                 drawing = true;
+                dirty = true;
                 paint(cell[0], cell[1]);
             }
             return true;
@@ -204,7 +252,7 @@ public class NotebookScreen extends Screen {
             }
         }
         if (inside(mouseX, mouseY, left + DONE_X, top + DONE_Y, DONE_W, BUTTON)) {
-            PacketDistributor.sendToServer(new SavePixelArtPayload(hand, PixelArt.of(pixels)));
+            saveCurrentPage();
             onClose();
             return true;
         }
@@ -251,10 +299,12 @@ public class NotebookScreen extends Screen {
         } else if (t == Tool.UNDO) {
             if (!undo.isEmpty()) {
                 System.arraycopy(undo.pop(), 0, pixels, 0, PixelArt.CELLS);
+                dirty = true;
             }
         } else if (t == Tool.CLEAR) {
             pushUndo();
             java.util.Arrays.fill(pixels, (byte) PixelArt.TRANSPARENT);
+            dirty = true;
         }
     }
 

@@ -14,6 +14,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.sunfaded.idealutilities.Idealutilities;
 import org.sunfaded.idealutilities.item.ItemValues;
+import org.sunfaded.idealutilities.item.NotebookItem;
+import org.sunfaded.idealutilities.notebook.NotebookPages;
 import org.sunfaded.idealutilities.registry.ModDataComponents;
 import org.sunfaded.idealutilities.registry.ModItems;
 
@@ -23,7 +25,7 @@ import java.util.List;
  * Adds the effect description lines {@code tooltip.idealutilities.<id>.1}, {@code .2}, ... under the
  * item name for every item of this mod. Lines are added while the key exists in the current language,
  * so the lang files alone decide how many lines an item has. A status line follows for the piggy
- * bank (stored XP) and the earphones (recharge time, only while on cooldown).
+ * bank (stored XP), the notebook (drawn pages) and the earphones (recharge time, only while on cooldown).
  */
 @EventBusSubscriber(modid = Idealutilities.MODID, value = Dist.CLIENT)
 public final class TooltipHandler {
@@ -60,6 +62,11 @@ public final class TooltipHandler {
             int cap = ItemValues.PIGGY_BANK_CAPACITY_POINTS;
             return Component.translatable("tooltip.idealutilities.piggy_bank.stored", stored,
                     cap > 0 ? String.valueOf(cap) : "∞").withStyle(ChatFormatting.LIGHT_PURPLE);
+        }
+        if (stack.is(ModItems.DETOUR_RESEARCH_NOTEBOOK.get())) {
+            NotebookPages pages = NotebookItem.pages(stack);
+            return Component.translatable("tooltip.idealutilities.notebook.pages", pages.drawnCount(), NotebookPages.PAGES)
+                    .withStyle(ChatFormatting.GRAY);
         }
         if (stack.is(ModItems.EARPHONES_THAT_SHIELD_ME.get()) && player != null) {
             float left = player.getCooldowns().getCooldownPercent(stack.getItem(), 0f);

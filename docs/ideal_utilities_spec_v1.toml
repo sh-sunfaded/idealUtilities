@@ -197,7 +197,7 @@ impl = "クライアント側の独自 Screen。絵はデータコンポーネ�
 stack = 1
 canvas_size = [16, 16]          # 仮
 palette = "minecraft_dye_16"    # 仮: 染料16色+透明
-pages = 1                       # 仮
+pages = 16                      # 仮
 tooltip_preview = true
 copy_recipe = false             # 仮: プロトタイプでは作らない(未実装)
 

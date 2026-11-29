@@ -142,7 +142,7 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | 名前 | 用途 |
 |---|---|
 | `idealutilities:stored_xp` | 貯金箱のデータコンポーネント(ルートテーブルが参照)。ブロック側は BlockEntity `idealutilities:pig_dream_piggy_bank` の NBT `StoredXp` |
-| `idealutilities:pixel_art` | 研究ノートのデータコンポーネント(下の「通信・画面・保存」参照) |
+| `idealutilities:pixel_art` | 1枚の絵のデータコンポーネント(ノートのページを写したアイテムが持つ。下の「通信・画面・保存」参照) |
 | `idealutilities:life_log` | ライフログのデータアタッチメント |
 | `idealutilities:sound_wave` | 拡声器の発射体エンティティ |
 | `idealutilities:item.megaphone.shout` / `block.piggy_bank.deposit` | サウンドイベント(`registry/ModSounds` で登録済み) |
@@ -162,7 +162,8 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | アタッチメント | `idealutilities:life_log`(`registry/ModAttachments`) | プレイヤーのライフログ(`lifelog/LifeLog` = `LifeLogEntry` のリスト)。Codec で保存、`copyOnDeath` |
 | ペイロード S→C | `idealutilities:life_log`(`network/LifeLogPayload`) | 本人の全記録。受け取ったクライアントが一覧画面を開く |
 | コンポーネント | `idealutilities:pixel_art`(`registry/ModDataComponents`、`notebook/PixelArt`) | ノートの絵。256 バイト(0 = 透明、1〜16 = 染料 id + 1)、Codec / StreamCodec で検証 |
-| ペイロード C→S | `idealutilities:save_pixel_art`(`network/SavePixelArtPayload`) | 手(main / off)+絵。サーバーが手のノートに書き込む |
+| コンポーネント | `idealutilities:notebook_pages`(`registry/ModDataComponents`、`notebook/NotebookPages`) | ノートの16ページ(ページ番号 → `PixelArt`、白紙は持たない)。旧形式の `pixel_art` 1つは1ページ目として読む |
+| ペイロード C→S | `idealutilities:save_pixel_art`(`network/SavePixelArtPayload`) | 手(main / off)+ページ番号+絵。サーバーが手のノートのそのページに書き込む。ページ機能でペイロードのバージョンを 2 に上げた |
 | ツールチップ | `notebook/PixelArtTooltip` → `client/ClientPixelArtTooltip` | 絵の縮小プレビュー(`RegisterClientTooltipComponentFactoriesEvent` で登録) |
 | 翻訳 | `screen.idealutilities.notebook.done` / `.transparent` / `.tool.<pen\|eraser\|fill\|picker\|undo\|clear>` | 「完了」、透明、道具の名前 |
 | エンティティ | `idealutilities:sound_wave`(`registry/ModEntities`、`entity/SoundWave`) | 拡声器の発射体。0.25×0.25、追跡範囲 4、保存しない、描画は `NoopRenderer` |

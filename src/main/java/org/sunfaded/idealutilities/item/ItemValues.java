@@ -45,6 +45,9 @@ public final class ItemValues {
     /** #9 Secret Training Cardigan: picked-up XP multiplier (仮: 1.5). */
     public static final double CARDIGAN_XP_MULTIPLIER = 1.5;
 
+    /** #7 Detour Research Notebook: number of pages (仮: 16). */
+    public static final int NOTEBOOK_PAGES = 16;
+
     /** #12 Everyday Belongings: number of slots (one hopper row). */
     public static final int BELONGINGS_SLOTS = 5;
 
