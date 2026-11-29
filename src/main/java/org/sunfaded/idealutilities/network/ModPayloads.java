@@ -9,7 +9,7 @@ import org.sunfaded.idealutilities.Idealutilities;
 /** All custom payloads. Bump {@link #VERSION} when a payload's format changes. */
 @EventBusSubscriber(modid = Idealutilities.MODID)
 public final class ModPayloads {
-    public static final String VERSION = "1";
+    public static final String VERSION = "2"; // 2: notebook pages
 
     private ModPayloads() {
     }
@@ -20,5 +20,6 @@ public final class ModPayloads {
         registrar.playToServer(OpenBelongingsPayload.TYPE, OpenBelongingsPayload.STREAM_CODEC, OpenBelongingsPayload::handle);
         registrar.playToClient(LifeLogPayload.TYPE, LifeLogPayload.STREAM_CODEC, LifeLogPayload::handle);
         registrar.playToServer(SavePixelArtPayload.TYPE, SavePixelArtPayload.STREAM_CODEC, SavePixelArtPayload::handle);
+        registrar.playToServer(CopyNotebookPagePayload.TYPE, CopyNotebookPagePayload.STREAM_CODEC, CopyNotebookPagePayload::handle);
     }
 }

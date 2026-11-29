@@ -41,7 +41,7 @@
   "tooltip.idealutilities.pig_dream_piggy_bank.1": "Right-click to deposit 1 level of XP",
   "tooltip.idealutilities.pig_dream_piggy_bank.2": "Sneak + right-click to withdraw",
   "tooltip.idealutilities.detour_research_notebook.1": "Right-click to open a 16×16 drawing canvas",
-  "tooltip.idealutilities.detour_research_notebook.2": "Your drawing is saved in the notebook",
+  "tooltip.idealutilities.detour_research_notebook.2": "16 pages, saved as you turn them",
   "tooltip.idealutilities.life_log_to_the_dream.1": "Records your first spawn, deaths and beds",
   "tooltip.idealutilities.life_log_to_the_dream.2": "Right-click to view the log",
   "tooltip.idealutilities.secret_training_cardigan.1": "Picked-up XP ×1.5",
@@ -67,5 +67,13 @@
   "screen.idealutilities.notebook.tool.fill": "Fill",
   "screen.idealutilities.notebook.tool.picker": "Color picker",
   "screen.idealutilities.notebook.tool.undo": "Undo (Ctrl+Z)",
-  "screen.idealutilities.notebook.tool.clear": "Clear all"
+  "screen.idealutilities.notebook.tool.clear": "Clear all",
+  "screen.idealutilities.notebook.page": "%s / %s",
+  "tooltip.idealutilities.notebook.pages": "Drawn pages: %s / %s",
+  "item.idealutilities.drawing_page": "Research Notebook Page",
+  "tooltip.idealutilities.drawing_page.1": "Put it in an item frame to display it",
+  "screen.idealutilities.notebook.copy": "Copy this page (1 paper)",
+  "message.idealutilities.notebook.copied": "Copied page %s",
+  "message.idealutilities.notebook.no_paper": "You need paper",
+  "message.idealutilities.notebook.blank_page": "A blank page cannot be copied"
 }

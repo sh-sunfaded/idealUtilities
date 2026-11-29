@@ -1,5 +1,6 @@
 package org.sunfaded.idealutilities.client;
 
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
@@ -10,8 +11,11 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.sunfaded.idealutilities.Idealutilities;
+import org.sunfaded.idealutilities.client.renderer.DrawingPageRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CardiganRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer.Anchor;
@@ -72,6 +76,21 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRegisterTooltips(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(PixelArtTooltip.class, ClientPixelArtTooltip::new);
+    }
+
+    /** The drawing page item is drawn by DrawingPageRenderer (its model's parent is builtin/entity). */
+    @SubscribeEvent
+    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        DrawingPageRenderer[] renderer = new DrawingPageRenderer[1]; // created lazily on the render thread
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer[0] == null) {
+                    renderer[0] = new DrawingPageRenderer();
+                }
+                return renderer[0];
+            }
+        }, ModItems.DRAWING_PAGE.get());
     }
 
     @SubscribeEvent

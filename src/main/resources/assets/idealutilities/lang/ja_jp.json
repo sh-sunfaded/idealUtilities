@@ -41,7 +41,7 @@
   "tooltip.idealutilities.pig_dream_piggy_bank.1": "右クリックで経験値を1レベル分預ける",
   "tooltip.idealutilities.pig_dream_piggy_bank.2": "しゃがみ右クリックで引き出す",
   "tooltip.idealutilities.detour_research_notebook.1": "右クリックで16×16のお絵かき画面を開く",
-  "tooltip.idealutilities.detour_research_notebook.2": "描いた絵はノートに保存される",
+  "tooltip.idealutilities.detour_research_notebook.2": "16ページ。ページをめくると保存される",
   "tooltip.idealutilities.life_log_to_the_dream.1": "はじまりの地点・死亡・就寝の場所を記録する",
   "tooltip.idealutilities.life_log_to_the_dream.2": "右クリックで記録の一覧を見る",
   "tooltip.idealutilities.secret_training_cardigan.1": "拾う経験値が1.5倍",
@@ -67,5 +67,13 @@
   "screen.idealutilities.notebook.tool.fill": "塗りつぶし",
   "screen.idealutilities.notebook.tool.picker": "スポイト",
   "screen.idealutilities.notebook.tool.undo": "元に戻す(Ctrl+Z)",
-  "screen.idealutilities.notebook.tool.clear": "全部消す"
+  "screen.idealutilities.notebook.tool.clear": "全部消す",
+  "screen.idealutilities.notebook.page": "%s / %s",
+  "tooltip.idealutilities.notebook.pages": "絵のあるページ: %s / %s",
+  "item.idealutilities.drawing_page": "研究ノートのページ",
+  "tooltip.idealutilities.drawing_page.1": "額縁に入れて飾れる",
+  "screen.idealutilities.notebook.copy": "このページを写す(紙1枚)",
+  "message.idealutilities.notebook.copied": "%sページ目を写した",
+  "message.idealutilities.notebook.no_paper": "紙がありません",
+  "message.idealutilities.notebook.blank_page": "白紙のページは写せません"
 }

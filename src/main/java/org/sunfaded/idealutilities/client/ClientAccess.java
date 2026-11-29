@@ -2,10 +2,9 @@ package org.sunfaded.idealutilities.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
-import org.jetbrains.annotations.Nullable;
 import org.sunfaded.idealutilities.client.screen.LifeLogScreen;
 import org.sunfaded.idealutilities.client.screen.NotebookScreen;
-import org.sunfaded.idealutilities.notebook.PixelArt;
+import org.sunfaded.idealutilities.notebook.NotebookPages;
 import org.sunfaded.idealutilities.lifelog.LifeLogEntry;
 
 import java.util.List;
@@ -23,7 +22,7 @@ public final class ClientAccess {
         Minecraft.getInstance().setScreen(new LifeLogScreen(entries));
     }
 
-    public static void openNotebook(InteractionHand hand, @Nullable PixelArt art) {
-        Minecraft.getInstance().setScreen(new NotebookScreen(hand, art));
+    public static void openNotebook(InteractionHand hand, NotebookPages pages) {
+        Minecraft.getInstance().setScreen(new NotebookScreen(hand, pages));
     }
 }
