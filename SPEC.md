@@ -86,16 +86,15 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ### 4.1 方式
 
-- Curios の `ICurioRenderer` を装備品ごとに実装し、クライアント起動時(`FMLClientSetupEvent`)に `CuriosRendererRegistry.register(item, supplier)` で登録する。
-- 描画は `HumanoidModel` の部位(`head` / `body` / `rightArm` / `leftArm`)の変換に追従させる。
-  - `ICurioRenderer.followBodyRotations(entity, model)` で姿勢を合わせる。
-  - しゃがみ時は `ICurioRenderer.translateIfSneaking` / `rotateIfSneaking` を使う。
+- Curios の `ICurioRenderer` を実装し、クライアント起動時(`FMLClientSetupEvent`)に `CuriosRendererRegistry.register(item, supplier)` で登録する(`client/ClientSetup.java`)。
+  - 3Dモデルの7種は共通の `CurioModelRenderer`(部位・charm かどうか・胸当て時のずらしを引数で指定)、カーディガンは `CardiganRenderer`。
+- 描画は親モデル(`HumanoidModel`)の部位(`head` / `body`、カーディガンは `body` / `rightArm` / `leftArm`)の変換をそのまま使う。しゃがみ・頭の向きは部位の姿勢に含まれるため、`followBodyRotations` / `translateIfSneaking` は使わない。
 - 見た目の表現は2段階で進める。
 
 | 段階 | 表現 | 対象 |
 |---|---|---|
 | プロトタイプ(本書) | **アイテムのテクスチャを厚み付きの板として描画**(`ItemRenderer` + `ItemDisplayContext.FIXED`)。カーディガンのみ服レイヤー | 1, 2, 3, 4, 5, 10, 12 / 9 |
-| 本実装 | Blockbench で作った専用3Dモデルに置き換え(**モデル・テクスチャ作成済み**、描画コードは未実装)。4.5 参照 | 1, 2, 3, 4, 5, 10, 12 |
+| 本実装 | Blockbench で作った専用3Dモデルに置き換え(**モデル・テクスチャ・描画コード実装済み**)。4.5 参照 | 1, 2, 3, 4, 5, 10, 12 |
 
 ### 4.2 部位ごとの配置(プロトタイプ)
 
@@ -194,7 +193,8 @@ src/main/java/org/sunfaded/idealutilities/
   network/                       # パケット
   mixin/                         # FoodData の上限変更
   client/
-    renderer/curio/              # ICurioRenderer 実装(装備品ごと)
+    ClientSetup.java             # 描画の登録(Curios レンダラー・追加モデル・カーディガンのレイヤー)
+    renderer/curio/              # CurioModelRenderer(3Dモデル7種共通)、CardiganRenderer
     screen/                      # お絵かき画面、ライフログ画面、ポーチ画面
     KeyBindings.java
 src/main/resources/

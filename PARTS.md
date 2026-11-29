@@ -48,21 +48,21 @@
 - **首の点 (8, 24, 8) が head・body 両方の ModelPart の原点**。描画側はここを部位原点に合わせる。
 - 1px = 1単位、テクスチャも 1単位 = 1テクセル(バニラ防具と同じ密度)。半透明なし(cutout で描画)。
 
-描画側の変換(`ICurioRenderer#render` 内、`ModelEvent.RegisterAdditional` で `ModelResourceLocation.standalone(idealutilities:curio/<id>)` を登録しておく):
+描画は `client/renderer/curio/CurioModelRenderer.java`(実装済み)。要点:
 
 ```java
+// ModelEvent.RegisterAdditional で ModelResourceLocation.standalone(idealutilities:curio/<id>) を登録済み
 pose.pushPose();
-ICurioRenderer.translateIfSneaking(pose, entity);
-ICurioRenderer.rotateIfSneaking(pose, entity);
-ICurioRenderer.followBodyRotations(entity, humanoidModel);
-humanoidModel.body.translateAndRotate(pose);      // 頭の装備品は humanoidModel.head
+humanoid.body.translateAndRotate(pose);           // 頭の装備品は humanoid.head(親モデルの部位をそのまま使う)
 pose.mulPose(Axis.ZP.rotationDegrees(180));       // Blockbench(y上・+x右) → モデル空間(y下)
 pose.translate(-0.5, -1.5, -0.5);                 // (8,24,8)/16 を原点へ。BakedModel の頂点は 1/16 済み
-// charm の枠ごとのずらしはここで pose.translate(dx/16f, dy/16f, dz/16f)
-mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(),
-    buffers.getBuffer(Sheets.cutoutBlockSheet()), null, bakedModel, 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
+// charm は枠ごとのずらし、タオルは胸当て着用時に z −1px
+modelRenderer.renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, baked,
+    1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
 pose.popPose();
 ```
+
+親モデル(`RenderLayerParent#getModel()` の `HumanoidModel`)の部位をそのまま使うので、しゃがみ・頭の向き・歩行の揺れは自動で反映される(`translateIfSneaking` / `followBodyRotations` は不要)。
 
 | # | モデル | 追従部位 | 主なパーツの位置(Blockbench 座標) | 備考 |
 |---|---|---|---|---|
@@ -155,4 +155,3 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 - ポーチの画面 ── バニラのホッパー画面を流用
 - レシピ ── 入手方法は未決定
 - カーディガンの外側レイヤー(`secret_training_cardigan_outer.png`)── 膨らみ 0.25 の1枚で足りるため作っていない。厚みを出したくなったら追加
-- 装備品モデルを描画する Java コード(`ICurioRenderer` 実装・追加モデル登録)── 上の「描画側の変換」に沿って実装する
