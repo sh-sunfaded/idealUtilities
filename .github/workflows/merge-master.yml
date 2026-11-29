@@ -1,0 +1,30 @@
+name: merge-master-into-main
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Merge master into main
+        run: |
+          set -euo pipefail
+          git fetch origin master
+          if git merge-base --is-ancestor origin/master HEAD; then
+            echo "master is already merged into main"
+            exit 0
+          fi
+          git merge origin/master --allow-unrelated-histories --no-edit
+          git push origin HEAD:main
+      - name: Delete temp branch merge-master
+        continue-on-error: true
+        run: git push origin --delete merge-master
