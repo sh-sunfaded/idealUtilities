@@ -8,6 +8,7 @@
     "LivingEntityAccessor"
   ],
   "client": [
+    "ItemFrameRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

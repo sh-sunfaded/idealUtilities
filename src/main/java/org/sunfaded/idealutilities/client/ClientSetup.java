@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.sunfaded.idealutilities.Idealutilities;
+import org.sunfaded.idealutilities.client.renderer.DrawingPageFrameRenderer;
 import org.sunfaded.idealutilities.client.renderer.DrawingPageRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CardiganRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer;
@@ -61,6 +62,8 @@ public final class ClientSetup {
         for (CurioModel m : CURIO_MODELS) {
             event.register(CurioModelRenderer.modelLocation(m.item().getId().getPath()));
         }
+        event.register(DrawingPageFrameRenderer.EMPTY_FRAME); // item frame holding a drawing page
+
     }
 
     @SubscribeEvent
