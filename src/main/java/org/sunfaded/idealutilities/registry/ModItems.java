@@ -9,10 +9,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.sunfaded.idealutilities.Idealutilities;
 import org.sunfaded.idealutilities.item.CurioPItem;
+import org.sunfaded.idealutilities.item.EarringsItem;
 
 import java.util.List;
 
-/** The 13 P-items (SPEC §3). Registration only; effects are not implemented yet. */
+/** The 13 P-items (SPEC §3). Effects live in the item classes (item/) and event handlers (event/). */
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Idealutilities.MODID);
 
@@ -30,7 +31,8 @@ public final class ModItems {
 
     public static final DeferredItem<CurioPItem> TOWEL_THAT_FIGHTS_WITH_ME = curio("towel_that_fights_with_me");
     public static final DeferredItem<CurioPItem> EARPHONES_THAT_SHIELD_ME = curio("earphones_that_shield_me");
-    public static final DeferredItem<CurioPItem> EARRINGS_OF_INNER_LIGHT = curio("earrings_of_inner_light");
+    public static final DeferredItem<EarringsItem> EARRINGS_OF_INNER_LIGHT = ITEMS.register("earrings_of_inner_light",
+            () -> new EarringsItem(props()));
     public static final DeferredItem<CurioPItem> ARCADE_PRIZE = curio("arcade_prize");
     public static final DeferredItem<CurioPItem> TRUE_TO_SELF_LADY_LIPSTICK = curio("true_to_self_lady_lipstick");
     public static final DeferredItem<BlockItem> PIG_DREAM_PIGGY_BANK = ITEMS.register("pig_dream_piggy_bank",

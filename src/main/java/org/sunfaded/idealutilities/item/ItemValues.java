@@ -11,6 +11,12 @@ public final class ItemValues {
     /** #2 Earphones That Shield Me: cooldown after blocking a projectile (30 s). */
     public static final int EARPHONES_COOLDOWN_TICKS = 600;
 
+    /** #3 Earrings of Inner Light: Night Vision length; kept above 200 so it never flashes. */
+    public static final int EARRINGS_EFFECT_TICKS = 400;
+
+    /** #3 Earrings of Inner Light: how often the effect is re-applied. */
+    public static final int EARRINGS_REFRESH_TICKS = 100;
+
     private ItemValues() {
     }
 }
