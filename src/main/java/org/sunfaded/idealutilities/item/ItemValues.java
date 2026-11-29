@@ -9,6 +9,9 @@ public final class ItemValues {
     public static final int ARCADE_PRIZE_LOOTING_BONUS = 1;
     public static final int ARCADE_PRIZE_FORTUNE_BONUS = 1;
 
+    /** #5 True-to-Self Lady Lipstick: discount equal to Hero of the Village of this level (仮: I). */
+    public static final int LIPSTICK_HERO_LEVEL = 1;
+
     /** #6 Pig Dream Piggy Bank: max stored XP points (仮: level 30). 0 = unlimited. */
     public static final int PIGGY_BANK_CAPACITY_POINTS = 1395;
 
