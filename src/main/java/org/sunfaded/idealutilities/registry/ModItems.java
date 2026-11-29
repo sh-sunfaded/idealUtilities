@@ -14,6 +14,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.sunfaded.idealutilities.Idealutilities;
 import org.sunfaded.idealutilities.item.ArcadePrizeItem;
+import org.sunfaded.idealutilities.item.BelongingsItem;
 import org.sunfaded.idealutilities.item.CurioPItem;
 import org.sunfaded.idealutilities.item.EarringsItem;
 import org.sunfaded.idealutilities.item.TowelItem;
@@ -57,7 +58,8 @@ public final class ModItems {
     public static final DeferredItem<SwordItem> A_NEW_ME = ITEMS.register("a_new_me",
             () -> new SwordItem(A_NEW_ME_TIER, new Item.Properties().rarity(Rarity.EPIC)
                     .attributes(SwordItem.createAttributes(A_NEW_ME_TIER, 3, ItemValues.A_NEW_ME_ATTACK_SPEED))));
-    public static final DeferredItem<CurioPItem> EVERYDAY_BELONGINGS = curio("everyday_belongings");
+    public static final DeferredItem<BelongingsItem> EVERYDAY_BELONGINGS = ITEMS.register("everyday_belongings",
+            () -> new BelongingsItem(props()));
     public static final DeferredItem<Item> THE_ME_WHO_DESERVES_IT = plain("the_me_who_deserves_it");
 
     /** SPEC §3 order, used for the creative tab. */

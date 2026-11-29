@@ -7,12 +7,15 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.sunfaded.idealutilities.Idealutilities;
 import org.sunfaded.idealutilities.client.renderer.curio.CardiganRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer.Anchor;
+import org.sunfaded.idealutilities.client.screen.BelongingsScreen;
 import org.sunfaded.idealutilities.registry.ModItems;
+import org.sunfaded.idealutilities.registry.ModMenus;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
 import java.util.List;
@@ -50,6 +53,11 @@ public final class ClientSetup {
         for (CurioModel m : CURIO_MODELS) {
             event.register(CurioModelRenderer.modelLocation(m.item().getId().getPath()));
         }
+    }
+
+    @SubscribeEvent
+    public static void onRegisterScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.EVERYDAY_BELONGINGS.get(), BelongingsScreen::new);
     }
 
     @SubscribeEvent

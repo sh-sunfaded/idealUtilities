@@ -8,6 +8,7 @@ import org.sunfaded.idealutilities.registry.ModBlockEntities;
 import org.sunfaded.idealutilities.registry.ModBlocks;
 import org.sunfaded.idealutilities.registry.ModDataComponents;
 import org.sunfaded.idealutilities.registry.ModItems;
+import org.sunfaded.idealutilities.registry.ModMenus;
 import org.sunfaded.idealutilities.registry.ModSounds;
 import org.sunfaded.idealutilities.registry.ModTabs;
 
@@ -21,6 +22,7 @@ public class Idealutilities {
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModDataComponents.COMPONENTS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);

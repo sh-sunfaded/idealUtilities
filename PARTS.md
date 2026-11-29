@@ -151,9 +151,20 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | `facing` | 貯金箱ブロックの向きプロパティ(`HorizontalDirectionalBlock.FACING`) |
 | `item/ItemValues` | 効果と表示で共有する数値(タオルの移動速度 +10%・ジャンプ力 +0.05、貯金箱の上限 1395、イヤホンのクールタイム 600 tick、イヤリングの暗視 400 / 100 tick、戦利品のドロップ増加・幸運 +1、リップの値引き = 村の英雄 I、カーディガンの経験値 ×1.5、おにぎりの満腹度上限 24、剣の Tier と金床費用の上限 39)。spec_v1 を変えたらここも合わせる |
 
+## 通信・画面・保存(#7・8・12・13)
+
+| 種類 | 名前 | 内容 |
+|---|---|---|
+| メニュー | `idealutilities:everyday_belongings`(`registry/ModMenus`) | ポーチの5マス。追加データ = ロックするインベントリ枠(VarInt、-1 = なし)。画面 `client/screen/BelongingsScreen` |
+| ペイロード C→S | `idealutilities:open_belongings`(`network/OpenBelongingsPayload`) | 中身なし。B キーで送り、サーバーが belt のポーチを開く |
+| キー | `key.idealutilities.open_belongings`(カテゴリ `key.categories.idealutilities`、初期 B) | `client/KeyBindings` |
+| コンポーネント | `minecraft:container`(バニラ) | ポーチの中身(5枠) |
+
+ペイロードは `network/ModPayloads` でまとめて登録(バージョン文字列 `ModPayloads.VERSION`、形式を変えたら上げる)。
+
 ## まだ無いもの
 
 - 拡声器の発射体のテクスチャ ── 見えないエンティティ+音符パーティクルで表現するため不要
-- ポーチの画面 ── バニラのホッパー画面を流用
+- ポーチの画面テクスチャ ── バニラのホッパーのテクスチャ(`textures/gui/container/hopper.png`)をそのまま使う
 - レシピ ── 入手方法は未決定
 - カーディガンの外側レイヤー(`secret_training_cardigan_outer.png`)── 膨らみ 0.25 の1枚で足りるため作っていない。厚みを出したくなったら追加

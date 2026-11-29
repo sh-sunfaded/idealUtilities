@@ -318,7 +318,7 @@ slots = 5
 keybind = "key.keyboard.b"
 gui = "ホッパーと同じ1列5マス"
 open_by_right_click = true      # 仮
-forbidden_contents = ["idealutilities:everyday_belongings", "#minecraft:shulker_boxes"]
+forbidden_contents = ["idealutilities:everyday_belongings", "#c:shulker_boxes", "block tag #minecraft:shulker_boxes"]   # 1.21.1 のバニラにはアイテムタグが無い
 keep_contents_on_unequip = true
 
 

@@ -1,0 +1,22 @@
+package org.sunfaded.idealutilities.network;
+
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import org.sunfaded.idealutilities.Idealutilities;
+
+/** All custom payloads. Bump {@link #VERSION} when a payload's format changes. */
+@EventBusSubscriber(modid = Idealutilities.MODID)
+public final class ModPayloads {
+    public static final String VERSION = "1";
+
+    private ModPayloads() {
+    }
+
+    @SubscribeEvent
+    public static void register(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar(VERSION);
+        registrar.playToServer(OpenBelongingsPayload.TYPE, OpenBelongingsPayload.STREAM_CODEC, OpenBelongingsPayload::handle);
+    }
+}
