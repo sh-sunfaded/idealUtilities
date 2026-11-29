@@ -165,7 +165,8 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | ペイロード S→C | `idealutilities:life_log`(`network/LifeLogPayload`) | 本人の全記録。受け取ったクライアントが一覧画面を開く |
 | コンポーネント | `idealutilities:pixel_art`(`registry/ModDataComponents`、`notebook/PixelArt`) | ノートの絵。256 バイト(0 = 透明、1〜16 = 染料 id + 1)、Codec / StreamCodec で検証 |
 | コンポーネント | `idealutilities:notebook_pages`(`registry/ModDataComponents`、`notebook/NotebookPages`) | ノートの16ページ(ページ番号 → `PixelArt`、白紙は持たない)。旧形式の `pixel_art` 1つは1ページ目として読む |
-| アイテム | `idealutilities:drawing_page`(`item/DrawingPageItem`) | ノートのページを写したもの。`pixel_art` を持つ。16個まで重なる。クリエイティブタブには出さない。描画は `client/renderer/DrawingPageRenderer`(モデル `models/item/drawing_page.json` は親が `builtin/entity`、`fixed` の大きさ 1.5 で額縁の内側いっぱい)。テクスチャ `textures/item/drawing_page.png` は破片用 |
+| アイテム | `idealutilities:drawing_page`(`item/DrawingPageItem`) | ノートのページを写したもの。`pixel_art` を持つ。16個まで重なる。クリエイティブタブには出さない。アイテムとしての描画は `client/renderer/DrawingPageRenderer`(モデル `models/item/drawing_page.json` は親が `builtin/entity`)、額縁の中は地図と同じ描き方で `client/renderer/DrawingPageFrameRenderer`、テクスチャは `client/renderer/DrawingPageTextures` が共通で作る。`textures/item/drawing_page.png` は破片用 |
+| Mixin(クライアント) | `mixin/ItemFrameRendererMixin` | ページを入れた額縁のモデルを地図用の薄いもの(`item_frame` / `glow_item_frame` の `map=true`)にする |
 | ペイロード C→S | `idealutilities:copy_notebook_page`(`network/CopyNotebookPagePayload`) | 手+ページ番号。サーバーに保存済みのそのページから `drawing_page` を作る(紙1枚、クリエイティブは無料) |
 | 翻訳 | `item.idealutilities.drawing_page`、`screen.idealutilities.notebook.copy` / `.page`、`message.idealutilities.notebook.copied` / `.no_paper` / `.blank_page`、`tooltip.idealutilities.notebook.pages` | ページのアイテム名、写すボタン、ページ表示、結果のメッセージ、ノートのツールチップ |
 | ペイロード C→S | `idealutilities:save_pixel_art`(`network/SavePixelArtPayload`) | 手(main / off)+ページ番号+絵。サーバーが手のノートのそのページに書き込む。ページ機能でペイロードのバージョンを 2 に上げた |
