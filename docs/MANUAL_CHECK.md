@@ -106,3 +106,17 @@ SPEC.md §8 のうち、キー入力・画面操作・クライアント2台が�
 | 7-3 | `/give Dev idealutilities:a_new_me`、`/give Dev minecraft:anvil`、鋭さ・アンデッド特効・虫特効の本(`/give Dev minecraft:enchanted_book[stored_enchantments={levels:{"minecraft:sharpness":5}}]` など) | 金床で剣に本を順に合成 | 3つとも付く。費用は 39 を超えず「高すぎる!」にならない。何度合成しても費用が上がらない | [ ] |
 | 7-4 | `/curios replace charm 0 Dev with idealutilities:true_to_self_lady_lipstick`、村人を出して職業ブロックを置く | 装備あり/なしで同じ村人の取引画面を開く | 装備ありの方が値段が下がる(村の英雄 I 相当)。行商人でも同じ | [ ] |
 | 7-5 | `/curios replace charm 0 Dev with idealutilities:arcade_prize` | エンチャントなしのツルハシで石炭鉱石を何個か掘る / ゾンビを倒す | 装備なしより平均して多く落ちる。素手で砂利を掘ったときも増えるか(SPEC で要確認になっている点) | [ ] |
+
+## 8. 入手方法(実際の構造物)
+
+出現率は `tools/test/loot_stats.py` で確認済み(SPEC.md §5.2.1)。ここでは実際の構造物で出てくるかを見る。確率が低いので、テスト用には `/data merge` でチェストのルートテーブルを付け直して何度も開ける(手順の「くり返し」)。
+
+| # | 準備 | 操作 | 期待する結果 | 結果 |
+|---|---|---|---|---|
+| 8-1 | 新しいワールド(チート ON)、`/gamemode creative` | `/locate structure minecraft:village_plains` → `/tp` → 家のチェストを開ける | バニラの中身に混ざって、ときどき(5〜6%)タオル・リップ・貯金箱・おにぎりが入っている | [ ] |
+| 8-2 | 8-1 のチェストの前で | くり返し: `/data merge block <x> <y> <z> {LootTable:"minecraft:chests/village/village_plains_house"}` → 開ける、を20回ほど | 何回かに1回この mod のアイテムが入る。チェストが壊れたりエラーが出たりしない | [ ] |
+| 8-3 | `/locate structure minecraft:ancient_city` → `/tp`(暗いので暗視 `/effect give @s minecraft:night_vision 999`) | チェストを開ける(8-2 のくり返しで `minecraft:chests/ancient_city`) | イヤホン・剣・拡声器がまれに入る | [ ] |
+| 8-4 | `/locate structure minecraft:trial_chambers` → `/tp`、試練の鍵 `/give @s minecraft:trial_key` | 宝物庫(ボールト)に鍵を使う | 宝物庫から出てくる中に、まれにゲーセンの戦利品が混ざる | [ ] |
+| 8-5 | `/locate structure minecraft:ocean_ruin_warm` → `/tp`、ブラシ `/give @s minecraft:brush` | 怪しい砂をブラシで掘る(何個も) | ときどき(5%)内なる光の耳飾りが1個だけ出る。そのときバニラの宝は出ない | [ ] |
+| 8-6 | `/locate structure minecraft:trail_ruins` → `/tp`、ブラシ | 怪しい砂利を掘る(レアの場所) | ときどき研究ノートが1個だけ出る | [ ] |
+| 8-7 | ほかの場所(`minecraft:mineshaft`、`minecraft:shipwreck`、`minecraft:stronghold`、`minecraft:mansion`、`minecraft:pillager_outpost`、`minecraft:desert_pyramid`、`minecraft:buried_treasure`、`minecraft:end_city`、`minecraft:bastion_remnant`) | 8-2 のくり返しで、それぞれのテーブル(SPEC §5.2)を開ける | 表どおりのアイテムが入ることがある | [ ] |

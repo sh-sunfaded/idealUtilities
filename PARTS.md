@@ -151,7 +151,21 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | `message.idealutilities.piggy_bank.full` / `.empty` / `.no_xp` | 貯金箱のアクションバー表示 |
 | `key.idealutilities.open_belongings` | ポーチを開くキー(初期 B) |
 | `facing` | 貯金箱ブロックの向きプロパティ(`HorizontalDirectionalBlock.FACING`) |
-| `item/ItemValues` | 効果と表示で共有する数値(タオルの移動速度 +10%・ジャンプ力 +0.05、貯金箱の上限 1395、イヤホンのクールタイム 600 tick、イヤリングの暗視 400 / 100 tick、戦利品のドロップ増加・幸運 +1、リップの値引き = 村の英雄 I、カーディガンの経験値 ×1.5、おにぎりの満腹度上限 24、剣の Tier と金床費用の上限 39)。spec_v1 を変えたらここも合わせる |
+| `item/ItemValues` | 効果と表示で共有する数値(タオルの移動速度 +10%・ジャンプ力 +0.05、貯金箱の上限 1395、イヤホンのクールタイム 600 tick、イヤリングの暗視 400 / 100 tick、戦利品のドロップ増加・幸運 +1、リップの値引き = 村の英雄 I、カーディガンの経験値 ×1.5、おにぎりの満腹度上限 24、剣の Tier(ネザライトの上位互換)と金床費用の上限 39)。spec_v1 を変えたらここも合わせる |
+
+## 入手方法のデータ(宝箱・考古学)
+
+`tools/data/gen_loot.py` の表から生成する(手で直さない)。場所と確率は SPEC.md §5.2。
+
+| 種類 | パス | 内容 |
+|---|---|---|
+| 登録 | `data/neoforge/loot_modifiers/global_loot_modifiers.json` | `replace: false`、下の15個のモディファイアを列挙 |
+| チェスト用モディファイア | `data/idealutilities/loot_modifiers/chests/<id>.json`(13個) | `neoforge:add_table`。条件 `neoforge:loot_table_id`(複数は `minecraft:any_of`)、`table` = `idealutilities:inject/<id>` |
+| 追加用ルートテーブル | `data/idealutilities/loot_table/inject/<id>.json`(13個) | 1プール1エントリ、`minecraft:random_chance` で確率 |
+| 考古学用モディファイア | `data/idealutilities/loot_modifiers/archaeology/<id>.json`(2個: 耳飾り・ノート) | `idealutilities:replace_with_chance`(`item`・`chance`)。確率で結果をそのアイテム1個に置き換える |
+| モディファイアの種類 | `idealutilities:replace_with_chance`(`registry/ModLootModifiers`、`loot/ReplaceWithChanceModifier`) | `NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS` に登録、MapCodec(`conditions`・`item`・`chance`) |
+| 生成スクリプト | `tools/data/gen_loot.py` | 表(正本)→ 上の JSON。`--table` で SPEC 用の表を出力 |
+| 出現率の測定 | `tools/test/loot_stats.py` | RCON で `/loot give` を繰り返して出現率を数える(SPEC §5.2.1) |
 
 ## 通信・画面・保存(#7・8・12・13)
 

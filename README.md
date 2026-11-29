@@ -17,8 +17,27 @@ A fan-made Minecraft mod based on the 13 unique P-items of the *Gakuen iDOLM@STE
 
 ## 入手方法 / How to get
 
-入手方法(レシピなど)は未定です。**現在はクリエイティブタブ「Ideal Utilities」からのみ**入手できます。
-Recipes are not decided yet; for now the items are **creative-only** (tab "Ideal Utilities").
+レシピはありません。13種すべて、**バニラの構造物のチェスト**と**考古学(怪しい砂・砂利をブラシで掘る)**で、まれに見つかります。クリエイティブタブ「Ideal Utilities」にも並んでいます。
+There are no recipes. All 13 items are found now and then in **vanilla structure chests** and by **archaeology** (brushing suspicious sand / gravel). They are also in the creative tab "Ideal Utilities".
+
+| # | アイテム / Item | 見つかる場所 / Where |
+|---|---|---|
+| 1 | 共に戦うタオル | 村の家(平原・砂漠・サバンナ・雪原・タイガ)、廃坑 / village houses, mineshafts |
+| 2 | 自分を守るイヤホン | 古代都市 / ancient cities |
+| 3 | 内なる光の耳飾り | 埋もれた宝、海底遺跡(大)のチェスト、暖かい・冷たい海底遺跡の怪しい砂利(考古学) / buried treasure, big ocean ruins, ocean ruin suspicious blocks |
+| 4 | ゲーセンの戦利品 | 試練の間の宝物庫(ふつう・不吉)、森の洋館 / trial chamber vaults (normal & ominous), woodland mansions |
+| 5 | 等身大のレディリップ | 村の家(砂漠・平原)、森の洋館 / desert & plains village houses, woodland mansions |
+| 6 | ピッグドリーム貯金箱 | 村の家(5種)、埋もれた宝 / village houses, buried treasure |
+| 7 | みちくさ研究ノート | 村の地図製作者の家、要塞の図書室、旅路の遺跡の怪しい砂利(レア、考古学) / cartographer houses, stronghold libraries, trail ruins (rare suspicious gravel) |
+| 8 | 夢へのライフログ | 難破船の地図のチェスト、要塞の図書室 / shipwreck map chests, stronghold libraries |
+| 9 | ひみつ特訓カーデ | 村の羊飼いの家、雪原の村の家 / shepherd houses, snowy village houses |
+| 10 | 転がり続ける元気の源 | 村の家(5種)、難破船の補給のチェスト / village houses, shipwreck supply chests |
+| 11 | 新しい、私 | エンドシティ、砦の遺跡の宝物部屋、古代都市 / end cities, bastion treasure rooms, ancient cities |
+| 12 | いつもの持ち物 | 難破船の補給のチェスト、廃坑、砂漠の寺院 / shipwreck supply chests, mineshafts, desert pyramids |
+| 13 | ふさわしい、私 | ピリジャーの前哨基地、森の洋館、古代都市 / pillager outposts, woodland mansions, ancient cities |
+
+確率や対象のルートテーブルは [`SPEC.md`](SPEC.md) §5.2。データパックで変えられます(`data/idealutilities/loot_table/inject/`、`data/idealutilities/loot_modifiers/`)。
+Exact loot tables and chances: SPEC.md §5.2; they can be changed with a data pack.
 
 ## アイテム一覧 / Items
 
@@ -36,7 +55,7 @@ Recipes are not decided yet; for now the items are **creative-only** (tab "Ideal
 | 8 | 夢へのライフログ / Life Log to the Dream | — | はじまりの地点・死亡・就寝の場所を記録し、右クリックで一覧 / Records first spawn, deaths and beds; right-click to view |
 | 9 | ひみつ特訓カーデ / Secret Training Cardigan | body | 拾った経験値オーブの量が 1.5 倍(仮)/ Picked-up XP ×1.5 |
 | 10 | 転がり続ける元気の源 / Ever-Rolling Source of Energy | charm | 満腹度・隠し満腹度の上限が 24 になる(アイコン12個)/ Max hunger and saturation 24 |
-| 11 | 新しい、私 / A New Me | — (剣 / sword) | 攻撃力 7.5・攻撃速度 1.6・耐久 1800・エンチャント力 22(すべて仮)。金床でエンチャントの数・組み合わせの制限なし、費用は最大 39 で上がらない / No enchantment limits at the anvil, cost capped at 39 |
+| 11 | 新しい、私 / A New Me | — (剣 / sword) | ネザライトの剣の上位互換: 攻撃力 9・攻撃速度 1.6・耐久 2500・エンチャント力 22(仮)、溶岩・火で燃えない、修理はネザライトインゴット。金床でエンチャントの数・組み合わせの制限なし、費用は最大 39 で上がらない / Better than netherite (9 damage, 2500 durability, fire-proof); no enchantment limits at the anvil, cost capped at 39 |
 | 12 | いつもの持ち物 / Everyday Belongings | belt | 5マスの持ち物入れ。B キーで開く / 5-slot pouch, opens with B |
 | 13 | ふさわしい、私 / The Me Who Deserves It | — | 右クリックで音の弾(射程 32 ブロック、クールタイム 5 秒、すべて仮)。当たったモブがこちらを狙う(ダメージなし、ボスにも効く)/ Sound wave: the mob it hits comes after you (no damage) |
 

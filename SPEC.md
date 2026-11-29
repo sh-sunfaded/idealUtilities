@@ -26,7 +26,7 @@
 | 12 | いつもの持ち物 | ✅ 効果・身体表示 | `item/BelongingsItem`、`menu/BelongingsMenu`、`network/OpenBelongingsPayload` |
 | 13 | ふさわしい、私 | ✅ 発射体・反応 | `item/MegaphoneItem`、`entity/SoundWave`、`entity/MegaphoneReactions` |
 
-残り: 実装はなし(13アイテムすべて実装済み)。§8 の完了条件のうち自動で確かめられるものは確認済み(§8.1)。キー・画面・クライアント2台が要る確認は `docs/MANUAL_CHECK.md` の手順で人が行う。利用者向けの説明は `README.md`。
+残り: 実装はなし(13アイテムすべて実装済み。入手方法 = 宝箱・考古学 §5.2)。§8 の完了条件のうち自動で確かめられるものは確認済み(§8.1)。キー・画面・クライアント2台が要る確認は `docs/MANUAL_CHECK.md` の手順で人が行う。利用者向けの説明は `README.md`。
 
 ---
 
@@ -64,9 +64,9 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 | 区分 | 範囲 |
 |---|---|
 | 含める | アイテム・ブロック登録、テクスチャ、lang(ja/en)、Curios スロット設定、**装備品の身体表示**、全13アイテムの効果 |
-| 含めない | 入手方法(レシピ・ルート)、ツールチップ文章の作り込み、効果のバランス調整、他mod連携 |
+| 含めない | レシピ(入手は §5.2 の宝箱・考古学だけ)、ツールチップ文章の作り込み、効果のバランス調整、他mod連携 |
 
-入手はクリエイティブタブのみ。
+入手は §5.2 の宝箱・考古学(レシピなし)。クリエイティブタブにも並ぶ。
 
 ---
 
@@ -189,7 +189,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 | 8 | 初回スポーン・死亡・就寝の地点を時系列で記録し、右クリックで一覧表示 | データアタッチメント `idealutilities:life_log`(`copyOnDeath`)、S→C パケット |
 | 9 | 拾う経験値 ×1.5(仮)、端数は確率で切り上げ | `PlayerXpEvent.PickupXp` |
 | 10 | 満腹度・隠し満腹度の上限 24。20〜24 はバニラの満腹と同じ扱い | Mixin(`FoodData`)、HUD に2アイコン追加 |
-| 11 | 攻撃力 7.5 / 攻撃速度 1.6 / 耐久 1800 / エンチャント力 22(すべて仮)。エンチャントの数・組み合わせ制限なし | 独自 `Tier` + `SwordItem`、`AnvilUpdateEvent` |
+| 11 | ネザライトの剣の上位互換: 攻撃力 9 / 攻撃速度 1.6 / 耐久 2500 / エンチャント力 22(仮)、溶岩・火で燃えない、修理はネザライトインゴット。エンチャントの数・組み合わせ制限なし | 独自 `Tier` + `SwordItem`、`AnvilUpdateEvent` |
 | 12 | Bキーで5マスの持ち物画面(手持ち右クリックでも可(仮)) | `KeyMapping` → C→S パケット → メニュー、`minecraft:container` コンポーネント |
 | 13 | 右クリックで音の弾(射程 32、クールタイム 100 tick(仮))。命中したモブを「殴られた状態」にする(ダメージなし)。ボスにも有効 | 独自発射体エンティティ、`setLastHurtByMob` / `setTarget`、ボスは個別処理 |
 
@@ -221,7 +221,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 - **9 カーディガン**(実装済み、`event/CardiganHandler`): `PlayerXpEvent.PickupXp`(優先度 LOWEST、他でキャンセルされていなければ)で、オーブの値 × 0.5 をボーナスとして別に与える(端数はその確率で切り上げ。値1のオーブなら50%で+1)。オーブの値そのものは変えない(まとまったオーブは同じ値を回数分渡すため、変えると拾うたびに掛け算が重なる)。そのため修繕に使われるのは元の値だけで、ボーナスは常に経験値バーへ入る。オーブを拾ったときだけが対象で、/xp や貯金箱の引き出しには掛からない。
 - **10 おにぎり**(実装済み): `mixin/FoodDataMixin` で FoodData ごとに上限を持たせ、食べたときの上限(`add`)と「食べられるか」(`needsFood`)の 20 を差し替える。回復の判定(`>= 20` / `>= 18`)はバニラのままなので 20〜24 は満腹と同じ扱い。隠し満腹度はバニラが満腹度以下に抑えるので最大 24。上限は `event/OnigiriHandler` が毎 tick(サーバー・クライアント両方。クライアントも上限を知らないと 20 以上で食べ始められない)装備を見て 24 / 20 に設定し、20 に戻すときは超過分を切り捨てる。HUD は `client/FoodHudOverlay` がバニラの満腹度の列の左に2アイコン(21〜24)を足す(空腹の効果・隠し満腹度0の揺れもバニラと同じ。上限24のときだけ表示)。
   - 再ログイン・死亡からの復活・ディメンション移動: プレイヤー(またはクライアント側のプレイヤー)が作り直されても、毎 tick の設定で上限 24 に戻る。**修正**: 作り直した直後のクライアントは Curios の中身をまだ受け取っておらず「装備なし」と判断して満腹度を 20 に切り捨てていた(サーバーは値が変わるまで送り直さないので、表示が 20 のままになる)。切り捨てはサーバーだけで行い、クライアントは上限だけを変える(`FoodCap#idealutilities$setMaxFood(max, trimExcess)`)。専用サーバーで確認済み: 24 → 死亡・復活後に再び 24 まで食べられる、ネザー往復後も 24、再ログイン後も 24。
-- **11 剣**(実装済み): 独自 Tier(NeoForge の `SimpleTier`。攻撃力表示 7.5 = 1 + 剣の 3 + Tier 3.5、攻撃速度 1.6、耐久 1800、エンチャント力 22、修理はダイヤ。すべて仮)。金床(`event/ANewMeHandler`): 左にこの剣、右にエンチャントの本か同じ剣のとき、結果を自前で計算する。バニラとの違いは**同時に付かないエンチャントも全部付く**ことだけで、剣に付かないエンチャントは飛ばす・最大レベルはバニラのまま・費用はバニラの式(本は半額、耐久の合成 +2、名前変更 +1、右側の累積費用)で、上限 39(「高すぎる!」にならない)。この剣の金床の結果は、ダイヤでの修理・名前変更(これらはバニラが計算)も含めて、取り出すときに累積費用(`minecraft:repair_cost`)を 0 に戻すので、何度合成しても費用が上がらない。
+- **11 剣**(実装済み): **ネザライトの剣の上位互換**。独自 Tier(NeoForge の `SimpleTier`。攻撃力表示 9 = 1 + 剣の 3 + Tier 5(ネザライト 8)、攻撃速度 1.6、耐久 2500(ネザライト 2031)、エンチャント力 22、採掘速度・壊せないブロックはネザライトと同じ、修理はネザライトインゴット。数値は仮)。`Item.Properties#fireResistant` で溶岩・火で燃えない(落としたアイテムも燃えない)。確認(専用サーバー、RCON): 持つと攻撃力 9.0・攻撃速度 1.6、`max_damage` 2500・`fire_resistant` を持つ、溶岩に落とすとダイヤの剣は燃えてこの剣は残る。金床(`event/ANewMeHandler`): 左にこの剣、右にエンチャントの本か同じ剣のとき、結果を自前で計算する。バニラとの違いは**同時に付かないエンチャントも全部付く**ことだけで、剣に付かないエンチャントは飛ばす・最大レベルはバニラのまま・費用はバニラの式(本は半額、耐久の合成 +2、名前変更 +1、右側の累積費用)で、上限 39(「高すぎる!」にならない)。この剣の金床の結果は、ダイヤでの修理・名前変更(これらはバニラが計算)も含めて、取り出すときに累積費用(`minecraft:repair_cost`)を 0 に戻すので、何度合成しても費用が上がらない。
 - **12 ポーチ**(実装済み): B キー(`client/KeyBindings`)→ C→S `OpenBelongingsPayload` → サーバーが Curios の **belt** スロットのポーチを確認して `menu/BelongingsMenu` を開く。手に持って右クリックでも開く(`item/BelongingsItem`)。画面は独自メニュー(スロット配置はホッパーと同じ)+バニラのホッパーのテクスチャ(`client/screen/BelongingsScreen`)。中身は変更のたびにポーチのスタックの `minecraft:container` に書き戻すので、外しても残る。
   - 複製対策: ① メニューは開いた場所(`menu/PouchSource`: Curios の枠 / 手)を毎 tick 見直し、そこにあるのが開いたときと**同じスタックのオブジェクト**でなくなったら閉じる。② 手から開いたときは、そのインベントリ枠を開いている間ロックする(取れない・置けない・数字キー/オフハンドとの入れ替え不可)。
   - 入れられない物: ポーチ自身と、シュルカーボックス。**仕様からの変更**: バニラ 1.21.1 の `minecraft:shulker_boxes` はブロックのタグしかなくアイテムのタグが無いため、NeoForge の共通アイテムタグ `c:shulker_boxes` と「置くブロックが `minecraft:shulker_boxes` に入る BlockItem」の両方で判定する(他 mod のシュルカーボックスも弾ける)。
@@ -232,6 +232,89 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
   - **仕様にない判断**: 村人(行商人を含む)とプレイヤーは対象外で、音の弾は**すり抜ける**(当たって消えると後ろのモブに届かないため)。
 
 ---
+
+### 5.2 入手方法(宝箱・考古学)
+
+Artifacts mod と同じ方針で、**レシピは作らない**。13種すべてをバニラの構造物のチェストと考古学(怪しい砂・砂利)だけで手に入れる。新しい構造物・ミミック・他 mod 連携はない。
+
+確率は「そのルートテーブルが1回生成されたときに、そのアイテムが1個入る確率」(すべて仮)。同じチェストにこの mod のアイテムが複数入ってもよい(それぞれ独立に判定)。ルートテーブルの ID はすべて 1.21.1 のバニラのデータに実在することを確かめた(仕様どおりで変更なし)。
+
+| # | id | チェスト | 考古学 | 確率 |
+|---|---|---|---|---|
+| 1 | `towel_that_fights_with_me` | `chests/village/village_plains_house`、`chests/village/village_desert_house`、`chests/village/village_savanna_house`、`chests/village/village_snowy_house`、`chests/village/village_taiga_house`、`chests/abandoned_mineshaft` | — | 5% |
+| 2 | `earphones_that_shield_me` | `chests/ancient_city` | — | 3% |
+| 3 | `earrings_of_inner_light` | `chests/buried_treasure`、`chests/underwater_ruin_big` | `archaeology/ocean_ruin_warm`、`archaeology/ocean_ruin_cold` | 5% |
+| 4 | `arcade_prize` | `chests/trial_chambers/reward`、`chests/trial_chambers/reward_ominous`、`chests/woodland_mansion` | — | 4% |
+| 5 | `true_to_self_lady_lipstick` | `chests/village/village_desert_house`、`chests/village/village_plains_house`、`chests/woodland_mansion` | — | 5% |
+| 6 | `pig_dream_piggy_bank` | `chests/village/village_plains_house`、`chests/village/village_desert_house`、`chests/village/village_savanna_house`、`chests/village/village_snowy_house`、`chests/village/village_taiga_house`、`chests/buried_treasure` | — | 6% |
+| 7 | `detour_research_notebook` | `chests/village/village_cartographer`、`chests/stronghold_library` | `archaeology/trail_ruins_rare` | 5% |
+| 8 | `life_log_to_the_dream` | `chests/shipwreck_map`、`chests/stronghold_library` | — | 5% |
+| 9 | `secret_training_cardigan` | `chests/village/village_shepherd`、`chests/village/village_snowy_house` | — | 6% |
+| 10 | `ever_rolling_source_of_energy` | `chests/village/village_plains_house`、`chests/village/village_desert_house`、`chests/village/village_savanna_house`、`chests/village/village_snowy_house`、`chests/village/village_taiga_house`、`chests/shipwreck_supply` | — | 6% |
+| 11 | `a_new_me` | `chests/end_city_treasure`、`chests/bastion_treasure`、`chests/ancient_city` | — | 2% |
+| 12 | `everyday_belongings` | `chests/shipwreck_supply`、`chests/abandoned_mineshaft`、`chests/desert_pyramid` | — | 5% |
+| 13 | `the_me_who_deserves_it` | `chests/pillager_outpost`、`chests/woodland_mansion`、`chests/ancient_city` | — | 3% |
+
+- **正本は `tools/data/gen_loot.py` の表**。この表を直して実行すると、下の JSON がすべて作り直される。確率は JSON に書かれているので、データパックで上書きして調整できる(Java の `ItemValues` には置かない)。
+- **チェスト**: NeoForge のグローバルルートモディファイア(登録ファイル `data/neoforge/loot_modifiers/global_loot_modifiers.json`)。アイテムごとに `data/idealutilities/loot_modifiers/chests/<id>.json` = 組み込みの `neoforge:add_table` で追加用テーブル `idealutilities:inject/<id>`(`data/idealutilities/loot_table/inject/<id>.json`、1プール1エントリ、確率は `minecraft:random_chance`)を足す。対象は `neoforge:loot_table_id`(複数なら `minecraft:any_of`)で絞る。
+- **考古学**: 怪しい砂・砂利はルートテーブルの結果の**最初の1個しか使わない**ので、足しても出てこない。独自のモディファイア `idealutilities:replace_with_chance`(`loot/ReplaceWithChanceModifier`、`registry/ModLootModifiers`)で、確率で生成結果を**このアイテム1個に置き換える**(元の宝は出ない)。`data/idealutilities/loot_modifiers/archaeology/<id>.json` に `item` と `chance`。
+- モディファイアが効く経路: チェスト(`LootTable#fill`)・怪しい砂利(`BrushableBlockEntity`)・試練の間の宝物庫(`VaultBlockEntity`)・`/loot` コマンドは、どれも同じ `LootTable#getRandomItems(LootContext)` を通り、そこで NeoForge がモディファイアを適用する(ソースで確認)。対象のテーブルは一番外側のテーブルの ID で判定されるので、`chests/trial_chambers/reward` の中で呼ばれる `reward_common` などには二重にはかからない。
+
+#### 5.2.1 出現率の測定(2026-11-30)
+
+`tools/test/loot_stats.py`: 専用サーバーに RCON でつなぎ、各テーブルを `/loot give Dev loot minecraft:<テーブル>` で N 回回し、`/clear Dev <アイテム> 0` でこの mod のアイテムが入った回数を数える(`/loot` は実際のチェスト・怪しい砂利・宝物庫と同じ経路でモディファイアが効く)。考古学のテーブルでは、この mod のアイテムが出た回に全体が1個だけかも数える。使い方はスクリプトの先頭に書いた。
+
+1000回では 2.5σ ほどずれたもの(廃坑のポーチ 3.3%、試練の宝物庫(不吉)の戦利品 2.4% など)があったので 10000回でも測った。10000回では全項目が仕様の確率から ±2.2σ 以内(48項目)で、1000回のずれは偶然のばらつきだった。
+
+| テーブル | アイテム | 仕様 | 1000回 | 10000回 |
+|---|---|---|---|---|
+| `chests/village/village_plains_house` | `towel_that_fights_with_me` | 5% | 5.3% | 5.26% |
+| `chests/village/village_plains_house` | `true_to_self_lady_lipstick` | 5% | 4.6% | 5.07% |
+| `chests/village/village_plains_house` | `pig_dream_piggy_bank` | 6% | 6.6% | 6.24% |
+| `chests/village/village_plains_house` | `ever_rolling_source_of_energy` | 6% | 5.1% | 6.23% |
+| `chests/village/village_desert_house` | `towel_that_fights_with_me` | 5% | 4.8% | 5.06% |
+| `chests/village/village_desert_house` | `true_to_self_lady_lipstick` | 5% | 4.5% | 5.00% |
+| `chests/village/village_desert_house` | `pig_dream_piggy_bank` | 6% | 5.7% | 6.11% |
+| `chests/village/village_desert_house` | `ever_rolling_source_of_energy` | 6% | 7.0% | 6.01% |
+| `chests/village/village_savanna_house` | `towel_that_fights_with_me` | 5% | 4.2% | 5.15% |
+| `chests/village/village_savanna_house` | `pig_dream_piggy_bank` | 6% | 7.8% | 6.00% |
+| `chests/village/village_savanna_house` | `ever_rolling_source_of_energy` | 6% | 6.0% | 6.06% |
+| `chests/village/village_snowy_house` | `towel_that_fights_with_me` | 5% | 5.6% | 4.52% |
+| `chests/village/village_snowy_house` | `pig_dream_piggy_bank` | 6% | 5.6% | 6.31% |
+| `chests/village/village_snowy_house` | `secret_training_cardigan` | 6% | 6.5% | 6.41% |
+| `chests/village/village_snowy_house` | `ever_rolling_source_of_energy` | 6% | 6.6% | 6.05% |
+| `chests/village/village_taiga_house` | `towel_that_fights_with_me` | 5% | 5.6% | 5.05% |
+| `chests/village/village_taiga_house` | `pig_dream_piggy_bank` | 6% | 5.4% | 6.06% |
+| `chests/village/village_taiga_house` | `ever_rolling_source_of_energy` | 6% | 6.6% | 6.11% |
+| `chests/abandoned_mineshaft` | `towel_that_fights_with_me` | 5% | 5.4% | 5.00% |
+| `chests/abandoned_mineshaft` | `everyday_belongings` | 5% | 3.3% | 5.32% |
+| `chests/ancient_city` | `earphones_that_shield_me` | 3% | 3.1% | 2.89% |
+| `chests/ancient_city` | `a_new_me` | 2% | 2.0% | 2.05% |
+| `chests/ancient_city` | `the_me_who_deserves_it` | 3% | 3.5% | 2.66% |
+| `chests/buried_treasure` | `earrings_of_inner_light` | 5% | 5.4% | 4.70% |
+| `chests/buried_treasure` | `pig_dream_piggy_bank` | 6% | 7.3% | 5.61% |
+| `chests/underwater_ruin_big` | `earrings_of_inner_light` | 5% | 4.7% | 5.03% |
+| `archaeology/ocean_ruin_warm` | `earrings_of_inner_light` | 5% | 4.3% | 4.96% |
+| `archaeology/ocean_ruin_cold` | `earrings_of_inner_light` | 5% | 4.6% | 4.75% |
+| `chests/trial_chambers/reward` | `arcade_prize` | 4% | 3.6% | 3.88% |
+| `chests/trial_chambers/reward_ominous` | `arcade_prize` | 4% | 2.4% | 4.03% |
+| `chests/woodland_mansion` | `arcade_prize` | 4% | 3.9% | 4.20% |
+| `chests/woodland_mansion` | `true_to_self_lady_lipstick` | 5% | 5.8% | 5.04% |
+| `chests/woodland_mansion` | `the_me_who_deserves_it` | 3% | 3.4% | 3.17% |
+| `chests/village/village_cartographer` | `detour_research_notebook` | 5% | 4.7% | 5.17% |
+| `chests/stronghold_library` | `detour_research_notebook` | 5% | 4.8% | 5.15% |
+| `chests/stronghold_library` | `life_log_to_the_dream` | 5% | 4.9% | 4.89% |
+| `archaeology/trail_ruins_rare` | `detour_research_notebook` | 5% | 5.0% | 4.74% |
+| `chests/shipwreck_map` | `life_log_to_the_dream` | 5% | 5.0% | 4.93% |
+| `chests/village/village_shepherd` | `secret_training_cardigan` | 6% | 5.3% | 6.14% |
+| `chests/shipwreck_supply` | `ever_rolling_source_of_energy` | 6% | 5.4% | 6.04% |
+| `chests/shipwreck_supply` | `everyday_belongings` | 5% | 4.9% | 5.29% |
+| `chests/end_city_treasure` | `a_new_me` | 2% | 2.1% | 2.03% |
+| `chests/bastion_treasure` | `a_new_me` | 2% | 1.7% | 2.28% |
+| `chests/desert_pyramid` | `everyday_belongings` | 5% | 5.0% | 5.19% |
+| `chests/pillager_outpost` | `the_me_who_deserves_it` | 3% | 2.4% | 3.34% |
+
+考古学で置き換えが起きた回(10000回×3テーブルのうち 1445 回)は、すべて結果がそのアイテム1個だけ(NG 0 回)。
 
 ## 6. ディレクトリ構成(予定)
 
@@ -316,6 +399,5 @@ art/models/  art/previews/       # Blockbench ファイルとプレビュー画�
 
 ## 9. 未決定事項
 
-- 入手方法(レシピ・ルート・取引)。それまではクリエイティブのみ(README にも明記)
 - 「(仮)」の数値の最終確認
 - `docs/MANUAL_CHECK.md` による手での確認(§8 の残り)

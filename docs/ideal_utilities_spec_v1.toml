@@ -284,16 +284,16 @@ id = "a_new_me"
 name_ja = "新しい、私"
 name_en = "A New Me"
 kind = "sword"
-summary = "ダイヤの剣の上位互換。エンチャントの数・組み合わせの制限なし"
+summary = "ネザライトの剣の上位互換。溶岩・火で燃えない。エンチャントの数・組み合わせの制限なし"
 impl = "独自 Tier + SwordItem。金床の合成は AnvilUpdateEvent で制御"
 
 [items.sword]
-attack_damage = 7.5             # 仮: ダイヤ 7 / ネザライト 8
+attack_damage = 9               # 仮: ネザライト 8
 attack_speed = 1.6
-durability = 1800               # 仮: ダイヤ 1561
-enchantability = 22             # 仮: ダイヤ 10
-repair_item = "minecraft:diamond"
-fire_resistant = false
+durability = 2500               # 仮: ネザライト 2031
+enchantability = 22             # 仮: ネザライト 15
+repair_item = "minecraft:netherite_ingot"
+fire_resistant = true
 
 [items.enchanting]
 max_enchantments = 0            # 上限なし
@@ -355,11 +355,21 @@ elder_guardian = "使ったプレイヤーを攻撃対象にする"
 
 
 # =====================================================================
+# 入手方法(宝箱・考古学。レシピなし)
+#   場所と確率の正本は tools/data/gen_loot.py の表(SPEC.md §5.2)。ここには方針だけ書く。
+# =====================================================================
+[loot]
+recipes = false
+sources = ["vanilla structure chests (neoforge:add_table)", "archaeology (idealutilities:replace_with_chance)"]
+chance_meaning = "そのルートテーブルが1回生成されたときに、そのアイテムが1個入る確率(すべて仮)"
+table = "tools/data/gen_loot.py"
+
+
+# =====================================================================
 # 未決定
 # =====================================================================
 [undecided]
 items = [
-  "全アイテムの入手方法(クラフト / 宝箱 / 取引 など)",
   "装備時に体へ表示するか(render_on_body)",
   "mod の説明文・ライセンス",
   "「# 仮」の数値の最終確認",
