@@ -51,5 +51,8 @@
   "tooltip.idealutilities.everyday_belongings.1": "ベルトに装備してBキーで5マスの持ち物を開く",
   "tooltip.idealutilities.everyday_belongings.2": "手に持って右クリックでも開ける",
   "tooltip.idealutilities.the_me_who_deserves_it.1": "右クリックで音の弾を撃つ",
-  "tooltip.idealutilities.the_me_who_deserves_it.2": "当たったモブがこちらを狙う(ダメージなし)"
+  "tooltip.idealutilities.the_me_who_deserves_it.2": "当たったモブがこちらを狙う(ダメージなし)",
+  "message.idealutilities.piggy_bank.full": "貯金箱がいっぱいです",
+  "message.idealutilities.piggy_bank.empty": "貯金箱は空っぽです",
+  "message.idealutilities.piggy_bank.no_xp": "預ける経験値がありません"
 }

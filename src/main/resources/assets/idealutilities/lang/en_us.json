@@ -51,5 +51,8 @@
   "tooltip.idealutilities.everyday_belongings.1": "Wear on your belt and press B to open 5 slots",
   "tooltip.idealutilities.everyday_belongings.2": "Or right-click while holding it",
   "tooltip.idealutilities.the_me_who_deserves_it.1": "Right-click to fire a sound wave",
-  "tooltip.idealutilities.the_me_who_deserves_it.2": "Mobs it hits come after you (no damage)"
+  "tooltip.idealutilities.the_me_who_deserves_it.2": "Mobs it hits come after you (no damage)",
+  "message.idealutilities.piggy_bank.full": "The piggy bank is full",
+  "message.idealutilities.piggy_bank.empty": "The piggy bank is empty",
+  "message.idealutilities.piggy_bank.no_xp": "You have no XP to deposit"
 }

@@ -141,11 +141,12 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 
 | 名前 | 用途 |
 |---|---|
-| `idealutilities:stored_xp` | 貯金箱のデータコンポーネント(ルートテーブルが参照) |
+| `idealutilities:stored_xp` | 貯金箱のデータコンポーネント(ルートテーブルが参照)。ブロック側は BlockEntity `idealutilities:pig_dream_piggy_bank` の NBT `StoredXp` |
 | `idealutilities:pixel_art` | 研究ノートのデータコンポーネント |
 | `idealutilities:life_log` | ライフログのデータアタッチメント |
 | `idealutilities:sound_wave` | 拡声器の発射体エンティティ |
-| `idealutilities:item.megaphone.shout` / `block.piggy_bank.deposit` | サウンドイベント |
+| `idealutilities:item.megaphone.shout` / `block.piggy_bank.deposit` | サウンドイベント(`registry/ModSounds` で登録済み) |
+| `message.idealutilities.piggy_bank.full` / `.empty` / `.no_xp` | 貯金箱のアクションバー表示 |
 | `key.idealutilities.open_belongings` | ポーチを開くキー(初期 B) |
 | `facing` | 貯金箱ブロックの向きプロパティ(`HorizontalDirectionalBlock.FACING`) |
 | `item/ItemValues` | 効果と表示で共有する数値(貯金箱の上限 1395、イヤホンのクールタイム 600 tick)。spec_v1 を変えたらここも合わせる |
