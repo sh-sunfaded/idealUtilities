@@ -1,8 +1,8 @@
 """Generate the Ideal Utilities advancements (one tab: a root + one per item).
 
 Every advancement is granted when the item is obtained (minecraft:inventory_changed). The root is
-granted by any of the 13 items, so the tab appears with the first find. Titles are the same Japanese
-phrases in every language; descriptions are 「<item name>」を手に入れる / Obtain <item name>.
+granted by any of the 13 items, so the tab appears with the first find. Titles are Japanese phrases
+(ja_jp) with English translations (en_us); descriptions are 「<item name>」を手に入れる / Obtain <item name>.
 
 Output: src/main/resources/data/idealutilities/advancement/{root,<id>}.json
         lang keys advancements.idealutilities.<root|id>.{title,description} in ja_jp / en_us
@@ -17,21 +17,21 @@ RES = os.path.join(ROOT, "src/main/resources")
 NS = "idealutilities"
 BACKGROUND = "minecraft:textures/block/pink_concrete_powder.png"
 
-# SPEC §3 order: (item id, title)
+# SPEC §3 order: (item id, Japanese title, English title)
 ADVANCEMENTS = [
-    ("towel_that_fights_with_me", "信じて進むだけ"),
-    ("earphones_that_shield_me", "あのね。"),
-    ("earrings_of_inner_light", "自分らしいニュアンスで"),
-    ("arcade_prize", "これからの私もよろしくね"),
-    ("true_to_self_lady_lipstick", "自由型のいい子は好き放題"),
-    ("pig_dream_piggy_bank", "ご褒美は…目を閉じて？"),
-    ("detour_research_notebook", "くずれて　ふれて　ふるえて"),
-    ("life_log_to_the_dream", "澄み渡った空に"),
-    ("secret_training_cardigan", "世界で一つ響かせたい"),
-    ("ever_rolling_source_of_energy", "無邪気に駆け抜ければ"),
-    ("a_new_me", "ひとりきりの部屋で"),
-    ("everyday_belongings", "ミチハツヅキ　アスヲシルノ"),
-    ("the_me_who_deserves_it", "ずっと先もこの声が届くまで"),
+    ("towel_that_fights_with_me", "信じて進むだけ", "Just believe and go."),
+    ("earphones_that_shield_me", "あのね。", "Hey, listen."),
+    ("earrings_of_inner_light", "自分らしいニュアンスで", "In my own nuance."),
+    ("arcade_prize", "これからの私もよろしくね", "Future me, please too."),
+    ("true_to_self_lady_lipstick", "自由型のいい子は好き放題", "A free good kid runs wild."),
+    ("pig_dream_piggy_bank", "ご褒美は…目を閉じて？", "Reward? Close your eyes."),
+    ("detour_research_notebook", "くずれて　ふれて　ふるえて", "Crumble, touch, tremble."),
+    ("life_log_to_the_dream", "澄み渡った空に", "Into the clear sky."),
+    ("secret_training_cardigan", "世界で一つ響かせたい", "One sound for the world."),
+    ("ever_rolling_source_of_energy", "無邪気に駆け抜ければ", "Run on innocently."),
+    ("a_new_me", "ひとりきりの部屋で", "Alone in my room."),
+    ("everyday_belongings", "ミチハツヅキ　アスヲシルノ", "The path goes on—I know tomorrow."),
+    ("the_me_who_deserves_it", "ずっと先もこの声が届くまで", "Until this voice reaches far ahead."),
 ]
 
 ROOT_TEXT = {
@@ -58,7 +58,7 @@ def obtained(items):
 
 def main():
     adv_dir = os.path.join(RES, "data", NS, "advancement")
-    all_items = [f"{NS}:{item}" for item, _ in ADVANCEMENTS]
+    all_items = [f"{NS}:{item}" for item, _, _ in ADVANCEMENTS]
     write_json(os.path.join(adv_dir, "root.json"), {
         "criteria": {"obtain_any": obtained(all_items)},
         "display": {
@@ -71,7 +71,7 @@ def main():
         },
         "requirements": [["obtain_any"]],
     })
-    for item, _ in ADVANCEMENTS:
+    for item, _, _ in ADVANCEMENTS:
         write_json(os.path.join(adv_dir, f"{item}.json"), {
             "parent": f"{NS}:root",
             "criteria": {"obtain": obtained(f"{NS}:{item}")},
@@ -93,7 +93,8 @@ def main():
         title, desc = ROOT_TEXT[lang]
         data[key("root", "title")] = title
         data[key("root", "description")] = desc
-        for item, adv_title in ADVANCEMENTS:
+        for item, title_ja, title_en in ADVANCEMENTS:
+            adv_title = title_ja if lang == "ja_jp" else title_en
             name = data[f"block.{NS}.{item}"] if item == "pig_dream_piggy_bank" and f"block.{NS}.{item}" in data \
                 else data[f"item.{NS}.{item}"]
             data[key(item, "title")] = adv_title

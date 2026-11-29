@@ -191,6 +191,6 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 |---|---|---|
 | 進捗 | `data/idealutilities/advancement/root.json` | ルート。13種のどれかを手に入れたら達成。背景 `minecraft:textures/block/pink_concrete_powder.png` |
 | 進捗 | `data/idealutilities/advancement/<id>.json`(13個) | そのアイテムを手に入れたら達成(`minecraft:inventory_changed`)。親はルート |
-| 翻訳 | `advancements.idealutilities.<root\|id>.title` / `.description` | タイトル(日本語、en_us も同じ)・説明 |
-| 生成スクリプト | `tools/data/gen_advancements.py` | タイトルの表(正本)→ JSON と lang のキー(他のキーはそのまま) |
+| 翻訳 | `advancements.idealutilities.<root\|id>.title` / `.description` | タイトル(ja_jp = 日本語、en_us = 英訳)・説明 |
+| 生成スクリプト | `tools/data/gen_advancements.py` | タイトルの表(日本語・英語の正本)→ JSON と lang のキー(他のキーはそのまま) |
 
