@@ -171,6 +171,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ### 5.1 補足
 
+- **2 イヤホン**(実装済み、`event/EarphonesHandler`): Curios に装備中、`minecraft:is_projectile` のダメージ(0 より大きいもの。雪玉などは対象外)を1回キャンセルし、イヤホンに 600 tick の `ItemCooldowns` を付ける(Curios 欄のアイコンも暗くなる)。盾で防いだ音+アクションバーに「イヤホンが守ってくれた!」。ダメージ自体を無効にするのでノックバックも起きず、矢は跳ね返る。クールタイムは再ログイン・死亡でリセットされる(バニラの ItemCooldowns の仕様)。
 - **6 貯金箱**(実装済み): 右クリックで1レベル分を預ける(Lv.N → Lv.N−1、経験値バーの割合はそのまま。Lv.0 ならバーの分だけ)。しゃがみ右クリックで次のレベルに上がる分だけ引き出す。どちらも上限・残量の範囲まで。しゃがみ時に手に物を持っているとバニラの仕様でブロック操作が飛ばされるため、引き出しは**素手**で行う。結果はアクションバーに表示(貯めた量 / いっぱい / 空 / 預ける経験値なし)。音は預ける=`idealutilities:block.piggy_bank.deposit`、引き出す=経験値オーブ。コンパレーター出力は貯めた量の割合(0〜15、1ポイントでも入っていれば1以上)。壊すと中身は `idealutilities:stored_xp` としてアイテムに移り、置くとブロックに戻る。
 - **8 ライフログ**: 記録はプレイヤー側に保存し、アイテムを持っていなくても記録する。件数上限なし(仮)。他人の記録は見られない。
 - **10 おにぎり**: 外したら上限を 20 に戻し、超過分は切り捨てる。
@@ -191,7 +192,7 @@ src/main/java/org/sunfaded/idealutilities/
   block/                         # PiggyBankBlock, PiggyBankBlockEntity
   util/                          # XpMath(経験値ポイントの計算)
   entity/                        # SoundWaveProjectile
-  event/                         # 効果のイベントハンドラ
+  event/                         # 効果のイベントハンドラ(EarphonesHandler など)
   network/                       # パケット
   mixin/                         # FoodData の上限変更
   client/
