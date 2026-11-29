@@ -1,0 +1,47 @@
+{
+  "criteria": {
+    "obtain_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "idealutilities:towel_that_fights_with_me",
+              "idealutilities:earphones_that_shield_me",
+              "idealutilities:earrings_of_inner_light",
+              "idealutilities:arcade_prize",
+              "idealutilities:true_to_self_lady_lipstick",
+              "idealutilities:pig_dream_piggy_bank",
+              "idealutilities:detour_research_notebook",
+              "idealutilities:life_log_to_the_dream",
+              "idealutilities:secret_training_cardigan",
+              "idealutilities:ever_rolling_source_of_energy",
+              "idealutilities:a_new_me",
+              "idealutilities:everyday_belongings",
+              "idealutilities:the_me_who_deserves_it"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "idealutilities:towel_that_fights_with_me"
+    },
+    "title": {
+      "translate": "advancements.idealutilities.root.title"
+    },
+    "description": {
+      "translate": "advancements.idealutilities.root.description"
+    },
+    "background": "minecraft:textures/block/pink_concrete_powder.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "obtain_any"
+    ]
+  ]
+}

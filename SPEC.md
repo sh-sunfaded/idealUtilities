@@ -319,3 +319,31 @@ art/models/  art/previews/       # Blockbench ファイルとプレビュー画�
 - 入手方法(レシピ・ルート・取引)。それまではクリエイティブのみ(README にも明記)
 - 「(仮)」の数値の最終確認
 - `docs/MANUAL_CHECK.md` による手での確認(§8 の残り)
+
+## 10. 実績(進捗)
+
+1つのタブ「Ideal Utilities」に、ルートと13個。**すべてアイテムを手に入れたとき**(`minecraft:inventory_changed`)に達成する。
+
+- ルート `idealutilities:root`: 13種の**どれか1つ**を手に入れると達成(タブは最初の1つを見つけたときに出る)。アイコンはタオル、背景はピンクのコンクリートパウダー(`minecraft:textures/block/pink_concrete_powder.png`)。チャットには流さない。
+- 13個: 親はルート、枠は通常(task)、トーストとチャットのお知らせあり。説明は「「アイテム名」を手に入れる」/ `Obtain <item name>`。
+- タイトルは日本語のフレーズで、**英語(en_us)でも同じ日本語**にした(固有の名前として扱う)。
+- 正本は `tools/data/gen_advancements.py` の表(JSON `data/idealutilities/advancement/` と lang のキー `advancements.idealutilities.<root|id>.title/description` を作る)。
+
+| # | タイトル | アイテム |
+|---|---|---|
+| 1 | 信じて進むだけ | `towel_that_fights_with_me`(共に戦うタオル) |
+| 2 | あのね。 | `earphones_that_shield_me`(自分を守るイヤホン) |
+| 3 | 自分らしいニュアンスで | `earrings_of_inner_light`(内なる光の耳飾り) |
+| 4 | これからの私もよろしくね | `arcade_prize`(ゲーセンの戦利品) |
+| 5 | 自由型のいい子は好き放題 | `true_to_self_lady_lipstick`(等身大のレディリップ) |
+| 6 | ご褒美は…目を閉じて？ | `pig_dream_piggy_bank`(ピッグドリーム貯金箱) |
+| 7 | くずれて　ふれて　ふるえて | `detour_research_notebook`(みちくさ研究ノート) |
+| 8 | 澄み渡った空に | `life_log_to_the_dream`(夢へのライフログ) |
+| 9 | 世界で一つ響かせたい | `secret_training_cardigan`(ひみつ特訓カーデ) |
+| 10 | 無邪気に駆け抜ければ | `ever_rolling_source_of_energy`(転がり続ける元気の源) |
+| 11 | ひとりきりの部屋で | `a_new_me`(新しい、私) |
+| 12 | ミチハツヅキ　アスヲシルノ | `everyday_belongings`(いつもの持ち物) |
+| 13 | ずっと先もこの声が届くまで | `the_me_who_deserves_it`(ふさわしい、私) |
+
+- 注意: `inventory_changed` はプレイヤーの持ち物が変わったときに判定する。ふつうの遊び方(チェスト・考古学で拾う)では必ず持ち物を通るので達成される。`/curios replace` などで持ち物を通さずに直接 Curios の枠に入れた場合は達成されない。
+- 確認(専用サーバー + クライアント、2026-11-30): `advancement revoke` のあと13種を `give` → 13個とも達成(サーバーのログの「has made the advancement」、トースト)、ルートも達成、進捗画面のタブにタイトル・説明・背景が出る(自動スクリーンショット)。

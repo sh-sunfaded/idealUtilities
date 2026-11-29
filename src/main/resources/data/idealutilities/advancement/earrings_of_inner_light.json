@@ -1,0 +1,34 @@
+{
+  "parent": "idealutilities:root",
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "idealutilities:earrings_of_inner_light"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "idealutilities:earrings_of_inner_light"
+    },
+    "title": {
+      "translate": "advancements.idealutilities.earrings_of_inner_light.title"
+    },
+    "description": {
+      "translate": "advancements.idealutilities.earrings_of_inner_light.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "idealutilities:root",
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "idealutilities:arcade_prize"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "idealutilities:arcade_prize"
+    },
+    "title": {
+      "translate": "advancements.idealutilities.arcade_prize.title"
+    },
+    "description": {
+      "translate": "advancements.idealutilities.arcade_prize.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ]
+}

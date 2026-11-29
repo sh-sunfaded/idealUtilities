@@ -62,6 +62,27 @@ Curios slots: head 2, charm 3, necklace 1, body 1, belt 1. The same item cannot 
 - コンパレーターで中身の量を読める。
 - Right-click to deposit one level; sneak + right-click with an empty hand to withdraw.
 
+## 実績 / Advancements
+
+進捗の画面にタブ「Ideal Utilities」があり、13種それぞれを**手に入れたとき**に実績を達成します(タブは最初の1つを手に入れたときに出ます)。
+An "Ideal Utilities" advancement tab: one advancement for obtaining each of the 13 items.
+
+| # | 実績 / Advancement | アイテム / Item |
+|---|---|---|
+| 1 | 信じて進むだけ | 共に戦うタオル |
+| 2 | あのね。 | 自分を守るイヤホン |
+| 3 | 自分らしいニュアンスで | 内なる光の耳飾り |
+| 4 | これからの私もよろしくね | ゲーセンの戦利品 |
+| 5 | 自由型のいい子は好き放題 | 等身大のレディリップ |
+| 6 | ご褒美は…目を閉じて？ | ピッグドリーム貯金箱 |
+| 7 | くずれて　ふれて　ふるえて | みちくさ研究ノート |
+| 8 | 澄み渡った空に | 夢へのライフログ |
+| 9 | 世界で一つ響かせたい | ひみつ特訓カーデ |
+| 10 | 無邪気に駆け抜ければ | 転がり続ける元気の源 |
+| 11 | ひとりきりの部屋で | 新しい、私 |
+| 12 | ミチハツヅキ　アスヲシルノ | いつもの持ち物 |
+| 13 | ずっと先もこの声が届くまで | ふさわしい、私 |
+
 ## 開発者向け / For developers
 
 ```sh

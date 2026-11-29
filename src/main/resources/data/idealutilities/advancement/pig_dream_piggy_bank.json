@@ -1,0 +1,34 @@
+{
+  "parent": "idealutilities:root",
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "idealutilities:pig_dream_piggy_bank"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "idealutilities:pig_dream_piggy_bank"
+    },
+    "title": {
+      "translate": "advancements.idealutilities.pig_dream_piggy_bank.title"
+    },
+    "description": {
+      "translate": "advancements.idealutilities.pig_dream_piggy_bank.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ]
+}
