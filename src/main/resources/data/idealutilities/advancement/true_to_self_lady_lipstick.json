@@ -1,0 +1,34 @@
+{
+  "parent": "idealutilities:root",
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "idealutilities:true_to_self_lady_lipstick"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "idealutilities:true_to_self_lady_lipstick"
+    },
+    "title": {
+      "translate": "advancements.idealutilities.true_to_self_lady_lipstick.title"
+    },
+    "description": {
+      "translate": "advancements.idealutilities.true_to_self_lady_lipstick.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ]
+}

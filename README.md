@@ -81,6 +81,27 @@ Curios slots: head 2, charm 3, necklace 1, body 1, belt 1. The same item cannot 
 - コンパレーターで中身の量を読める。
 - Right-click to deposit one level; sneak + right-click with an empty hand to withdraw.
 
+## 実績 / Advancements
+
+進捗の画面にタブ「Ideal Utilities」があり、13種それぞれを**手に入れたとき**に実績を達成します(タブは最初の1つを手に入れたときに出ます)。
+An "Ideal Utilities" advancement tab: one advancement for obtaining each of the 13 items.
+
+| # | 実績 | Advancement | アイテム / Item |
+|---|---|---|---|
+| 1 | 信じて進むだけ | Just believe and go. | 共に戦うタオル |
+| 2 | あのね。 | Hey, listen. | 自分を守るイヤホン |
+| 3 | 自分らしいニュアンスで | In my own nuance. | 内なる光の耳飾り |
+| 4 | これからの私もよろしくね | Future me, please too. | ゲーセンの戦利品 |
+| 5 | 自由型のいい子は好き放題 | A free good kid runs wild. | 等身大のレディリップ |
+| 6 | ご褒美は…目を閉じて？ | Reward? Close your eyes. | ピッグドリーム貯金箱 |
+| 7 | くずれて　ふれて　ふるえて | Crumble, touch, tremble. | みちくさ研究ノート |
+| 8 | 澄み渡った空に | Into the clear sky. | 夢へのライフログ |
+| 9 | 世界で一つ響かせたい | One sound for the world. | ひみつ特訓カーデ |
+| 10 | 無邪気に駆け抜ければ | Run on innocently. | 転がり続ける元気の源 |
+| 11 | ひとりきりの部屋で | Alone in my room. | 新しい、私 |
+| 12 | ミチハツヅキ　アスヲシルノ | The path goes on—I know tomorrow. | いつもの持ち物 |
+| 13 | ずっと先もこの声が届くまで | Until this voice reaches far ahead. | ふさわしい、私 |
+
 ## 開発者向け / For developers
 
 ```sh

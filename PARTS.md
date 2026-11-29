@@ -198,3 +198,13 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 - ポーチの画面テクスチャ ── バニラのホッパーのテクスチャ(`textures/gui/container/hopper.png`)をそのまま使う
 - レシピ ── 入手方法は未決定
 - カーディガンの外側レイヤー(`secret_training_cardigan_outer.png`)── 膨らみ 0.25 の1枚で足りるため作っていない。厚みを出したくなったら追加
+
+## 実績(進捗)
+
+| 種類 | パス | 内容 |
+|---|---|---|
+| 進捗 | `data/idealutilities/advancement/root.json` | ルート。13種のどれかを手に入れたら達成。背景 `minecraft:textures/block/pink_concrete_powder.png` |
+| 進捗 | `data/idealutilities/advancement/<id>.json`(13個) | そのアイテムを手に入れたら達成(`minecraft:inventory_changed`)。親はルート |
+| 翻訳 | `advancements.idealutilities.<root\|id>.title` / `.description` | タイトル(ja_jp = 日本語、en_us = 英訳)・説明 |
+| 生成スクリプト | `tools/data/gen_advancements.py` | タイトルの表(日本語・英語の正本)→ JSON と lang のキー(他のキーはそのまま) |
+

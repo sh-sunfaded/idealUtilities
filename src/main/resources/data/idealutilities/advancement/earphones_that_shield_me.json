@@ -1,0 +1,34 @@
+{
+  "parent": "idealutilities:root",
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "idealutilities:earphones_that_shield_me"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "idealutilities:earphones_that_shield_me"
+    },
+    "title": {
+      "translate": "advancements.idealutilities.earphones_that_shield_me.title"
+    },
+    "description": {
+      "translate": "advancements.idealutilities.earphones_that_shield_me.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ]
+}
