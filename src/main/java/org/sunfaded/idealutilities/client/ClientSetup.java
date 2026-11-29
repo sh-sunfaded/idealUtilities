@@ -1,5 +1,6 @@
 package org.sunfaded.idealutilities.client;
 
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -15,6 +16,7 @@ import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer.Anchor;
 import org.sunfaded.idealutilities.client.screen.BelongingsScreen;
 import org.sunfaded.idealutilities.registry.ModItems;
+import org.sunfaded.idealutilities.registry.ModEntities;
 import org.sunfaded.idealutilities.registry.ModMenus;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
@@ -58,6 +60,11 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.EVERYDAY_BELONGINGS.get(), BelongingsScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.SOUND_WAVE.get(), NoopRenderer::new); // particles only
     }
 
     @SubscribeEvent

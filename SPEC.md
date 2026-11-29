@@ -24,9 +24,9 @@
 | 10 | 転がり続ける元気の源 | ✅ 効果・身体表示・HUD | `mixin/FoodDataMixin`、`event/OnigiriHandler` |
 | 11 | 新しい、私 | ✅ 剣・金床 | `event/ANewMeHandler` |
 | 12 | いつもの持ち物 | ✅ 効果・身体表示 | `item/BelongingsItem`、`menu/BelongingsMenu`、`network/OpenBelongingsPayload` |
-| 13 | ふさわしい、私 | ⬜ 未実装 | — |
+| 13 | ふさわしい、私 | ✅ 発射体・反応 | `item/MegaphoneItem`、`entity/SoundWave`、`entity/MegaphoneReactions` |
 
-残り: 7・13(保存・通信・画面・エンティティが必要なもの)。
+残り: 7(保存・通信・画面・エンティティが必要なもの)。
 
 ---
 
@@ -212,7 +212,10 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
   - 複製対策: ① メニューは開いた場所(`menu/PouchSource`: Curios の枠 / 手)を毎 tick 見直し、そこにあるのが開いたときと**同じスタックのオブジェクト**でなくなったら閉じる。② 手から開いたときは、そのインベントリ枠を開いている間ロックする(取れない・置けない・数字キー/オフハンドとの入れ替え不可)。
   - 入れられない物: ポーチ自身と、シュルカーボックス。**仕様からの変更**: バニラ 1.21.1 の `minecraft:shulker_boxes` はブロックのタグしかなくアイテムのタグが無いため、NeoForge の共通アイテムタグ `c:shulker_boxes` と「置くブロックが `minecraft:shulker_boxes` に入る BlockItem」の両方で判定する(他 mod のシュルカーボックスも弾ける)。
   - メニューを開いたまま B キーを押しても何もしない(画面を開いているときはキーを送らない。サーバー側も他の画面を開いていれば無視)。
-- **13 拡声器**: 動物はパニック、敵対モブは使用者をターゲット(追跡中の相手から切り替え)、中立モブは怒る。村人・プレイヤーは対象外(仮)。ボスはウィザー=攻撃対象、エンダードラゴン=突進フェーズ、ウォーデン=怒り最大、エルダーガーディアン=攻撃対象。
+- **13 拡声器**(実装済み): 右クリックで発射体 `idealutilities:sound_wave`(`entity/SoundWave`)を撃つ。まっすぐ・重力なし・貫通なし・ダメージなし、速度 2.0、32 ブロック進むと消える(16 tick)、クールタイム 100 tick(すべて仮、`ItemValues`)。発射音 `idealutilities:item.megaphone.shout`。エンティティ自体は描画しない(`NoopRenderer`)。判定はサーバーだけで行い、通り道と命中時の音符パーティクル(+命中したモブの頭上に怒りのパーティクル)をサーバーから送る。セーブされない。
+  - 命中時の反応(`entity/MegaphoneReactions`)。**仕様からの確認結果**: 1.21.1 では `setLastHurtByMob` だけでは動物はパニックにならない(ゴール式の `PanicGoal` は「最後に受けたダメージの種類」`getLastDamageSource()` を見る)。そこで Mixin アクセサ(`mixin/LivingEntityAccessor`)で最後のダメージを player_attack にする(ダメージ・ノックバック・赤い点滅・無敵時間は起きない)。中立モブの `HurtByTargetGoal` は `lastHurtByMob` を見るのでそのまま怒る。ブレイン式のモブ(ヤギ・ウーパールーパー・ピグリン・ホグリンなど)は記憶 `HURT_BY` / `HURT_BY_ENTITY`(パニック)と、敵対するブレインなら `ATTACK_TARGET` / `ANGRY_AT` を設定する。
+  - 敵対モブ(`Enemy`。エルダーガーディアンを含む)は `setTarget(使用者)` で追跡中の相手から切り替える。中立モブは怒りの対象と時間も設定。ウィザー=3つの頭すべての対象を使用者に、エンダードラゴン=使用者への突進フェーズ(当たり判定は部位なので本体に読み替える)、ウォーデン=使用者への怒りを最大(150)。
+  - **仕様にない判断**: 村人(行商人を含む)とプレイヤーは対象外で、音の弾は**すり抜ける**(当たって消えると後ろのモブに届かないため)。
 
 ---
 

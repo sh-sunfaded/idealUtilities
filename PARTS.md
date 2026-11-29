@@ -161,13 +161,15 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | コンポーネント | `minecraft:container`(バニラ) | ポーチの中身(5枠) |
 | アタッチメント | `idealutilities:life_log`(`registry/ModAttachments`) | プレイヤーのライフログ(`lifelog/LifeLog` = `LifeLogEntry` のリスト)。Codec で保存、`copyOnDeath` |
 | ペイロード S→C | `idealutilities:life_log`(`network/LifeLogPayload`) | 本人の全記録。受け取ったクライアントが一覧画面を開く |
+| エンティティ | `idealutilities:sound_wave`(`registry/ModEntities`、`entity/SoundWave`) | 拡声器の発射体。0.25×0.25、追跡範囲 4、保存しない、描画は `NoopRenderer` |
+| Mixin | `mixin/LivingEntityAccessor` | `LivingEntity` の lastDamageSource / lastDamageStamp を設定する(動物のパニック用) |
 | 翻訳 | `screen.idealutilities.life_log.all` / `.count` / `.dimension.<名前空間>.<パス>` | タブ「すべて」、件数、ディメンション名(無いディメンションは ID をそのまま表示) |
 
 ペイロードは `network/ModPayloads` でまとめて登録(バージョン文字列 `ModPayloads.VERSION`、形式を変えたら上げる)。S→C の処理は `client/ClientAccess` をラムダの中から呼ぶ(専用サーバーでクライアント用クラスを読み込まないため)。
 
 ## まだ無いもの
 
-- 拡声器の発射体のテクスチャ ── 見えないエンティティ+音符パーティクルで表現するため不要
+- 拡声器の発射体のテクスチャ ── 見えないエンティティ(`NoopRenderer`)+サーバーから送る音符パーティクルで表現するため不要
 - ポーチの画面テクスチャ ── バニラのホッパーのテクスチャ(`textures/gui/container/hopper.png`)をそのまま使う
 - レシピ ── 入手方法は未決定
 - カーディガンの外側レイヤー(`secret_training_cardigan_outer.png`)── 膨らみ 0.25 の1枚で足りるため作っていない。厚みを出したくなったら追加

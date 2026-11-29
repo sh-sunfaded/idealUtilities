@@ -48,6 +48,11 @@ public final class ItemValues {
     /** #12 Everyday Belongings: number of slots (one hopper row). */
     public static final int BELONGINGS_SLOTS = 5;
 
+    /** #13 The Me Who Deserves It (all 仮): range, projectile speed (blocks/tick), cooldown. No piercing. */
+    public static final double MEGAPHONE_RANGE_BLOCKS = 32.0;
+    public static final float MEGAPHONE_PROJECTILE_SPEED = 2.0f;
+    public static final int MEGAPHONE_COOLDOWN_TICKS = 100;
+
     private ItemValues() {
     }
 }

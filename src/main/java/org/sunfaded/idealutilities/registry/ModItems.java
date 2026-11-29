@@ -18,6 +18,7 @@ import org.sunfaded.idealutilities.item.BelongingsItem;
 import org.sunfaded.idealutilities.item.CurioPItem;
 import org.sunfaded.idealutilities.item.EarringsItem;
 import org.sunfaded.idealutilities.item.LifeLogItem;
+import org.sunfaded.idealutilities.item.MegaphoneItem;
 import org.sunfaded.idealutilities.item.TowelItem;
 
 import java.util.List;
@@ -62,7 +63,8 @@ public final class ModItems {
                     .attributes(SwordItem.createAttributes(A_NEW_ME_TIER, 3, ItemValues.A_NEW_ME_ATTACK_SPEED))));
     public static final DeferredItem<BelongingsItem> EVERYDAY_BELONGINGS = ITEMS.register("everyday_belongings",
             () -> new BelongingsItem(props()));
-    public static final DeferredItem<Item> THE_ME_WHO_DESERVES_IT = plain("the_me_who_deserves_it");
+    public static final DeferredItem<MegaphoneItem> THE_ME_WHO_DESERVES_IT = ITEMS.register("the_me_who_deserves_it",
+            () -> new MegaphoneItem(props()));
 
     /** SPEC §3 order, used for the creative tab. */
     public static List<DeferredItem<? extends Item>> all() {
