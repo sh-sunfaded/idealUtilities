@@ -30,6 +30,9 @@ public final class ItemValues {
     /** #3 Earrings of Inner Light: how often the effect is re-applied. */
     public static final int EARRINGS_REFRESH_TICKS = 100;
 
+    /** #9 Secret Training Cardigan: picked-up XP multiplier (仮: 1.5). */
+    public static final double CARDIGAN_XP_MULTIPLIER = 1.5;
+
     private ItemValues() {
     }
 }
