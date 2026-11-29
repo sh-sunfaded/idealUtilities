@@ -17,8 +17,27 @@ A fan-made Minecraft mod based on the 13 unique P-items of the *Gakuen iDOLM@STE
 
 ## 入手方法 / How to get
 
-入手方法(レシピなど)は未定です。**現在はクリエイティブタブ「Ideal Utilities」からのみ**入手できます。
-Recipes are not decided yet; for now the items are **creative-only** (tab "Ideal Utilities").
+レシピはありません。13種すべて、**バニラの構造物のチェスト**と**考古学(怪しい砂・砂利をブラシで掘る)**で、まれに見つかります。クリエイティブタブ「Ideal Utilities」にも並んでいます。
+There are no recipes. All 13 items are found now and then in **vanilla structure chests** and by **archaeology** (brushing suspicious sand / gravel). They are also in the creative tab "Ideal Utilities".
+
+| # | アイテム / Item | 見つかる場所 / Where |
+|---|---|---|
+| 1 | 共に戦うタオル | 村の家(平原・砂漠・サバンナ・雪原・タイガ)、廃坑 / village houses, mineshafts |
+| 2 | 自分を守るイヤホン | 古代都市 / ancient cities |
+| 3 | 内なる光の耳飾り | 埋もれた宝、海底遺跡(大)のチェスト、暖かい・冷たい海底遺跡の怪しい砂利(考古学) / buried treasure, big ocean ruins, ocean ruin suspicious blocks |
+| 4 | ゲーセンの戦利品 | 試練の間の宝物庫(ふつう・不吉)、森の洋館 / trial chamber vaults (normal & ominous), woodland mansions |
+| 5 | 等身大のレディリップ | 村の家(砂漠・平原)、森の洋館 / desert & plains village houses, woodland mansions |
+| 6 | ピッグドリーム貯金箱 | 村の家(5種)、埋もれた宝 / village houses, buried treasure |
+| 7 | みちくさ研究ノート | 村の地図製作者の家、要塞の図書室、旅路の遺跡の怪しい砂利(レア、考古学) / cartographer houses, stronghold libraries, trail ruins (rare suspicious gravel) |
+| 8 | 夢へのライフログ | 難破船の地図のチェスト、要塞の図書室 / shipwreck map chests, stronghold libraries |
+| 9 | ひみつ特訓カーデ | 村の羊飼いの家、雪原の村の家 / shepherd houses, snowy village houses |
+| 10 | 転がり続ける元気の源 | 村の家(5種)、難破船の補給のチェスト / village houses, shipwreck supply chests |
+| 11 | 新しい、私 | エンドシティ、砦の遺跡の宝物部屋、古代都市 / end cities, bastion treasure rooms, ancient cities |
+| 12 | いつもの持ち物 | 難破船の補給のチェスト、廃坑、砂漠の寺院 / shipwreck supply chests, mineshafts, desert pyramids |
+| 13 | ふさわしい、私 | ピリジャーの前哨基地、森の洋館、古代都市 / pillager outposts, woodland mansions, ancient cities |
+
+確率や対象のルートテーブルは [`SPEC.md`](SPEC.md) §5.2。データパックで変えられます(`data/idealutilities/loot_table/inject/`、`data/idealutilities/loot_modifiers/`)。
+Exact loot tables and chances: SPEC.md §5.2; they can be changed with a data pack.
 
 ## アイテム一覧 / Items
 

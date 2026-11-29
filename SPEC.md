@@ -26,7 +26,7 @@
 | 12 | いつもの持ち物 | ✅ 効果・身体表示 | `item/BelongingsItem`、`menu/BelongingsMenu`、`network/OpenBelongingsPayload` |
 | 13 | ふさわしい、私 | ✅ 発射体・反応 | `item/MegaphoneItem`、`entity/SoundWave`、`entity/MegaphoneReactions` |
 
-残り: 実装はなし(13アイテムすべて実装済み)。§8 の完了条件のうち自動で確かめられるものは確認済み(§8.1)。キー・画面・クライアント2台が要る確認は `docs/MANUAL_CHECK.md` の手順で人が行う。利用者向けの説明は `README.md`。
+残り: 実装はなし(13アイテムすべて実装済み。入手方法 = 宝箱・考古学 §5.2)。§8 の完了条件のうち自動で確かめられるものは確認済み(§8.1)。キー・画面・クライアント2台が要る確認は `docs/MANUAL_CHECK.md` の手順で人が行う。利用者向けの説明は `README.md`。
 
 ---
 
@@ -66,7 +66,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 | 含める | アイテム・ブロック登録、テクスチャ、lang(ja/en)、Curios スロット設定、**装備品の身体表示**、全13アイテムの効果 |
 | 含めない | レシピ(入手は §5.2 の宝箱・考古学だけ)、ツールチップ文章の作り込み、効果のバランス調整、他mod連携 |
 
-入手はクリエイティブタブのみ。
+入手は §5.2 の宝箱・考古学(レシピなし)。クリエイティブタブにも並ぶ。
 
 ---
 
