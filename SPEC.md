@@ -64,7 +64,7 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 | 区分 | 範囲 |
 |---|---|
 | 含める | アイテム・ブロック登録、テクスチャ、lang(ja/en)、Curios スロット設定、**装備品の身体表示**、全13アイテムの効果 |
-| 含めない | 入手方法(レシピ・ルート)、ツールチップ文章の作り込み、効果のバランス調整、他mod連携 |
+| 含めない | レシピ(入手は §5.2 の宝箱・考古学だけ)、ツールチップ文章の作り込み、効果のバランス調整、他mod連携 |
 
 入手はクリエイティブタブのみ。
 
@@ -233,6 +233,33 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ---
 
+### 5.2 入手方法(宝箱・考古学)
+
+Artifacts mod と同じ方針で、**レシピは作らない**。13種すべてをバニラの構造物のチェストと考古学(怪しい砂・砂利)だけで手に入れる。新しい構造物・ミミック・他 mod 連携はない。
+
+確率は「そのルートテーブルが1回生成されたときに、そのアイテムが1個入る確率」(すべて仮)。同じチェストにこの mod のアイテムが複数入ってもよい(それぞれ独立に判定)。ルートテーブルの ID はすべて 1.21.1 のバニラのデータに実在することを確かめた(仕様どおりで変更なし)。
+
+| # | id | チェスト | 考古学 | 確率 |
+|---|---|---|---|---|
+| 1 | `towel_that_fights_with_me` | `chests/village/village_plains_house`、`chests/village/village_desert_house`、`chests/village/village_savanna_house`、`chests/village/village_snowy_house`、`chests/village/village_taiga_house`、`chests/abandoned_mineshaft` | — | 5% |
+| 2 | `earphones_that_shield_me` | `chests/ancient_city` | — | 3% |
+| 3 | `earrings_of_inner_light` | `chests/buried_treasure`、`chests/underwater_ruin_big` | `archaeology/ocean_ruin_warm`、`archaeology/ocean_ruin_cold` | 5% |
+| 4 | `arcade_prize` | `chests/trial_chambers/reward`、`chests/trial_chambers/reward_ominous`、`chests/woodland_mansion` | — | 4% |
+| 5 | `true_to_self_lady_lipstick` | `chests/village/village_desert_house`、`chests/village/village_plains_house`、`chests/woodland_mansion` | — | 5% |
+| 6 | `pig_dream_piggy_bank` | `chests/village/village_plains_house`、`chests/village/village_desert_house`、`chests/village/village_savanna_house`、`chests/village/village_snowy_house`、`chests/village/village_taiga_house`、`chests/buried_treasure` | — | 6% |
+| 7 | `detour_research_notebook` | `chests/village/village_cartographer`、`chests/stronghold_library` | `archaeology/trail_ruins_rare` | 5% |
+| 8 | `life_log_to_the_dream` | `chests/shipwreck_map`、`chests/stronghold_library` | — | 5% |
+| 9 | `secret_training_cardigan` | `chests/village/village_shepherd`、`chests/village/village_snowy_house` | — | 6% |
+| 10 | `ever_rolling_source_of_energy` | `chests/village/village_plains_house`、`chests/village/village_desert_house`、`chests/village/village_savanna_house`、`chests/village/village_snowy_house`、`chests/village/village_taiga_house`、`chests/shipwreck_supply` | — | 6% |
+| 11 | `a_new_me` | `chests/end_city_treasure`、`chests/bastion_treasure`、`chests/ancient_city` | — | 2% |
+| 12 | `everyday_belongings` | `chests/shipwreck_supply`、`chests/abandoned_mineshaft`、`chests/desert_pyramid` | — | 5% |
+| 13 | `the_me_who_deserves_it` | `chests/pillager_outpost`、`chests/woodland_mansion`、`chests/ancient_city` | — | 3% |
+
+- **正本は `tools/data/gen_loot.py` の表**。この表を直して実行すると、下の JSON がすべて作り直される。確率は JSON に書かれているので、データパックで上書きして調整できる(Java の `ItemValues` には置かない)。
+- **チェスト**: NeoForge のグローバルルートモディファイア(登録ファイル `data/neoforge/loot_modifiers/global_loot_modifiers.json`)。アイテムごとに `data/idealutilities/loot_modifiers/chests/<id>.json` = 組み込みの `neoforge:add_table` で追加用テーブル `idealutilities:inject/<id>`(`data/idealutilities/loot_table/inject/<id>.json`、1プール1エントリ、確率は `minecraft:random_chance`)を足す。対象は `neoforge:loot_table_id`(複数なら `minecraft:any_of`)で絞る。
+- **考古学**: 怪しい砂・砂利はルートテーブルの結果の**最初の1個しか使わない**ので、足しても出てこない。独自のモディファイア `idealutilities:replace_with_chance`(`loot/ReplaceWithChanceModifier`、`registry/ModLootModifiers`)で、確率で生成結果を**このアイテム1個に置き換える**(元の宝は出ない)。`data/idealutilities/loot_modifiers/archaeology/<id>.json` に `item` と `chance`。
+- モディファイアが効く経路: チェスト(`LootTable#fill`)・怪しい砂利(`BrushableBlockEntity`)・試練の間の宝物庫(`VaultBlockEntity`)・`/loot` コマンドは、どれも同じ `LootTable#getRandomItems(LootContext)` を通り、そこで NeoForge がモディファイアを適用する(ソースで確認)。対象のテーブルは一番外側のテーブルの ID で判定されるので、`chests/trial_chambers/reward` の中で呼ばれる `reward_common` などには二重にはかからない。
+
 ## 6. ディレクトリ構成(予定)
 
 ```
@@ -316,6 +343,5 @@ art/models/  art/previews/       # Blockbench ファイルとプレビュー画�
 
 ## 9. 未決定事項
 
-- 入手方法(レシピ・ルート・取引)。それまではクリエイティブのみ(README にも明記)
 - 「(仮)」の数値の最終確認
 - `docs/MANUAL_CHECK.md` による手での確認(§8 の残り)

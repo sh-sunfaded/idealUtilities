@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "entries": [
+    "idealutilities:chests/towel_that_fights_with_me",
+    "idealutilities:chests/earphones_that_shield_me",
+    "idealutilities:chests/earrings_of_inner_light",
+    "idealutilities:archaeology/earrings_of_inner_light",
+    "idealutilities:chests/arcade_prize",
+    "idealutilities:chests/true_to_self_lady_lipstick",
+    "idealutilities:chests/pig_dream_piggy_bank",
+    "idealutilities:chests/detour_research_notebook",
+    "idealutilities:archaeology/detour_research_notebook",
+    "idealutilities:chests/life_log_to_the_dream",
+    "idealutilities:chests/secret_training_cardigan",
+    "idealutilities:chests/ever_rolling_source_of_energy",
+    "idealutilities:chests/a_new_me",
+    "idealutilities:chests/everyday_belongings",
+    "idealutilities:chests/the_me_who_deserves_it"
+  ]
+}

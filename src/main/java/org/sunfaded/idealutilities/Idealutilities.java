@@ -10,6 +10,7 @@ import org.sunfaded.idealutilities.registry.ModBlocks;
 import org.sunfaded.idealutilities.registry.ModDataComponents;
 import org.sunfaded.idealutilities.registry.ModEntities;
 import org.sunfaded.idealutilities.registry.ModItems;
+import org.sunfaded.idealutilities.registry.ModLootModifiers;
 import org.sunfaded.idealutilities.registry.ModMenus;
 import org.sunfaded.idealutilities.registry.ModSounds;
 import org.sunfaded.idealutilities.registry.ModTabs;
@@ -27,6 +28,7 @@ public class Idealutilities {
         ModMenus.MENUS.register(modEventBus);
         ModAttachments.ATTACHMENTS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
+        ModLootModifiers.SERIALIZERS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
