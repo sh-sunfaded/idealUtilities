@@ -194,6 +194,7 @@ src/main/java/org/sunfaded/idealutilities/
   mixin/                         # FoodData の上限変更
   client/
     ClientSetup.java             # 描画の登録(Curios レンダラー・追加モデル・カーディガンのレイヤー)
+    TooltipHandler.java          # 効果説明のツールチップ(lang の tooltip.idealutilities.<id>.<n> を表示)
     renderer/curio/              # CurioModelRenderer(3Dモデル7種共通)、CardiganRenderer
     screen/                      # お絵かき画面、ライフログ画面、ポーチ画面
     KeyBindings.java

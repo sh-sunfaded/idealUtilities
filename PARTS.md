@@ -16,7 +16,7 @@
 | 装備品の3Dモデルのテクスチャ | `assets/idealutilities/textures/curio/<id>.png` | 7枚、各16×16 |
 | ブロックアトラス追加 | `assets/minecraft/atlases/blocks.json` | `textures/curio/` をブロックアトラスに入れる(これが無いと curio モデルのテクスチャが紫黒になる) |
 | 画面テクスチャ | `assets/idealutilities/textures/gui/detour_research_notebook.png`, `life_log.png` | 256×256 アトラス。座標は下の「画面テクスチャの座標」 |
-| 翻訳 | `assets/idealutilities/lang/ja_jp.json` / `en_us.json` | アイテム・ブロック名、クリエイティブタブ、キー割り当て、各画面の文言、ツールチップ(効果説明 `tooltip.idealutilities.<id>.<n>`、n=1〜2)、字幕 |
+| 翻訳 | `assets/idealutilities/lang/ja_jp.json` / `en_us.json` | アイテム・ブロック名、クリエイティブタブ、キー割り当て、各画面の文言、ツールチップ(効果説明 `tooltip.idealutilities.<id>.<n>`、n=1〜2。`client/TooltipHandler` がキーのある分だけ名前の下に灰色で表示)、字幕 |
 | 音 | `assets/idealutilities/sounds.json` | 拡声器・貯金箱の音(バニラの音ファイルを参照) |
 | Curios スロット割り当て | `data/curios/tags/item/*.json` | head / charm / necklace / body / belt |
 | Curios 枠数 | `data/idealutilities/curios/slots/head.json`, `charm.json` | head 2枠、charm 3枠(SET) |
