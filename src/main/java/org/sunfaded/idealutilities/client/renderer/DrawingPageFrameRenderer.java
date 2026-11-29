@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
@@ -17,19 +19,26 @@ import org.sunfaded.idealutilities.registry.ModDataComponents;
 import org.sunfaded.idealutilities.registry.ModItems;
 
 /**
- * Draws a drawing page in an item frame the same way vanilla draws a map (ItemFrameRenderer + MapRenderer):
+ * Draws a drawing page in an item frame the same way vanilla draws a map (ItemFrameRenderer + MapRenderer),
+ * but with no frame and see-through unpainted cells, so only the painted cells show on the wall:
  * <ul>
  *   <li>the whole 1x1 face (128 map pixels at 1/128), same transform, vertices and render type
- *       ({@code RenderType.text}: no directional shading);</li>
+ *       ({@code RenderType.text}: no directional shading; transparent cells are discarded);</li>
+ *   <li>flush with the wall, where vanilla puts the item of an invisible frame (the frame model is
+ *       replaced by an empty one, {@link #EMPTY_FRAME}, by mixin/ItemFrameRendererMixin);</li>
  *   <li>rotation in 90-degree steps (a map uses {@code rotation % 4 * 2} eighths; the renderer has already
  *       turned the pose by {@code rotation} eighths for a non-map item, so the difference is undone here);</li>
  *   <li>full brightness in a glow item frame (vanilla's map value 15728850).</li>
  * </ul>
- * The thin map-style frame model is chosen by mixin/ItemFrameRendererMixin.
  */
 @EventBusSubscriber(modid = Idealutilities.MODID, value = Dist.CLIENT)
 public final class DrawingPageFrameRenderer {
     private static final int GLOW_MAP_LIGHT = 15728850;
+    /** An empty model (models/frame/empty.json) used instead of the frame; registered in ClientSetup. */
+    public static final ModelResourceLocation EMPTY_FRAME = ModelResourceLocation.standalone(
+            ResourceLocation.fromNamespaceAndPath(Idealutilities.MODID, "frame/empty"));
+    /** ItemFrameRenderer puts items 0.4375 out, or 0.5 (flush with the wall) for an invisible frame. */
+    private static final float FLUSH_OFFSET = 0.5f - 0.4375f;
 
     private DrawingPageFrameRenderer() {
     }
@@ -44,6 +53,9 @@ public final class DrawingPageFrameRenderer {
         ItemFrame frame = event.getItemFrameEntity();
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
+        if (!frame.isInvisible()) {
+            pose.translate(0.0f, 0.0f, FLUSH_OFFSET); // no frame is drawn: sit on the wall
+        }
         int applied = frame.getRotation();
         int mapLike = frame.getRotation() % 4 * 2;
         pose.mulPose(Axis.ZP.rotationDegrees((mapLike - applied) * 360.0f / 8.0f));

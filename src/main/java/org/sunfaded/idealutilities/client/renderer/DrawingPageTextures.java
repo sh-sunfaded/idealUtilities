@@ -12,10 +12,12 @@ import java.util.Map;
 
 /**
  * Small dynamic textures for drawing pages, shared by the item renderer and the item frame renderer.
- * Transparent cells show the paper colour. Two looks:
+ * Two looks:
  * <ul>
- *   <li>{@code edged}: 18x18, a 1px brown edge around the picture (the item: icon, hand, ground).</li>
- *   <li>not edged: 16x16, just the picture (in an item frame, whose map-style frame is the border).</li>
+ *   <li>{@code edged}: 18x18, the picture on paper with a 1px brown edge (the item: icon, hand, ground).
+ *       Unpainted cells show the paper.</li>
+ *   <li>not edged: 16x16, only the painted cells (in an item frame). Unpainted cells are fully
+ *       transparent, so the wall shows through.</li>
  * </ul>
  * Cached with least-recently-used eviction; evicted textures are released. Render thread only.
  */
@@ -55,12 +57,12 @@ public final class DrawingPageTextures {
             for (int x = 0; x < size; x++) {
                 int cx = x - border, cy = y - border;
                 boolean edge = cx < 0 || cy < 0 || cx >= PixelArt.SIZE || cy >= PixelArt.SIZE;
-                int argb = edge ? EDGE : PAPER;
-                if (!edge) {
+                int argb;
+                if (edge) {
+                    argb = EDGE;
+                } else {
                     int cell = PixelArt.argb(key.art().get(cx, cy));
-                    if (cell != 0) {
-                        argb = cell;
-                    }
+                    argb = cell != 0 ? cell : edged ? PAPER : 0; // 0 = fully transparent
                 }
                 image.setPixelRGBA(x, y, toAbgr(argb)); // NativeImage stores ABGR
             }
