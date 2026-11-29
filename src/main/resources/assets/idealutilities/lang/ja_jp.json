@@ -69,5 +69,11 @@
   "screen.idealutilities.notebook.tool.undo": "元に戻す(Ctrl+Z)",
   "screen.idealutilities.notebook.tool.clear": "全部消す",
   "screen.idealutilities.notebook.page": "%s / %s",
-  "tooltip.idealutilities.notebook.pages": "絵のあるページ: %s / %s"
+  "tooltip.idealutilities.notebook.pages": "絵のあるページ: %s / %s",
+  "item.idealutilities.drawing_page": "研究ノートのページ",
+  "tooltip.idealutilities.drawing_page.1": "額縁に入れて飾れる",
+  "screen.idealutilities.notebook.copy": "このページを写す(紙1枚)",
+  "message.idealutilities.notebook.copied": "%sページ目を写した",
+  "message.idealutilities.notebook.no_paper": "紙がありません",
+  "message.idealutilities.notebook.blank_page": "白紙のページは写せません"
 }

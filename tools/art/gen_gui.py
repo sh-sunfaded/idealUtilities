@@ -92,6 +92,9 @@ NB_ICONS = {
              "...o.....oyo", ".........oyo", "......ooyyo", "......oyyo", "......ooo"],
     "picker": [".........oo", "........oooo", ".......ooooo", "......owoooo", ".....owwoo",
                "....owwo", "...owwo", "..ouwo", ".ouuo", ".ouo", "o.o"],
+    # copy the page onto a drawing page item (a picture in a frame)
+    "copy_page": ["", ".oooooooooo", ".obbbbbbbbo", ".obPPPPPPbo", ".obPgPPuPbo", ".obPggPuPbo",
+                  ".obPPPyPPbo", ".obPPPPPPbo", ".obbbbbbbbo", ".oooooooooo"],
 }
 
 NOTEBOOK_SPRITES = []  # (name, x, y, w, h, note)

@@ -10,6 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.sunfaded.idealutilities.Idealutilities;
+import org.sunfaded.idealutilities.network.CopyNotebookPagePayload;
 import org.sunfaded.idealutilities.network.SavePixelArtPayload;
 import org.sunfaded.idealutilities.notebook.NotebookPages;
 import org.sunfaded.idealutilities.notebook.PixelArt;
@@ -19,7 +20,7 @@ import java.util.Deque;
 
 /**
  * #7 drawing screen: 16x16 canvas, 16 dye colours + transparent, tools pen / eraser / fill / picker /
- * undo / clear, {@link NotebookPages#PAGES} pages. Each page is saved ({@link SavePixelArtPayload}) when
+ * undo / clear, {@link NotebookPages#PAGES} pages, and "copy page" (a drawing page item for an item frame). Each page is saved ({@link SavePixelArtPayload}) when
  * the page is turned and on "Done"; Esc closes without saving the current page's unsaved edits.
  * Sprites from textures/gui/detour_research_notebook.png (coordinates: PARTS.md).
  */
@@ -34,12 +35,11 @@ public class NotebookScreen extends Screen {
     private static final int PALETTE_X = 158, PALETTE_Y = 21, SWATCH = 12, SWATCH_STEP = 13;
     private static final int ERASER_X = 158, ERASER_Y = 126, ERASER_W = 25, ERASER_H = 12;
     private static final int TOOL_X = 186, TOOL_Y = 21, TOOL_STEP = 20, BUTTON = 18;
-    private static final int DONE_X = 151, DONE_Y = 143, DONE_W = 56;
+    private static final int COPY_X = 166, DONE_X = 186, BOTTOM_Y = 143;
     private static final int ICON_BTN_V = 168, ICON_BTN_NORMAL_U = 0, ICON_BTN_HOVER_U = 18, ICON_BTN_PRESSED_U = 36;
-    private static final int TEXT_BTN_V = 168, TEXT_BTN_NORMAL_U = 54, TEXT_BTN_HOVER_U = 110;
     private static final int SELECTED_U = 0, HOVER_SWATCH_U = 14, FRAME_V = 188, FRAME = 14;
     private static final int CURSOR_U = 28, CURSOR_V = 188, CURSOR = 10;
-    private static final int ICON_V = 188, ICON = 12;
+    private static final int ICON_V = 188, ICON = 12, ICON_DONE_U = 88, ICON_COPY_U = 124;
     private static final int PAGE_BACK_X = 102, PAGE_FORWARD_X = 158, PAGE_BUTTON_Y = 5, TITLE_MAX_W = 78;
     private static final int TEXT = 0x3A2410;
     private static final int HIGHLIGHT = 0xFFE8C040;
@@ -71,6 +71,7 @@ public class NotebookScreen extends Screen {
     private int color = 16; // black
     private boolean drawing;
     private int left, top;
+    private PageButton backButton, forwardButton;
 
     public NotebookScreen(InteractionHand hand, NotebookPages saved) {
         super(Component.translatable(KEY + "title"));
@@ -86,8 +87,15 @@ public class NotebookScreen extends Screen {
     protected void init() {
         left = (width - W) / 2;
         top = (height - H) / 2;
-        addRenderableWidget(new PageButton(left + PAGE_BACK_X, top + PAGE_BUTTON_Y, false, b -> turnPage(-1), true));
-        addRenderableWidget(new PageButton(left + PAGE_FORWARD_X, top + PAGE_BUTTON_Y, true, b -> turnPage(1), true));
+        backButton = addRenderableWidget(new PageButton(left + PAGE_BACK_X, top + PAGE_BUTTON_Y, false, b -> turnPage(-1), true));
+        forwardButton = addRenderableWidget(new PageButton(left + PAGE_FORWARD_X, top + PAGE_BUTTON_Y, true, b -> turnPage(1), true));
+        updatePageButtons();
+    }
+
+    /** Like a vanilla book: no "back" on the first page, no "forward" on the last. */
+    private void updatePageButtons() {
+        backButton.visible = page > 0;
+        forwardButton.visible = page < NotebookPages.PAGES - 1;
     }
 
     // ------------------------------------------------------------------ pages
@@ -102,6 +110,20 @@ public class NotebookScreen extends Screen {
         pixels = pages[page];
         undo.clear();
         drawing = false;
+        updatePageButtons();
+    }
+
+    /** Saves the current page, then asks the server for a drawing page item of it (1 paper). */
+    private void copyCurrentPage() {
+        if (PixelArt.of(pixels).isBlank()) {
+            if (minecraft != null && minecraft.player != null) {
+                minecraft.player.displayClientMessage(Component.translatable("message." + Idealutilities.MODID
+                        + ".notebook.blank_page"), true);
+            }
+            return;
+        }
+        saveCurrentPage(); // handled before the copy on the server: payloads keep their order
+        PacketDistributor.sendToServer(new CopyNotebookPagePayload(hand, page));
     }
 
     /** Sends the current page to the server if it changed. */
@@ -170,12 +192,9 @@ public class NotebookScreen extends Screen {
             g.blit(TEX, x + 3, y + 3, tools[i].iconU, ICON_V, ICON, ICON);
         }
 
-        // done
-        int dx = left + DONE_X, dy = top + DONE_Y;
-        boolean overDone = inside(mouseX, mouseY, dx, dy, DONE_W, BUTTON);
-        g.blit(TEX, dx, dy, overDone ? TEXT_BTN_HOVER_U : TEXT_BTN_NORMAL_U, TEXT_BTN_V, DONE_W, BUTTON);
-        Component done = Component.translatable(KEY + "done");
-        g.drawString(font, done, dx + (DONE_W - font.width(done)) / 2, dy + 5, TEXT, false);
+        // copy page / done
+        iconButton(g, mouseX, mouseY, COPY_X, ICON_COPY_U);
+        iconButton(g, mouseX, mouseY, DONE_X, ICON_DONE_U);
 
         // tooltips
         for (int i = 0; i < tools.length; i++) {
@@ -186,6 +205,19 @@ public class NotebookScreen extends Screen {
         if (inside(mouseX, mouseY, left + ERASER_X, top + ERASER_Y, ERASER_W, ERASER_H)) {
             g.renderTooltip(font, Component.translatable(KEY + "transparent"), mouseX, mouseY);
         }
+        if (inside(mouseX, mouseY, left + COPY_X, top + BOTTOM_Y, BUTTON, BUTTON)) {
+            g.renderTooltip(font, Component.translatable(KEY + "copy"), mouseX, mouseY);
+        }
+        if (inside(mouseX, mouseY, left + DONE_X, top + BOTTOM_Y, BUTTON, BUTTON)) {
+            g.renderTooltip(font, Component.translatable(KEY + "done"), mouseX, mouseY);
+        }
+    }
+
+    private void iconButton(GuiGraphics g, int mouseX, int mouseY, int x, int iconU) {
+        int bx = left + x, by = top + BOTTOM_Y;
+        boolean over = inside(mouseX, mouseY, bx, by, BUTTON, BUTTON);
+        g.blit(TEX, bx, by, over ? ICON_BTN_HOVER_U : ICON_BTN_NORMAL_U, ICON_BTN_V, BUTTON, BUTTON);
+        g.blit(TEX, bx + 3, by + 3, iconU, ICON_V, ICON, ICON);
     }
 
     private static void outline(GuiGraphics g, int x, int y, int w, int h, int argb) {
@@ -251,7 +283,11 @@ public class NotebookScreen extends Screen {
                 return true;
             }
         }
-        if (inside(mouseX, mouseY, left + DONE_X, top + DONE_Y, DONE_W, BUTTON)) {
+        if (inside(mouseX, mouseY, left + COPY_X, top + BOTTOM_Y, BUTTON, BUTTON)) {
+            copyCurrentPage();
+            return true;
+        }
+        if (inside(mouseX, mouseY, left + DONE_X, top + BOTTOM_Y, BUTTON, BUTTON)) {
             saveCurrentPage();
             onClose();
             return true;

@@ -69,5 +69,11 @@
   "screen.idealutilities.notebook.tool.undo": "Undo (Ctrl+Z)",
   "screen.idealutilities.notebook.tool.clear": "Clear all",
   "screen.idealutilities.notebook.page": "%s / %s",
-  "tooltip.idealutilities.notebook.pages": "Drawn pages: %s / %s"
+  "tooltip.idealutilities.notebook.pages": "Drawn pages: %s / %s",
+  "item.idealutilities.drawing_page": "Research Notebook Page",
+  "tooltip.idealutilities.drawing_page.1": "Put it in an item frame to display it",
+  "screen.idealutilities.notebook.copy": "Copy this page (1 paper)",
+  "message.idealutilities.notebook.copied": "Copied page %s",
+  "message.idealutilities.notebook.no_paper": "You need paper",
+  "message.idealutilities.notebook.blank_page": "A blank page cannot be copied"
 }

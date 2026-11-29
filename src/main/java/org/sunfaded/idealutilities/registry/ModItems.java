@@ -16,6 +16,7 @@ import org.sunfaded.idealutilities.Idealutilities;
 import org.sunfaded.idealutilities.item.ArcadePrizeItem;
 import org.sunfaded.idealutilities.item.BelongingsItem;
 import org.sunfaded.idealutilities.item.CurioPItem;
+import org.sunfaded.idealutilities.item.DrawingPageItem;
 import org.sunfaded.idealutilities.item.EarringsItem;
 import org.sunfaded.idealutilities.item.LifeLogItem;
 import org.sunfaded.idealutilities.item.MegaphoneItem;
@@ -63,6 +64,13 @@ public final class ModItems {
             () -> new BelongingsItem(props()));
     public static final DeferredItem<MegaphoneItem> THE_ME_WHO_DESERVES_IT = ITEMS.register("the_me_who_deserves_it",
             () -> new MegaphoneItem(props()));
+
+    /**
+     * A page copied out of the notebook (#7), for item frames. Not one of the 13 P-items and not in the
+     * creative tab: it only makes sense with a drawing on it.
+     */
+    public static final DeferredItem<DrawingPageItem> DRAWING_PAGE = ITEMS.register("drawing_page",
+            () -> new DrawingPageItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
 
     /** SPEC §3 order, used for the creative tab. */
     public static List<DeferredItem<? extends Item>> all() {

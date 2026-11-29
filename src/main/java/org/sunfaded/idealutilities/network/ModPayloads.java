@@ -20,5 +20,6 @@ public final class ModPayloads {
         registrar.playToServer(OpenBelongingsPayload.TYPE, OpenBelongingsPayload.STREAM_CODEC, OpenBelongingsPayload::handle);
         registrar.playToClient(LifeLogPayload.TYPE, LifeLogPayload.STREAM_CODEC, LifeLogPayload::handle);
         registrar.playToServer(SavePixelArtPayload.TYPE, SavePixelArtPayload.STREAM_CODEC, SavePixelArtPayload::handle);
+        registrar.playToServer(CopyNotebookPagePayload.TYPE, CopyNotebookPagePayload.STREAM_CODEC, CopyNotebookPagePayload::handle);
     }
 }
