@@ -53,12 +53,15 @@ public final class ModItems {
             () -> new LifeLogItem(props()));
     public static final DeferredItem<CurioPItem> SECRET_TRAINING_CARDIGAN = curio("secret_training_cardigan");
     public static final DeferredItem<CurioPItem> EVER_ROLLING_SOURCE_OF_ENERGY = curio("ever_rolling_source_of_energy");
-    /** #11 A New Me: own tier (SPEC §5). Anvil rules are in event/ANewMeHandler. */
-    public static final Tier A_NEW_ME_TIER = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
-            ItemValues.A_NEW_ME_DURABILITY, 8.0f, ItemValues.A_NEW_ME_ATTACK_DAMAGE_BONUS,
-            ItemValues.A_NEW_ME_ENCHANTABILITY, () -> Ingredient.of(Items.DIAMOND));
+    /**
+     * #11 A New Me: own tier above netherite (SPEC §5), repaired with netherite ingots, does not burn in
+     * lava or fire. Anvil rules are in event/ANewMeHandler.
+     */
+    public static final Tier A_NEW_ME_TIER = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+            ItemValues.A_NEW_ME_DURABILITY, ItemValues.A_NEW_ME_MINING_SPEED, ItemValues.A_NEW_ME_ATTACK_DAMAGE_BONUS,
+            ItemValues.A_NEW_ME_ENCHANTABILITY, () -> Ingredient.of(Items.NETHERITE_INGOT));
     public static final DeferredItem<SwordItem> A_NEW_ME = ITEMS.register("a_new_me",
-            () -> new SwordItem(A_NEW_ME_TIER, new Item.Properties().rarity(Rarity.EPIC)
+            () -> new SwordItem(A_NEW_ME_TIER, new Item.Properties().rarity(Rarity.EPIC).fireResistant()
                     .attributes(SwordItem.createAttributes(A_NEW_ME_TIER, 3, ItemValues.A_NEW_ME_ATTACK_SPEED))));
     public static final DeferredItem<BelongingsItem> EVERYDAY_BELONGINGS = ITEMS.register("everyday_belongings",
             () -> new BelongingsItem(props()));

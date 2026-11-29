@@ -36,7 +36,7 @@ Recipes are not decided yet; for now the items are **creative-only** (tab "Ideal
 | 8 | 夢へのライフログ / Life Log to the Dream | — | はじまりの地点・死亡・就寝の場所を記録し、右クリックで一覧 / Records first spawn, deaths and beds; right-click to view |
 | 9 | ひみつ特訓カーデ / Secret Training Cardigan | body | 拾った経験値オーブの量が 1.5 倍(仮)/ Picked-up XP ×1.5 |
 | 10 | 転がり続ける元気の源 / Ever-Rolling Source of Energy | charm | 満腹度・隠し満腹度の上限が 24 になる(アイコン12個)/ Max hunger and saturation 24 |
-| 11 | 新しい、私 / A New Me | — (剣 / sword) | 攻撃力 7.5・攻撃速度 1.6・耐久 1800・エンチャント力 22(すべて仮)。金床でエンチャントの数・組み合わせの制限なし、費用は最大 39 で上がらない / No enchantment limits at the anvil, cost capped at 39 |
+| 11 | 新しい、私 / A New Me | — (剣 / sword) | ネザライトの剣の上位互換: 攻撃力 9・攻撃速度 1.6・耐久 2500・エンチャント力 22(仮)、溶岩・火で燃えない、修理はネザライトインゴット。金床でエンチャントの数・組み合わせの制限なし、費用は最大 39 で上がらない / Better than netherite (9 damage, 2500 durability, fire-proof); no enchantment limits at the anvil, cost capped at 39 |
 | 12 | いつもの持ち物 / Everyday Belongings | belt | 5マスの持ち物入れ。B キーで開く / 5-slot pouch, opens with B |
 | 13 | ふさわしい、私 / The Me Who Deserves It | — | 右クリックで音の弾(射程 32 ブロック、クールタイム 5 秒、すべて仮)。当たったモブがこちらを狙う(ダメージなし、ボスにも効く)/ Sound wave: the mob it hits comes after you (no damage) |
 

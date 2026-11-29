@@ -284,16 +284,16 @@ id = "a_new_me"
 name_ja = "新しい、私"
 name_en = "A New Me"
 kind = "sword"
-summary = "ダイヤの剣の上位互換。エンチャントの数・組み合わせの制限なし"
+summary = "ネザライトの剣の上位互換。溶岩・火で燃えない。エンチャントの数・組み合わせの制限なし"
 impl = "独自 Tier + SwordItem。金床の合成は AnvilUpdateEvent で制御"
 
 [items.sword]
-attack_damage = 7.5             # 仮: ダイヤ 7 / ネザライト 8
+attack_damage = 9               # 仮: ネザライト 8
 attack_speed = 1.6
-durability = 1800               # 仮: ダイヤ 1561
-enchantability = 22             # 仮: ダイヤ 10
-repair_item = "minecraft:diamond"
-fire_resistant = false
+durability = 2500               # 仮: ネザライト 2031
+enchantability = 22             # 仮: ネザライト 15
+repair_item = "minecraft:netherite_ingot"
+fire_resistant = true
 
 [items.enchanting]
 max_enchantments = 0            # 上限なし

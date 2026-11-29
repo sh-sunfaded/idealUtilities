@@ -33,11 +33,16 @@ public final class ItemValues {
     /** #10 Ever-Rolling Source of Energy: food / saturation cap while worn (12 icons). */
     public static final int ONIGIRI_MAX_FOOD = 24;
 
-    /** #11 A New Me (all 仮): attack damage shown on the tooltip = 1 (player) + 3 (sword) + this bonus. */
-    public static final float A_NEW_ME_ATTACK_DAMAGE_BONUS = 3.5f; // -> 7.5 (diamond 7, netherite 8)
+    /**
+     * #11 A New Me, an upgrade over netherite (仮 marked): attack damage shown on the tooltip =
+     * 1 (player) + 3 (sword) + this bonus.
+     */
+    public static final float A_NEW_ME_ATTACK_DAMAGE_BONUS = 5.0f; // -> 9 (仮; netherite 8)
     /** Attack speed modifier: 4.0 base - 2.4 = 1.6. */
     public static final float A_NEW_ME_ATTACK_SPEED = -2.4f;
-    public static final int A_NEW_ME_DURABILITY = 1800;
+    public static final int A_NEW_ME_DURABILITY = 2500; // 仮; netherite 2031
+    /** Mining speed like netherite tools (the sword only uses it for cobwebs etc. via the tier). */
+    public static final float A_NEW_ME_MINING_SPEED = 9.0f;
     public static final int A_NEW_ME_ENCHANTABILITY = 22;
     /** Highest anvil cost; 40 and above shows "Too Expensive!". */
     public static final int A_NEW_ME_ANVIL_COST_CAP = 39;
