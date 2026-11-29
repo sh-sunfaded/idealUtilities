@@ -96,7 +96,7 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | 2 | `canvas` | 21 | 21 | 128 | 128 | 16×16 マス × 8px。(21+8x, 21+8y) が (x,y) マス。市松 = 透明 |
 | 3 | `palette` | 158 | 21 | 25 | 103 | 染料16色。色 i は (158+13*(i//8), 21+13*(i%8)) の 12×12。i = DyeColor id |
 | 4 | `eraser_swatch` | 158 | 126 | 25 | 12 | 透明(消しゴム色) |
-| 5 | `button_area` | 156 | 142 | 50 | 18 | ボタン置き場(コードで下のスプライトを描く) |
+| 5 | `button_area` | 156 | 142 | 50 | 18 | (未使用。道具ボタンは x=186・y=21+20n に縦6個、「完了」の文字ボタン 56×18 は (151,143) に描く。`NotebookScreen`) |
 | 6 | `icon_button_normal` | 0 | 168 | 18 | 18 | アイコンボタン地 |
 | 7 | `icon_button_hover` | 18 | 168 | 18 | 18 | アイコンボタン地 |
 | 8 | `icon_button_pressed` | 36 | 168 | 18 | 18 | アイコンボタン地 |
@@ -142,7 +142,7 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | 名前 | 用途 |
 |---|---|
 | `idealutilities:stored_xp` | 貯金箱のデータコンポーネント(ルートテーブルが参照)。ブロック側は BlockEntity `idealutilities:pig_dream_piggy_bank` の NBT `StoredXp` |
-| `idealutilities:pixel_art` | 研究ノートのデータコンポーネント |
+| `idealutilities:pixel_art` | 研究ノートのデータコンポーネント(下の「通信・画面・保存」参照) |
 | `idealutilities:life_log` | ライフログのデータアタッチメント |
 | `idealutilities:sound_wave` | 拡声器の発射体エンティティ |
 | `idealutilities:item.megaphone.shout` / `block.piggy_bank.deposit` | サウンドイベント(`registry/ModSounds` で登録済み) |
@@ -161,6 +161,10 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | コンポーネント | `minecraft:container`(バニラ) | ポーチの中身(5枠) |
 | アタッチメント | `idealutilities:life_log`(`registry/ModAttachments`) | プレイヤーのライフログ(`lifelog/LifeLog` = `LifeLogEntry` のリスト)。Codec で保存、`copyOnDeath` |
 | ペイロード S→C | `idealutilities:life_log`(`network/LifeLogPayload`) | 本人の全記録。受け取ったクライアントが一覧画面を開く |
+| コンポーネント | `idealutilities:pixel_art`(`registry/ModDataComponents`、`notebook/PixelArt`) | ノートの絵。256 バイト(0 = 透明、1〜16 = 染料 id + 1)、Codec / StreamCodec で検証 |
+| ペイロード C→S | `idealutilities:save_pixel_art`(`network/SavePixelArtPayload`) | 手(main / off)+絵。サーバーが手のノートに書き込む |
+| ツールチップ | `notebook/PixelArtTooltip` → `client/ClientPixelArtTooltip` | 絵の縮小プレビュー(`RegisterClientTooltipComponentFactoriesEvent` で登録) |
+| 翻訳 | `screen.idealutilities.notebook.done` / `.transparent` / `.tool.<pen\|eraser\|fill\|picker\|undo\|clear>` | 「完了」、透明、道具の名前 |
 | エンティティ | `idealutilities:sound_wave`(`registry/ModEntities`、`entity/SoundWave`) | 拡声器の発射体。0.25×0.25、追跡範囲 4、保存しない、描画は `NoopRenderer` |
 | Mixin | `mixin/LivingEntityAccessor` | `LivingEntity` の lastDamageSource / lastDamageStamp を設定する(動物のパニック用) |
 | 翻訳 | `screen.idealutilities.life_log.all` / `.count` / `.dimension.<名前空間>.<パス>` | タブ「すべて」、件数、ディメンション名(無いディメンションは ID をそのまま表示) |

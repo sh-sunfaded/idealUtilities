@@ -19,5 +19,6 @@ public final class ModPayloads {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToServer(OpenBelongingsPayload.TYPE, OpenBelongingsPayload.STREAM_CODEC, OpenBelongingsPayload::handle);
         registrar.playToClient(LifeLogPayload.TYPE, LifeLogPayload.STREAM_CODEC, LifeLogPayload::handle);
+        registrar.playToServer(SavePixelArtPayload.TYPE, SavePixelArtPayload.STREAM_CODEC, SavePixelArtPayload::handle);
     }
 }

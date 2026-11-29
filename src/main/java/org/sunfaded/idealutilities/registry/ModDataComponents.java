@@ -7,6 +7,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.sunfaded.idealutilities.Idealutilities;
+import org.sunfaded.idealutilities.notebook.PixelArt;
 
 public final class ModDataComponents {
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS =
@@ -17,6 +18,13 @@ public final class ModDataComponents {
             COMPONENTS.register("stored_xp", () -> DataComponentType.<Integer>builder()
                     .persistent(ExtraCodecs.NON_NEGATIVE_INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
+    /** #7 the notebook's drawing (16x16 colour numbers, validated by the codecs). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<PixelArt>> PIXEL_ART =
+            COMPONENTS.register("pixel_art", () -> DataComponentType.<PixelArt>builder()
+                    .persistent(PixelArt.CODEC)
+                    .networkSynchronized(PixelArt.STREAM_CODEC)
                     .build());
 
     private ModDataComponents() {

@@ -59,5 +59,13 @@
   "screen.idealutilities.life_log.count": "%s 件",
   "screen.idealutilities.life_log.dimension.minecraft.overworld": "オーバーワールド",
   "screen.idealutilities.life_log.dimension.minecraft.the_nether": "ネザー",
-  "screen.idealutilities.life_log.dimension.minecraft.the_end": "ジ・エンド"
+  "screen.idealutilities.life_log.dimension.minecraft.the_end": "ジ・エンド",
+  "screen.idealutilities.notebook.done": "完了",
+  "screen.idealutilities.notebook.transparent": "透明",
+  "screen.idealutilities.notebook.tool.pen": "ペン",
+  "screen.idealutilities.notebook.tool.eraser": "消しゴム",
+  "screen.idealutilities.notebook.tool.fill": "塗りつぶし",
+  "screen.idealutilities.notebook.tool.picker": "スポイト",
+  "screen.idealutilities.notebook.tool.undo": "元に戻す(Ctrl+Z)",
+  "screen.idealutilities.notebook.tool.clear": "全部消す"
 }

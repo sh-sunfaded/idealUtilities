@@ -18,7 +18,7 @@
 | 4 | ゲーセンの戦利品 | ✅ 効果・身体表示 | `item/ArcadePrizeItem` |
 | 5 | 等身大のレディリップ | ✅ 効果・身体表示 | `event/LipstickHandler` |
 | 6 | ピッグドリーム貯金箱 | ✅ ブロック・出し入れ | `block/PiggyBank*` |
-| 7 | みちくさ研究ノート | ⬜ 未実装(画面テクスチャのみ) | — |
+| 7 | みちくさ研究ノート | ✅ お絵かき・保存・プレビュー | `item/NotebookItem`、`notebook/PixelArt`、`client/screen/NotebookScreen`、`network/SavePixelArtPayload` |
 | 8 | 夢へのライフログ | ✅ 記録・一覧画面 | `event/LifeLogHandler`、`lifelog/*`、`item/LifeLogItem`、`client/screen/LifeLogScreen` |
 | 9 | ひみつ特訓カーデ | ✅ 効果・服レイヤー | `event/CardiganHandler` |
 | 10 | 転がり続ける元気の源 | ✅ 効果・身体表示・HUD | `mixin/FoodDataMixin`、`event/OnigiriHandler` |
@@ -26,7 +26,7 @@
 | 12 | いつもの持ち物 | ✅ 効果・身体表示 | `item/BelongingsItem`、`menu/BelongingsMenu`、`network/OpenBelongingsPayload` |
 | 13 | ふさわしい、私 | ✅ 発射体・反応 | `item/MegaphoneItem`、`entity/SoundWave`、`entity/MegaphoneReactions` |
 
-残り: 7(保存・通信・画面・エンティティが必要なもの)。
+残り: なし(13アイテムすべて実装済み。実機確認は §8 の完了条件で行う)。
 
 ---
 
@@ -193,6 +193,10 @@ Curios の Maven: `top.theillusivec4.curios:curios-neoforge`(リポジトリ `ht
 
 ### 5.1 補足
 
+- **7 研究ノート**(実装済み): 右クリックでクライアントがお絵かき画面(`client/screen/NotebookScreen`)を開く。16×16・染料16色+透明(仮)。道具はペン・消しゴム・塗りつぶし(4方向)・スポイト・**元に戻す**(Ctrl+Z も可、最大64手。アトラスにアイコンがあったので追加)・全部消す。「完了」で C→S `SavePixelArtPayload`(手 + 絵)を送り、サーバーがその手にノートがあることを確かめて `idealutilities:pixel_art` に書き込む。Esc は保存せずに閉じる。
+  - `notebook/PixelArt`: 256 個の色番号(0 = 透明、1〜16 = 染料の id + 1)。保存用 Codec・通信用 StreamCodec のどちらも「256 個・0〜16」以外を拒否する(サーバー側でもう一度確認)。全部透明の絵を保存するとコンポーネントを外す(白紙に戻る)。
+  - ツールチップに縮小プレビュー(1マス 2px、`client/ClientPixelArtTooltip`)。
+  - **仕様にない判断**: 道具ボタンはアトラスのボタン置き場(50×18)に収まらないので、パレットの右に縦1列(x=186)に並べ、「完了」の文字ボタンを (151,143) に置いた(PARTS.md の座標表に反映)。複製レシピ(`copy_recipe`)は今回は作らない(未実装)。
 - **1 タオル**(実装済み、`item/TowelItem`): `ICurioItem#getAttributeModifiers` で移動速度 +10%(add_multiplied_base)・ジャンプ力 +0.05(add_value)。付け外しは Curios が自動で行い、ツールチップにも「首に装備時:」として表示される。
 - **2 イヤホン**(実装済み、`event/EarphonesHandler`): Curios に装備中、`minecraft:is_projectile` のダメージ(0 より大きいもの。雪玉などは対象外)を1回キャンセルし、イヤホンに 600 tick の `ItemCooldowns` を付ける(Curios 欄のアイコンも暗くなる)。盾で防いだ音+アクションバーに「イヤホンが守ってくれた!」。ダメージ自体を無効にするのでノックバックも起きず、矢は跳ね返る。クールタイムは再ログイン・死亡でリセットされる(バニラの ItemCooldowns の仕様)。
 - **3 イヤリング**(実装済み、`item/EarringsItem`): `curioTick` で 100 tick ごと(と効果が無いとき)に暗視 400 tick(粒子なし・アイコンあり・ambient)を付け直す。外したときは、イヤリングが付けた暗視(ambient かつ残り 400 tick 以下)だけを消し、暗視のポーションは残す。

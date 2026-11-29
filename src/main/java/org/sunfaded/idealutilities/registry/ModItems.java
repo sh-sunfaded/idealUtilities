@@ -19,6 +19,7 @@ import org.sunfaded.idealutilities.item.CurioPItem;
 import org.sunfaded.idealutilities.item.EarringsItem;
 import org.sunfaded.idealutilities.item.LifeLogItem;
 import org.sunfaded.idealutilities.item.MegaphoneItem;
+import org.sunfaded.idealutilities.item.NotebookItem;
 import org.sunfaded.idealutilities.item.TowelItem;
 
 import java.util.List;
@@ -35,10 +36,6 @@ public final class ModItems {
         return ITEMS.register(id, () -> new CurioPItem(props()));
     }
 
-    private static DeferredItem<Item> plain(String id) {
-        return ITEMS.register(id, () -> new Item(props()));
-    }
-
     public static final DeferredItem<TowelItem> TOWEL_THAT_FIGHTS_WITH_ME = ITEMS.register("towel_that_fights_with_me",
             () -> new TowelItem(props()));
     public static final DeferredItem<CurioPItem> EARPHONES_THAT_SHIELD_ME = curio("earphones_that_shield_me");
@@ -49,7 +46,8 @@ public final class ModItems {
     public static final DeferredItem<CurioPItem> TRUE_TO_SELF_LADY_LIPSTICK = curio("true_to_self_lady_lipstick");
     public static final DeferredItem<BlockItem> PIG_DREAM_PIGGY_BANK = ITEMS.register("pig_dream_piggy_bank",
             () -> new BlockItem(ModBlocks.PIG_DREAM_PIGGY_BANK.get(), props()));
-    public static final DeferredItem<Item> DETOUR_RESEARCH_NOTEBOOK = plain("detour_research_notebook");
+    public static final DeferredItem<NotebookItem> DETOUR_RESEARCH_NOTEBOOK = ITEMS.register("detour_research_notebook",
+            () -> new NotebookItem(props()));
     public static final DeferredItem<LifeLogItem> LIFE_LOG_TO_THE_DREAM = ITEMS.register("life_log_to_the_dream",
             () -> new LifeLogItem(props()));
     public static final DeferredItem<CurioPItem> SECRET_TRAINING_CARDIGAN = curio("secret_training_cardigan");

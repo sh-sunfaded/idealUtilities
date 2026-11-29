@@ -8,6 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.sunfaded.idealutilities.Idealutilities;
@@ -16,6 +17,7 @@ import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer;
 import org.sunfaded.idealutilities.client.renderer.curio.CurioModelRenderer.Anchor;
 import org.sunfaded.idealutilities.client.screen.BelongingsScreen;
 import org.sunfaded.idealutilities.registry.ModItems;
+import org.sunfaded.idealutilities.notebook.PixelArtTooltip;
 import org.sunfaded.idealutilities.registry.ModEntities;
 import org.sunfaded.idealutilities.registry.ModMenus;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
@@ -65,6 +67,11 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.SOUND_WAVE.get(), NoopRenderer::new); // particles only
+    }
+
+    @SubscribeEvent
+    public static void onRegisterTooltips(RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(PixelArtTooltip.class, ClientPixelArtTooltip::new);
     }
 
     @SubscribeEvent

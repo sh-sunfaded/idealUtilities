@@ -59,5 +59,13 @@
   "screen.idealutilities.life_log.count": "%s entries",
   "screen.idealutilities.life_log.dimension.minecraft.overworld": "Overworld",
   "screen.idealutilities.life_log.dimension.minecraft.the_nether": "The Nether",
-  "screen.idealutilities.life_log.dimension.minecraft.the_end": "The End"
+  "screen.idealutilities.life_log.dimension.minecraft.the_end": "The End",
+  "screen.idealutilities.notebook.done": "Done",
+  "screen.idealutilities.notebook.transparent": "Transparent",
+  "screen.idealutilities.notebook.tool.pen": "Pen",
+  "screen.idealutilities.notebook.tool.eraser": "Eraser",
+  "screen.idealutilities.notebook.tool.fill": "Fill",
+  "screen.idealutilities.notebook.tool.picker": "Color picker",
+  "screen.idealutilities.notebook.tool.undo": "Undo (Ctrl+Z)",
+  "screen.idealutilities.notebook.tool.clear": "Clear all"
 }
