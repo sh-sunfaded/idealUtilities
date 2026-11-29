@@ -48,6 +48,12 @@ public final class ItemValues {
     /** #7 Detour Research Notebook: number of pages (仮: 16). */
     public static final int NOTEBOOK_PAGES = 16;
 
+    /**
+     * #7 drawing pages: how many picture textures the client keeps (仮). Textures drawn in the current
+     * frame are never released, so the cache may exceed this while more drawings are on screen.
+     */
+    public static final int DRAWING_PAGE_TEXTURE_CACHE = 256;
+
     /** #12 Everyday Belongings: number of slots (one hopper row). */
     public static final int BELONGINGS_SLOTS = 5;
 
