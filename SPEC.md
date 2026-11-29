@@ -8,7 +8,7 @@
 
 ---
 
-## 0. 進捗(2026-11-30 時点)
+## 0. 進捗(2026-11-30 仕上げ後)
 
 | # | アイテム | 状態 | 主な実装 |
 |---|---|---|---|
@@ -18,7 +18,7 @@
 | 4 | ゲーセンの戦利品 | ✅ 効果・身体表示 | `item/ArcadePrizeItem` |
 | 5 | 等身大のレディリップ | ✅ 効果・身体表示 | `event/LipstickHandler` |
 | 6 | ピッグドリーム貯金箱 | ✅ ブロック・出し入れ | `block/PiggyBank*` |
-| 7 | みちくさ研究ノート | ✅ お絵かき・保存・プレビュー | `item/NotebookItem`、`notebook/PixelArt`、`client/screen/NotebookScreen`、`network/SavePixelArtPayload` |
+| 7 | みちくさ研究ノート | ✅ お絵かき・16ページ・額縁に飾る | `item/NotebookItem`、`notebook/PixelArt`、`client/screen/NotebookScreen`、`network/SavePixelArtPayload` |
 | 8 | 夢へのライフログ | ✅ 記録・一覧画面 | `event/LifeLogHandler`、`lifelog/*`、`item/LifeLogItem`、`client/screen/LifeLogScreen` |
 | 9 | ひみつ特訓カーデ | ✅ 効果・服レイヤー | `event/CardiganHandler` |
 | 10 | 転がり続ける元気の源 | ✅ 効果・身体表示・HUD | `mixin/FoodDataMixin`、`event/OnigiriHandler` |
@@ -26,7 +26,7 @@
 | 12 | いつもの持ち物 | ✅ 効果・身体表示 | `item/BelongingsItem`、`menu/BelongingsMenu`、`network/OpenBelongingsPayload` |
 | 13 | ふさわしい、私 | ✅ 発射体・反応 | `item/MegaphoneItem`、`entity/SoundWave`、`entity/MegaphoneReactions` |
 
-残り: なし(13アイテムすべて実装済み。実機確認は §8 の完了条件で行う)。
+残り: 実装はなし(13アイテムすべて実装済み)。§8 の完了条件のうち自動で確かめられるものは確認済み(§8.1)。キー・画面・クライアント2台が要る確認は `docs/MANUAL_CHECK.md` の手順で人が行う。利用者向けの説明は `README.md`。
 
 ---
 
@@ -41,6 +41,8 @@
 | Minecraft | 1.21.1 |
 | ローダー | NeoForge 21.1.268(ModDevGradle) |
 | Java | 21 |
+| 説明文 | `gradle.properties` の `mod_description`(英語。Gradle が ISO-8859-1 で読むので ASCII だけにした)。利用者向けの説明・アイテム一覧は `README.md`(日本語+英語) |
+| ライセンス | コードは MPL 2.0(`LICENSE`)。アイテム名・モチーフ・それをもとにしたテクスチャは『学園アイドルマスター』の二次創作で、原作の権利は原作の権利者に帰属し、公式とは無関係(README に明記) |
 
 ### 依存mod
 
@@ -314,6 +316,6 @@ art/models/  art/previews/       # Blockbench ファイルとプレビュー画�
 
 ## 9. 未決定事項
 
-- 入手方法(レシピ・ルート・取引)
-- mod の説明文・ライセンス
+- 入手方法(レシピ・ルート・取引)。それまではクリエイティブのみ(README にも明記)
 - 「(仮)」の数値の最終確認
+- `docs/MANUAL_CHECK.md` による手での確認(§8 の残り)
