@@ -5,6 +5,10 @@ package org.sunfaded.idealutilities.item;
  * Values marked 仮 there are provisional.
  */
 public final class ItemValues {
+    /** #4 Arcade Prize: added to Looting / Fortune while worn. */
+    public static final int ARCADE_PRIZE_LOOTING_BONUS = 1;
+    public static final int ARCADE_PRIZE_FORTUNE_BONUS = 1;
+
     /** #6 Pig Dream Piggy Bank: max stored XP points (仮: level 30). 0 = unlimited. */
     public static final int PIGGY_BANK_CAPACITY_POINTS = 1395;
 

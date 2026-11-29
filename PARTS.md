@@ -149,7 +149,7 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | `message.idealutilities.piggy_bank.full` / `.empty` / `.no_xp` | 貯金箱のアクションバー表示 |
 | `key.idealutilities.open_belongings` | ポーチを開くキー(初期 B) |
 | `facing` | 貯金箱ブロックの向きプロパティ(`HorizontalDirectionalBlock.FACING`) |
-| `item/ItemValues` | 効果と表示で共有する数値(貯金箱の上限 1395、イヤホンのクールタイム 600 tick、イヤリングの暗視 400 / 100 tick)。spec_v1 を変えたらここも合わせる |
+| `item/ItemValues` | 効果と表示で共有する数値(貯金箱の上限 1395、イヤホンのクールタイム 600 tick、イヤリングの暗視 400 / 100 tick、戦利品のドロップ増加・幸運 +1)。spec_v1 を変えたらここも合わせる |
 
 ## まだ無いもの
 

@@ -8,6 +8,7 @@ import net.minecraft.world.item.Tiers;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.sunfaded.idealutilities.Idealutilities;
+import org.sunfaded.idealutilities.item.ArcadePrizeItem;
 import org.sunfaded.idealutilities.item.CurioPItem;
 import org.sunfaded.idealutilities.item.EarringsItem;
 
@@ -33,7 +34,8 @@ public final class ModItems {
     public static final DeferredItem<CurioPItem> EARPHONES_THAT_SHIELD_ME = curio("earphones_that_shield_me");
     public static final DeferredItem<EarringsItem> EARRINGS_OF_INNER_LIGHT = ITEMS.register("earrings_of_inner_light",
             () -> new EarringsItem(props()));
-    public static final DeferredItem<CurioPItem> ARCADE_PRIZE = curio("arcade_prize");
+    public static final DeferredItem<ArcadePrizeItem> ARCADE_PRIZE = ITEMS.register("arcade_prize",
+            () -> new ArcadePrizeItem(props()));
     public static final DeferredItem<CurioPItem> TRUE_TO_SELF_LADY_LIPSTICK = curio("true_to_self_lady_lipstick");
     public static final DeferredItem<BlockItem> PIG_DREAM_PIGGY_BANK = ITEMS.register("pig_dream_piggy_bank",
             () -> new BlockItem(ModBlocks.PIG_DREAM_PIGGY_BANK.get(), props()));
