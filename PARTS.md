@@ -148,6 +148,7 @@ charm(4・5・10)は3つとも**枠0(右前の腰、上端 y=15 でベルトか�
 | `idealutilities:item.megaphone.shout` / `block.piggy_bank.deposit` | サウンドイベント |
 | `key.idealutilities.open_belongings` | ポーチを開くキー(初期 B) |
 | `facing` | 貯金箱ブロックの向きプロパティ(`HorizontalDirectionalBlock.FACING`) |
+| `item/ItemValues` | 効果と表示で共有する数値(貯金箱の上限 1395、イヤホンのクールタイム 600 tick)。spec_v1 を変えたらここも合わせる |
 
 ## まだ無いもの
 
